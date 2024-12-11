@@ -1,0 +1,26 @@
+{
+  "name": "l2u.automation.appportal",
+  "version": "1.0.0",
+  "description": "TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1",
+    "playwright-core": "^1.49.1",
+    "undici-types": "^6.20.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.1"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "https://locate2u-devops@dev.azure.com/locate2u-devops/Locate2u/_git/L2U.Automation.AppPortal"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

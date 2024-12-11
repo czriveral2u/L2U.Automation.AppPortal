@@ -36,3 +36,6 @@ test-results
 .eslintcache
 playwright.env
 firefox
+/playwright-report/
+/blob-report/
+/playwright/.cache/
