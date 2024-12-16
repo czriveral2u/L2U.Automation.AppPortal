@@ -11,6 +11,13 @@ TODO: Guide users through getting your code up and running on their own system. 
 # Build and Test
 TODO: Describe and show how to build your code and run the tests. 
 
+# Generate Allure Report
+Generate Allure Report after the tests are executed:
+RUN COMMAND: allure generate ./allure-results -o ./allure-report
+
+Open the generated report:
+RUN COMMAND: allure open ./allure-report
+
 # Contribute
 TODO: Explain how other users and developers can contribute to make your code better. 
 
