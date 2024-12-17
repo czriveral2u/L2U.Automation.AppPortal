@@ -21,12 +21,12 @@
     "rimraf": "^5.0.0"
   },
   "scripts": {
-    "test": "npx playwright test",
-    "test:headed": "npx playwright test --headed",
+    "test": "npx playwright test && npm run allure:generate && npm run allure:open || (npm run allure:generate && npm run allure:open)",
+    "test:headed": "npx playwright test --headed && npm run allure:generate && npm run allure:open || (npm run allure:generate && npm run allure:open)",
     "allure:generate": "allure generate allure-results -o allure-report --clean",
     "allure:open": "allure open allure-report",
-    "test:allure": "npm run test && npm run allure:generate && npm run allure:open",
-    "test:headed:allure": "npm run test:headed && npm run allure:generate && npm run allure:open"
+    "test:allure": "npx playwright test && npm run allure:generate && npm run allure:open || (npm run allure:generate && npm run allure:open)",
+    "test:headed:allure": "npx playwright test --headed && npm run allure:generate && npm run allure:open || (npm run allure:generate && npm run allure:open)"
   },
   "repository": {
     "type": "git",
