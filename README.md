@@ -1,32 +1,34 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+***INTRODUCTION***
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+This project aims to streamline and improve the process of the App Portal, focusing on enhancing the web-based functionalities within the portal. The objective is to ensure that users can seamlessly interact with the App Portal across multiple browsers, including Chromium, Firefox, and other major web browsers, providing a consistent and efficient experience for all users.
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+***GETTING STARTED***
 
-# Generate Allure Report
-Generate Allure Report after the tests are executed:
-RUN COMMAND: allure generate ./allure-results -o ./allure-report
+## 1. Installation Process
 
-Open the generated report:
-RUN COMMAND: allure open ./allure-report
+To get started with this project, follow the steps below:
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+1. Clone the repository to your local machine:
+   ```bash
+   git clone https://locate2u-devops@dev.azure.com/locate2u-devops/Locate2u/_git/L2U.Automation.AppPortal
+2. Go to the project directory:
+    cd L2U.Automation.AppPortal
+3. Install the dependencies:
+    npm install
 
-### Setup Scripts 
-* Clone the repository into a folder
-* Go to Project root directory and install Dependency: `npm install`
-* All the dependencies from package.json would be installed in node_modules folder.
+## 2. Software Dependencies
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+This project requires the following software dependencies:
+
+Node.js (version 16.x or higher)
+npm (Node Package Manager)
+Playwright (for automating web interactions and cross-browser testing)
+Allure 
+    Note: Install allure-playwright using a package manager
+``````````RUN COMMAND: npm install -D allure-playwright
+
+## 3. Running the Test
+
+Refer to the package.json in the "scripts" section to run the script based on the specific command you want to execute. 
+Example:
+To run all tests and automatically generate and open the Allure report, use ''npm run test:headed:allure
