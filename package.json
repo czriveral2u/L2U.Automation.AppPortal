@@ -20,7 +20,14 @@
     "npm-check-updates": "^16.9.0",
     "rimraf": "^5.0.0"
   },
-  "scripts": {},
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "allure:generate": "allure generate allure-results -o allure-report --clean",
+    "allure:open": "allure open allure-report",
+    "test:allure": "npm run test && npm run allure:generate && npm run allure:open",
+    "test:headed:allure": "npm run test:headed && npm run allure:generate && npm run allure:open"
+  },
   "repository": {
     "type": "git",
     "url": "https://locate2u-devops@dev.azure.com/locate2u-devops/Locate2u/_git/L2U.Automation.AppPortal"
