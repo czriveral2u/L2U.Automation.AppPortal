@@ -5,10 +5,12 @@ const { expect } = require("@playwright/test");
 class LoginPage {
     constructor(page) {
         this.page = page;
+        //locator
         this.emailInput = page.locator('input[placeholder="Email"]');
         this.passwordInput = page.locator('input[placeholder="Password"]');
         this.forgotPasswordLink = page.locator('text=Forgot Password? Log In');
-        this.loginButton = page.locator('button', { name: 'Log In' });
+        //getByRole
+        this.loginButton = page.getByRole('button', { name: 'Log In' });
     }
 
     // Method to fill in email and password
