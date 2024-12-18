@@ -5,6 +5,7 @@ const data  = require('../data/test-data.json');
 class CommonAction {
     constructor(page) {
         this.page = page;
+        this.menuBarButton = page.getByRole('button', { name: 'view_list' });
     }
 
     // Method to navigate to App Portal
@@ -29,6 +30,11 @@ class CommonAction {
     async checkTextExistence(value) {
         await this.page.waitForLoadState('domcontentloaded');
         await expect(this.page).toHaveText(value);
+    }
+
+    // Method to fix to check page existence
+    async fixedMenuBar(value) {
+        await this.menuBarButton.click();
     }
 
 }
