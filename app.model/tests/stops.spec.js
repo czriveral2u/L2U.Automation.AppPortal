@@ -5,26 +5,48 @@ const StopPage = require('../pages/stops.page.js');
 const TripPage = require('../pages/trips.page.js');
 
 const data  = require('../data/test-data.json');
+const stopData  = require('../data/stops-data.json');
 
-test('Create Assigned Current dated Stop', async ({ page }) => {
-  const loginPage = new LoginPage(page); 
-  const action = new CommonAction(page); 
-  const stop = new StopPage(page);
-  const trip = new TripPage(page);  // Create an instance of LoginPage
+test.describe("Stops Tests", () => {
+  test.beforeEach(async ({ page }) => {
+    const loginPage = new LoginPage(page); 
+    const action = new CommonAction(page); 
 
-  await action.navigateToApp(); //Open App Portal
-  await loginPage.login(data.teamOwner.email, data.teamOwner.password); //Login to App portal
-  await action.fixedMenuBar();
-  await stop.openAddStop(); //Open stop form
-  //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
-  await stop.selectTeamMember(data.drivers.teamMember1); //select a driver
-  await stop.fillUpSourceReference(data.stopDetails.sourceRef); // input source ref
-  await stop.fillUpCustomerDetails(data.stopDetails.customerManual, data.stopDetails.destination, data.stopDetails.phone, data.stopDetails.email); //input customer details
-  await stop.fillUpLoadDetails(data.stopDetails.quantity, data.stopDetails.volume, data.stopDetails.weight, data.stopDetails.length, data.stopDetails.width, data.stopDetails.height); // fill up load details
-  await stop.createStop(); //click create button
+    await action.navigateToApp(); //Open App Portal
+    await loginPage.login(data.teamOwner.email, data.teamOwner.password); //Login to App portal
+    await action.fixedMenuBar();
+  });
 
-  //Verify in Trip Page
-  await trip.checkStopsInTrip(data.drivers.teamMember1);
-  await trip.selectSourceReferenceView();
-  //await trip.openStopDetails(data.stopDetails.sourceRef);
+    test('Create Assigned Current dated Stop', async ({ page }) => {
+      const stop = new StopPage(page);
+      const trip = new TripPage(page); // Create an instance of LoginPage
+
+      await stop.openAddStop(); //Open stop form
+      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
+      await stop.selectTeamMember(stopData.stopAssignedDetails.teamMember1); //select a driver
+      await stop.fillUpSourceReference(stopData.stopAssignedDetails.sourceRef); // input source ref
+      await stop.fillUpCustomerDetails(stopData.stopAssignedDetails.customerManual, stopData.stopAssignedDetails.destination, stopData.stopAssignedDetails.phone, stopData.stopAssignedDetails.email); //input customer details
+      await stop.fillUpLoadDetails(stopData.stopAssignedDetails.quantity, stopData.stopAssignedDetails.volume, stopData.stopAssignedDetails.weight, stopData.stopAssignedDetails.length, stopData.stopAssignedDetails.width, stopData.stopAssignedDetails.height); // fill up load details
+      await stop.createStop(); //click create button
+
+      //Verify in Trip Page
+      await trip.checkStopsInTrip(stopData.stopAssignedDetails.teamMember1);
+      await trip.selectSourceReferenceView();
+    // await trip.openStopDetails(data.stopDetails.sourceRef);
+
+    });
+
+    test('Create Unassigned Current dated Stops ', async ({ page }) => {
+      const stop = new StopPage(page); // Create an instance of LoginPage
+
+      await stop.openAddStop(); //Open stop form
+      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
+      await stop.fillUpSourceReference(stopData.stopUnassignedDetails.sourceRef); // input source ref
+      await stop.fillUpCustomerDetails(stopData.stopUnassignedDetails.customerManual, stopData.stopUnassignedDetails.destination, stopData.stopUnassignedDetails.phone, stopData.stopUnassignedDetails.email); //input customer details
+      await stop.fillUpLoadDetails(stopData.stopUnassignedDetails.quantity, stopData.stopUnassignedDetails.volume, stopData.stopUnassignedDetails.weight, stopData.stopUnassignedDetails.length, stopData.stopUnassignedDetails.width, stopData.stopUnassignedDetails.height); // fill up load details
+      await stop.tickSelectDate(); //tick slect date  
+      await stop.createStop(); //click create button
+
+    });
+
 });

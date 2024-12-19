@@ -6,6 +6,8 @@ const data  = require('../data/test-data.json');
 class StopsPage {
     constructor(page) {
         this.page = page;
+        //locator
+        this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
         //this.servicePackageField = page.locator('/html/body/div[2]/div/div/div[3]/div/div/div[1]/div');
         //getByLabel
         //this.servicePackageField = page.getByText('Service Package');
@@ -21,11 +23,14 @@ class StopsPage {
         this.loadLength = page.getByLabel('Length');
         this.loadWidth = page.getByLabel('Width');
         this.loadHeight = page.getByLabel('Height');
+        this.tripDateField = page.getByLabel('Trip Date', { exact: true });
         //getByRole
         this.stopPageButton = page.getByRole('link', { name: 'place Stops' });
         this.tripPageButton = page.getByRole('link', { name: 'commute Trips' });
         this.addStopButton = page.getByRole('button', { name: 'add' });
         this.createButton = page.getByRole('button', { name: 'Create' });
+        //getByText
+        //this.selectDate = page.getByText('20', { exact: true });
     }
 
     // Method to open add stop form
@@ -48,10 +53,11 @@ class StopsPage {
         await this.sourceReference.fill(value);
     }
 
-    async fillUpCustomerDetails(name, destination, phone, email) {
+    async fillUpCustomerDetails(name, address, phone, email) {
         await this.customerName.fill(name);
-        await this.destination.fill(destination);
-        await this.page.getByText(destination).click();
+        await this.destination.click();
+        await this.destination.fill(address);
+        await this.page.getByText(address).click();
         await this.customerPhone.fill(phone);
         await this.customerEmail.fill(email);
     }
@@ -65,9 +71,12 @@ class StopsPage {
         await this.loadHeight.fill(height);
     }
 
+    async tickSelectDate() {
+        await this.tripDateCheckBox.click();
+    }
+
     async createStop() {
         await this.createButton.click();
-        await this.tripPageButton.click();
     }
 
 }

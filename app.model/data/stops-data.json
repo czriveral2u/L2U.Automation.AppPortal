@@ -1,0 +1,33 @@
+{
+    "stopAssignedDetails": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "ASSIGNEDSTOP",
+        "teamMember1": "Automation Stop Member",
+        "customerManual": "Manual Customer",
+        "destination": "Double BayNSW, Australia",
+        "phone": "+61423456789",
+        "email": "test@gmail.com",
+        "quantity": "10",
+        "volume": "10",
+        "weight": "10",
+        "length": "10",
+        "width": "10",
+        "height": "10"
+    },
+
+    "stopUnassignedDetails": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "UNASSIGNEDSTOP",
+        "teamMember1": "Automation Stop Member",
+        "customerManual": "Manual Customer",
+        "destination": "Surry HillsNSW, Australia",
+        "phone": "+61423456789",
+        "email": "test@gmail.com",
+        "quantity": "10",
+        "volume": "10",
+        "weight": "10",
+        "length": "10",
+        "width": "10",
+        "height": "10"
+    }
+}

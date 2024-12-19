@@ -4,24 +4,5 @@
     "teamOwner": {
         "email": "runnerautomation@gmail.com",
         "password": "P@ssw0rd24!"
-    },
-    "servicePackage": {
-        "servicePackage1": "Service Package 1"
-    },
-    "drivers": {
-        "teamMember1": "Automation Stop Member"
-    },
-    "stopDetails": {
-        "sourceRef": "L2UAutomation",
-        "customerManual": "Manual Customer",
-        "destination": "Surry HillsNSW, Australia",
-        "phone": "+61423456789",
-        "email": "test@gmail.com",
-        "quantity": "10",
-        "volume": "10",
-        "weight": "10",
-        "length": "10",
-        "width": "10",
-        "height": "10"
     }
 }

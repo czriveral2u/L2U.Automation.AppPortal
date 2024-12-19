@@ -24,9 +24,8 @@ class TripPage {
     }
 
     async openStopDetails(value) {
-        const page1Promise = this.page.waitForEvent('popup');
         await this.page.getByRole('link', { name: value }).click();
-        const page1 = await page1Promise;
+        await this.page.waitForLoadState();
     }
 
 }
