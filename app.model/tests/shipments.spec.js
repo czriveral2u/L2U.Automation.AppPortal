@@ -1,0 +1,67 @@
+const { test, expect } = require('@playwright/test');
+const CommonAction = require('../pages/common.action.js');
+const LoginPage = require('../pages/login.page.js');
+const ShipmentsPage = require('../pages/shipments.page.js');
+const data = require('../data/test-data.json');
+const shipmentData = require('../data/shipment-data.json');
+
+test.describe("Shipment Tests", () => {
+    test.beforeEach(async ({ page }) => {
+        const loginPage = new LoginPage(page);
+        const action = new CommonAction(page);
+
+        await action.navigateToApp(); // Open App Portal
+        await loginPage.login(data.teamOwner.email, data.teamOwner.password); // Login to App portal
+        await action.fixedMenuBar();
+    });
+
+    test('Create Assigned Current Dated Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentAssignedDetails.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentAssignedDetails.sourceRef); // Input source reference
+        await shipment.fillUpCustomerDetails( // Fill up customer details
+            shipmentData.shipmentAssignedDetails.pickup,
+            shipmentData.shipmentAssignedDetails.dropOff,
+            shipmentData.shipmentAssignedDetails.customerManual,
+            shipmentData.shipmentAssignedDetails.phone,
+            shipmentData.shipmentAssignedDetails.email
+        );
+        await shipment.fillUpLoadDetails( // Fill up load details
+            shipmentData.shipmentAssignedDetails.quantity,
+            shipmentData.shipmentAssignedDetails.volume,
+            shipmentData.shipmentAssignedDetails.weight,
+            shipmentData.shipmentAssignedDetails.length,
+            shipmentData.shipmentAssignedDetails.width,
+            shipmentData.shipmentAssignedDetails.height
+        );
+
+        await shipment.createShipment();
+    });
+
+    test('Create Unassigned Current Dated Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentUnassignedDetails.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentUnassignedDetails.sourceRef); // Input source reference
+        await shipment.fillUpCustomerDetails( // Fill up customer details
+            shipmentData.shipmentUnassignedDetails.pickup,
+            shipmentData.shipmentUnassignedDetails.dropOff,
+            shipmentData.shipmentUnassignedDetails.customerManual,
+            shipmentData.shipmentUnassignedDetails.phone,
+            shipmentData.shipmentUnassignedDetails.email
+        );
+        await shipment.fillUpLoadDetails( // Fill up load details
+            shipmentData.shipmentUnassignedDetails.quantity,
+            shipmentData.shipmentUnassignedDetails.volume,
+            shipmentData.shipmentUnassignedDetails.weight,
+            shipmentData.shipmentUnassignedDetails.length,
+            shipmentData.shipmentUnassignedDetails.width,
+            shipmentData.shipmentUnassignedDetails.height
+        );
+
+        await shipment.createShipment();
+    });
+});
