@@ -23,13 +23,13 @@ class CommonAction {
     // Method to navigate to check page existence
     async checkPageExistence(value) {
         await this.page.waitForLoadState('domcontentloaded');
-        await expect(this.page).toHaveTitle(value);
+        await expect(this.page, value + ' page should be displayed').toHaveTitle(value);
     }
 
     // Method to navigate to check page existence
-    async checkTextExistence(value) {
-        await this.page.waitForLoadState('domcontentloaded');
-        await expect(this.page).toHaveText(value);
+    async checkHeadingExistence(value) {
+        await this.page.waitForTimeout(1000);
+        await expect(this.page.getByRole('heading', { name: value, exact: true }), value + ' should be displayed').toBeVisible();
     }
 
     // Method to fix to check page existence

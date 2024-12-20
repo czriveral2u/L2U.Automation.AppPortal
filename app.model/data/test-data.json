@@ -3,6 +3,43 @@
     
     "teamOwner": {
         "email": "runnerautomation@gmail.com",
-        "password": "P@ssw0rd24!"
+        "password": "P@ssw0rd24!",
+        "name": "Automation Team Owner"
+    },
+
+    "teamManager": {
+        "email": "runnerautomation+tmanager@gmail.com",
+        "password": "P@ssw0rd24!",
+        "name": "Automation Team Manager"
+    },
+
+    "teamMember": {
+        "email": "runnerautomation+tmember@gmail.com",
+        "password": "P@ssw0rd24!",
+        "name": "Automation Team Member"
+    },
+
+    "officeStaff": {
+        "email": "runnerautomation+ofcstaff@gmail.com",
+        "password": "P@ssw0rd24!",
+        "name": "Automation Office Staff"
+    },
+
+    "warehouseManager": {
+        "email": "runnerautomation+whmanager@gmail.com",
+        "password": "P@ssw0rd24!",
+        "name": "Automation Warehouse Manager"
+    },
+
+    "supportStaff": {
+        "email": "runnerautomation+suppstaff@gmail.com",
+        "password": "P@ssw0rd24!",
+        "name": "Automation Support Staff"
+    },
+
+    "standalone": {
+        "email": "runnerautomation+standalone@gmail.com",
+        "password": "P@ssw0rd24!",
+        "name": "Automation Standalone"
     }
 }
