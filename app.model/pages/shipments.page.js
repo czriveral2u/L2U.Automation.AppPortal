@@ -6,7 +6,6 @@ class ShipmentsPage {
     constructor(page) {
         this.page = page;
 
-        this.page.setDefaultTimeout(60000);
         // getByLabel
         this.teamMemberField = page.getByLabel('Unassigned Loading...');
         this.sourceReference = page.getByLabel('Source Reference');
@@ -25,10 +24,10 @@ class ShipmentsPage {
         // getByRole
         this.shipmentsPageButton = page.getByRole('link', { name: 'directions_car Shipments' });
         this.addShipmentButton = page.getByRole('button', { name: 'add' });
-        this.createButton = page.getByRole('button', { name: 'Create' });
+        this.createShipmentButton = page.getByRole('button', { name: 'Create' });
 
         // getByLocator
-        //this.tripDate = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
+        this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
     }
 
     async openAddShipments() {
@@ -66,9 +65,13 @@ class ShipmentsPage {
         await this.loadHeight.fill(height);
     }
 
+    async tickSelectDate() {
+        await this.tripDateCheckBox.click();
+    }
+
     async createShipment() {
-        //await this.tripDate.click();
-        await this.createButton.click();
+        await this.createShipmentButton.click();
+        await this.page.waitForTimeout(1000);
     }
 }
 

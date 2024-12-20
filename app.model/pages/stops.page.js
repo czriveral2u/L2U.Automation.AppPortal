@@ -77,6 +77,7 @@ class StopsPage {
 
     async createStop() {
         await this.createButton.click();
+        await this.page.waitForTimeout(1000);
     }
 
 }

@@ -2,8 +2,8 @@
     "stopAssignedDetails": {
         "servicePackage1": "Service Package 1",
         "sourceRef": "ASSIGNEDSTOP",
-        "teamMember1": "Automation Stop Member",
-        "customerManual": "Manual Customer",
+        "teamMember": "Automation Stop Member",
+        "customerManual": "Assigned Current Customer",
         "destination": "Double BayNSW, Australia",
         "phone": "+61423456789",
         "email": "test@gmail.com",
@@ -18,9 +18,25 @@
     "stopUnassignedDetails": {
         "servicePackage1": "Service Package 1",
         "sourceRef": "UNASSIGNEDSTOP",
-        "teamMember1": "Automation Stop Member",
-        "customerManual": "Manual Customer",
+        "teamMember": "Unassigned",
+        "customerManual": "Unassigned Current Customer",
         "destination": "Surry HillsNSW, Australia",
+        "phone": "+61423456789",
+        "email": "test@gmail.com",
+        "quantity": "10",
+        "volume": "10",
+        "weight": "10",
+        "length": "10",
+        "width": "10",
+        "height": "10"
+    },
+
+    "stopNoDateDetails": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "NOSTOPDATE",
+        "teamMember": "Unassigned",
+        "customerManual": "No Date Customer",
+        "destination": "PaddingtonNSW 2021, Australia",
         "phone": "+61423456789",
         "email": "test@gmail.com",
         "quantity": "10",

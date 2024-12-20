@@ -61,7 +61,7 @@ test.describe("Shipment Tests", () => {
             shipmentData.shipmentUnassignedDetails.width,
             shipmentData.shipmentUnassignedDetails.height
         );
-
+        await shipment.tickSelectDate();
         await shipment.createShipment();
     });
 });
