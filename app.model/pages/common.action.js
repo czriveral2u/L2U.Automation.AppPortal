@@ -37,6 +37,33 @@ class CommonAction {
         await this.menuBarButton.click();
     }
 
+    // Method to get next day
+    async getFutureDate() {
+        const today = new Date();
+        const futureDate = new Date(today);
+        futureDate.setDate(futureDate.getDate() + 1);
+
+        let formattedDate = await this.formatDate(futureDate); //format date
+        
+        return formattedDate;
+    }
+
+    //Method to format Date
+    async formatDate(date) {
+        var d = new Date(date),
+            month = '' + (d.getMonth() + 1),
+            day = '' + d.getDate(),
+            year = d.getFullYear();
+    
+        if (month.length < 2) 
+            month = '0' + month;
+        if (day.length < 2) 
+            day = '0' + day;
+
+        let yyyymmdd = [year, month, day].join('-');
+        return yyyymmdd;
+    }
+
 }
 
 module.exports = CommonAction;  // Use `module.exports` for CommonJS  

@@ -111,4 +111,67 @@ test.describe("Stops Tests", () => {
 
     });
 
+    test('Create Assigned Future dated Stops', async ({ page }) => {
+      const stop = new StopPage(page); // Create an instance of LoginPage
+      const action = new CommonAction(page); 
+  
+      await stop.openAddStop(); //Open stop form
+      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
+      await stop.selectTeamMember(
+        stopData.stopFutureAssignedDetails.teamMember
+      );
+      await stop.fillUpSourceReference(
+        stopData.stopFutureAssignedDetails.sourceRef
+      ); // input source ref
+      await stop.fillUpCustomerDetails(
+        stopData.stopFutureAssignedDetails.customerManual, 
+        stopData.stopFutureAssignedDetails.destination, 
+        stopData.stopFutureAssignedDetails.phone, 
+        stopData.stopFutureAssignedDetails.email
+      ); //input customer details
+      await stop.fillUpLoadDetails(
+        stopData.stopFutureAssignedDetails.quantity, 
+        stopData.stopFutureAssignedDetails.volume, 
+        stopData.stopFutureAssignedDetails.weight, 
+        stopData.stopFutureAssignedDetails.length, 
+        stopData.stopFutureAssignedDetails.width, 
+        stopData.stopFutureAssignedDetails.height
+      ); // fill up load details
+      let futureDate = await action.getFutureDate(); //get future date
+      await stop.selectFutureDate(futureDate.toString()); //select date  
+      await stop.createStop(); //click create button
+    });
+
+    test('Create Unassigned Future Dated Stops', async ({ page }) => {
+      const stop = new StopPage(page); // Create an instance of LoginPage
+      const action = new CommonAction(page); 
+  
+      await stop.openAddStop(); //Open stop form
+      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
+      await stop.selectTeamMember(
+        stopData.stopFutureUnassignedDetails.teamMember
+      );
+      await stop.fillUpSourceReference(
+        stopData.stopFutureUnassignedDetails.sourceRef
+      ); // input source ref
+      await stop.fillUpCustomerDetails(
+        stopData.stopFutureUnassignedDetails.customerManual, 
+        stopData.stopFutureUnassignedDetails.destination, 
+        stopData.stopFutureUnassignedDetails.phone, 
+        stopData.stopFutureUnassignedDetails.email
+      ); //input customer details
+      await stop.fillUpLoadDetails(
+        stopData.stopFutureUnassignedDetails.quantity, 
+        stopData.stopFutureUnassignedDetails.volume, 
+        stopData.stopFutureUnassignedDetails.weight, 
+        stopData.stopFutureUnassignedDetails.length, 
+        stopData.stopFutureUnassignedDetails.width, 
+        stopData.stopFutureUnassignedDetails.height
+      ); // fill up load details
+      await stop.tickSelectDate(); //tick select date  
+      let futureDate = await action.getFutureDate(); //get future date
+      await stop.selectFutureDate(futureDate.toString()); //select date  
+      await stop.createStop(); //click create button
+    });
+
 });

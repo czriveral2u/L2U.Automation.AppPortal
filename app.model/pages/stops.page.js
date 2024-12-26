@@ -8,6 +8,7 @@ class StopsPage {
         this.page = page;
         //locator
         this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
+        //this.stopTypeField = page.locator('div:nth-child(3) > .md-field > .v-select').click();
         //this.servicePackageField = page.locator('/html/body/div[2]/div/div/div[3]/div/div/div[1]/div');
         //getByLabel
         //this.servicePackageField = page.getByText('Service Package');
@@ -29,6 +30,7 @@ class StopsPage {
         this.tripPageButton = page.getByRole('link', { name: 'commute Trips' });
         this.addStopButton = page.getByRole('button', { name: 'add' });
         this.createButton = page.getByRole('button', { name: 'Create' });
+        this.dateCancelButton = page.getByRole('button', { name: 'Cancel' }).nth(1);
         //getByText
         //this.selectDate = page.getByText('20', { exact: true });
     }
@@ -46,6 +48,11 @@ class StopsPage {
 
     async selectTeamMember(value) {
         await this.teamMemberField.click();
+        await this.page.getByRole('option', { name: value }).click();
+    }
+
+    async selectStopType(value) {
+        await this.stopTypeField.click();
         await this.page.getByRole('option', { name: value }).click();
     }
 
@@ -75,9 +82,16 @@ class StopsPage {
         await this.tripDateCheckBox.click();
     }
 
+    async selectFutureDate(value) {
+        await this.tripDateField.fill(value);
+        await this.dateCancelButton.click();//to close the datepicker
+
+        await this.page.waitForTimeout(5000);
+    }
+
     async createStop() {
         await this.createButton.click();
-        await this.page.waitForTimeout(1000);
+        await this.page.waitForTimeout(2000);
     }
 
 }

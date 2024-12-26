@@ -45,5 +45,37 @@
         "length": "10",
         "width": "10",
         "height": "10"
+    },
+
+    "stopFutureAssignedDetails": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "FUTUREDATEASSIGNED",
+        "teamMember": "Automation Stop Member",
+        "customerManual": "Future Assigned Customer",
+        "destination": "PaddingtonNSW 2021, Australia",
+        "phone": "+61423456789",
+        "email": "test@gmail.com",
+        "quantity": "10",
+        "volume": "10",
+        "weight": "10",
+        "length": "10",
+        "width": "10",
+        "height": "10"
+    },
+
+    "stopFutureUnassignedDetails": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "FUTUREDATEUNASSIGNED",
+        "teamMember": "Unassigned",
+        "customerManual": "Future Unassigned Customer",
+        "destination": "Surry HillsNSW, Australia",
+        "phone": "+61423456789",
+        "email": "test@gmail.com",
+        "quantity": "10",
+        "volume": "10",
+        "weight": "10",
+        "length": "10",
+        "width": "10",
+        "height": "10"
     }
 }

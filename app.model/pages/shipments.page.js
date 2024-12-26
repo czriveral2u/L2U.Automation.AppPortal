@@ -71,7 +71,7 @@ class ShipmentsPage {
 
     async createShipment() {
         await this.createShipmentButton.click();
-        await this.page.waitForTimeout(1000);
+        await this.page.waitForTimeout(2000);
     }
 }
 
