@@ -1,6 +1,7 @@
 //Base Page = Use for Common Functionality
 const { expect } = require("@playwright/test");
 const data  = require('../data/test-data.json');
+const fs = require('fs');
 
 class CommonAction {
     constructor(page) {
@@ -72,6 +73,26 @@ class CommonAction {
         return yyyymmdd;
     }
 
+    // Method to check if a file exists
+    async fileExists(filePath) {
+        const FileExists = fs.existsSync(filePath);
+        if (FileExists) {
+            console.log(`File exists: ${filePath}`);
+        } else {
+            console.log(`File does not exist`);
+        }
+        return FileExists;
+    }
+
+    // Method to delete a file
+    async deleteFile(filePath) {
+        if (fs.existsSync(filePath)) {
+            fs.unlinkSync(filePath);
+            console.log(`File deleted: ${filePath}`);
+        } else {
+            console.log(`File does not exist`);
+        }
+    }
 }
 
 module.exports = CommonAction;  // Use `module.exports` for CommonJS  
