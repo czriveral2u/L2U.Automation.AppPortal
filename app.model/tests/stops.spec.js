@@ -255,4 +255,12 @@ test.describe("Stops Tests", () => {
       await stop.updateStop(); //click update button  
     });
 
+    test('Export Stops', async ({ page }) => {
+      const stop = new StopPage(page);
+
+      await stop.exportStops(data.downloadStopsPath); // Call the method
+      
+      //add additional verification logic here if needed
+    });
+
 });

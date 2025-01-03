@@ -41,5 +41,7 @@
         "email": "runnerautomation+standalone@gmail.com",
         "password": "P@ssw0rd24!",
         "name": "Automation Standalone"
-    }
+    },
+    
+    "downloadStopsPath": "downloads/exported_stops.xlsx"
 }

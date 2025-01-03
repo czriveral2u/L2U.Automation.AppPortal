@@ -35,6 +35,7 @@ class StopsPage {
         this.referenceNumberView = page.getByRole('link', { name: 'Reference Number keyboard_arrow_down' });
         this.sourceReferenceView = page.getByRole('link', { name: 'Source Reference keyboard_arrow_down' });
         this.sourceReferenceOption = page.getByRole('link', { name: 'Source Reference' });
+        this.exportStopsButton = page.getByRole('button', { name: 'get_app' });       
         //getByText
         //this.selectDate = page.getByText('20', { exact: true });
     }
@@ -123,6 +124,14 @@ class StopsPage {
     
     async editStop(value) {  
     await this.page.getByRole('row', { name: value +' avatar' }).getByRole('button', { name: 'Edit' }).first().click();
+    }
+
+    async exportStops(value) {       
+        await this.stopPageButton.click(); // Navigate to Stops page
+        const downloadPromise = this.page.waitForEvent('download');
+        await this.exportStopsButton.click(); // Click export button
+        const download = await downloadPromise;
+        await download.saveAs(value);
     }
 }
 
