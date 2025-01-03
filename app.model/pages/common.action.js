@@ -48,6 +48,14 @@ class CommonAction {
         return formattedDate;
     }
 
+    async getCurrentDate() {
+        const today = new Date();
+
+        let formattedDate = await this.formatDate(today); //format date
+        
+        return formattedDate;
+    }
+
     //Method to format Date
     async formatDate(date) {
         var d = new Date(date),

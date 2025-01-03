@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const CommonAction = require('../pages/common.action.js'); 
 const LoginPage = require('../pages/login.page.js');
 const StopPage = require('../pages/stops.page.js');
+const StopDetailsPage = require('../pages/stopDetails.page.js');
 const TripPage = require('../pages/trips.page.js');
 
 const data  = require('../data/test-data.json');
@@ -138,7 +139,7 @@ test.describe("Stops Tests", () => {
         stopData.stopFutureAssignedDetails.height
       ); // fill up load details
       let futureDate = await action.getFutureDate(); //get future date
-      await stop.selectFutureDate(futureDate.toString()); //select date  
+      await stop.selectDate(futureDate.toString()); //select date  
       await stop.createStop(); //click create button
     });
 
@@ -170,7 +171,7 @@ test.describe("Stops Tests", () => {
       ); // fill up load details
       await stop.tickSelectDate(); //tick select date  
       let futureDate = await action.getFutureDate(); //get future date
-      await stop.selectFutureDate(futureDate.toString()); //select date  
+      await stop.selectDate(futureDate.toString()); //select date  
       await stop.createStop(); //click create button
     });
 
@@ -198,4 +199,60 @@ test.describe("Stops Tests", () => {
       ); // fill up load details
       await stop.createStop(); //click create button
     });
+
+    test('Updating of Stop from current to future', async ({ page }) => {
+      const stop = new StopPage(page); // Create an instance of LoginPage
+      const action = new CommonAction(page); 
+  
+      //precondition
+      await stop.openAddStop(); //Open stop form
+      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
+      await stop.selectTeamMember(
+        stopData.stopCurrentToFuture.teamMember
+      );
+      await stop.fillUpSourceReference(
+        stopData.stopCurrentToFuture.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopCurrentToFuture.customerAuto
+      ); //input customer details
+      await stop.createStop(); //click create button
+
+      //Update Stop Details
+      await stop.selectSourceReferenceView();
+      await stop.editStop(stopData.stopCurrentToFuture.sourceRef);
+      let futureDate = await action.getFutureDate(); //get future date
+      await stop.selectDate(futureDate.toString()); //select date
+      await stop.updateStop(); //click update button  
+    });
+
+    test('Updating of Stop from future to current', async ({ page }) => {
+      const stop = new StopPage(page); // Create an instance of LoginPage
+      const action = new CommonAction(page); 
+  
+      //precondition
+      await stop.openAddStop(); //Open stop form
+      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
+      await stop.selectTeamMember(
+        stopData.stopFutureToCurrent.teamMember
+      );
+      await stop.fillUpSourceReference(
+        stopData.stopFutureToCurrent.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopFutureToCurrent.customerAuto
+      ); //input customer details
+      let futureDate = await action.getFutureDate(); //get future date
+      await stop.selectDate(futureDate.toString()); //select date  
+      await stop.createStop(); //click create button
+
+
+      //Update Stop Details
+      await stop.selectSourceReferenceView();
+      await stop.editStop(stopData.stopFutureToCurrent.sourceRef);
+      let currentDate = await action.getCurrentDate(); //get future date
+      await stop.selectDate(currentDate.toString()); //select date
+      await stop.updateStop(); //click update button  
+    });
+
 });

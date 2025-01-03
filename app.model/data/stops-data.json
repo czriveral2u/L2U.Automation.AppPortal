@@ -90,5 +90,19 @@
         "length": "10",
         "width": "10",
         "height": "10"
+    },
+
+    "stopCurrentToFuture": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "STOPCURRFUTURE",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1"
+    },
+
+    "stopFutureToCurrent": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "STOPFUTURECURR",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1"
     }
 }

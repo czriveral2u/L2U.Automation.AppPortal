@@ -30,7 +30,11 @@ class StopsPage {
         this.tripPageButton = page.getByRole('link', { name: 'commute Trips' });
         this.addStopButton = page.getByRole('button', { name: 'add' });
         this.createButton = page.getByRole('button', { name: 'Create' });
+        this.updateButton = page.getByRole('button', { name: 'Update' });
         this.dateCancelButton = page.getByRole('button', { name: 'Cancel' }).nth(1);
+        this.referenceNumberView = page.getByRole('link', { name: 'Reference Number keyboard_arrow_down' });
+        this.sourceReferenceView = page.getByRole('link', { name: 'Source Reference keyboard_arrow_down' });
+        this.sourceReferenceOption = page.getByRole('link', { name: 'Source Reference' });
         //getByText
         //this.selectDate = page.getByText('20', { exact: true });
     }
@@ -72,7 +76,8 @@ class StopsPage {
     async fillUpAutoCustomerDetails(name) {
         await this.customerName.click();
         await this.customerName.fill(name);
-        await this.page.getByText(name).click();
+        await this.page.locator('#autocomplete-results').getByText(name).click();
+
     }
 
     async fillUpLoadDetails(quantity, volume, weight, length, width, height) {
@@ -88,7 +93,7 @@ class StopsPage {
         await this.tripDateCheckBox.click();
     }
 
-    async selectFutureDate(value) {
+    async selectDate(value) {
         await this.tripDateField.fill(value);
         await this.dateCancelButton.click();//to close the datepicker
     }
@@ -98,6 +103,27 @@ class StopsPage {
         await this.page.waitForTimeout(2000);
     }
 
+    async updateStop() {
+        await this.updateButton.click();
+        await this.page.waitForTimeout(2000);
+    }
+
+    async selectSourceReferenceView() {
+        await this.referenceNumberView.click();
+        await this.sourceReferenceOption.click();
+        await this.sourceReferenceView.click();
+    }
+
+    async openStopDetails(value) {  
+        const page1Promise = this.page.waitForEvent('popup');
+        await this.page.getByRole('link', { name: value }).click();
+        const page1 = await page1Promise;
+        await page1.waitForLoadState('domcontentloaded');
+    }
+    
+    async editStop(value) {  
+    await this.page.getByRole('row', { name: value +' avatar' }).getByRole('button', { name: 'Edit' }).first().click();
+    }
 }
 
 module.exports = StopsPage;  // Use `module.exports` for CommonJS  
