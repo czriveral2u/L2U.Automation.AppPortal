@@ -69,22 +69,22 @@ test.describe("Shipment Tests", () => {
         const shipment = new ShipmentsPage(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentUnassignedDetails.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentUnassignedDetails.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentNoDateDetails.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentNoDateDetails.sourceRef); // Input source reference
         await shipment.fillUpCustomerDetails( // Fill up customer details
-            shipmentData.shipmentUnassignedDetails.pickup,
-            shipmentData.shipmentUnassignedDetails.dropOff,
-            shipmentData.shipmentUnassignedDetails.customerManual,
-            shipmentData.shipmentUnassignedDetails.phone,
-            shipmentData.shipmentUnassignedDetails.email
+            shipmentData.shipmentNoDateDetails.pickup,
+            shipmentData.shipmentNoDateDetails.dropOff,
+            shipmentData.shipmentNoDateDetails.customerManual,
+            shipmentData.shipmentNoDateDetails.phone,
+            shipmentData.shipmentNoDateDetails.email
         );
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.shipmentUnassignedDetails.quantity,
-            shipmentData.shipmentUnassignedDetails.volume,
-            shipmentData.shipmentUnassignedDetails.weight,
-            shipmentData.shipmentUnassignedDetails.length,
-            shipmentData.shipmentUnassignedDetails.width,
-            shipmentData.shipmentUnassignedDetails.height
+            shipmentData.shipmentNoDateDetails.quantity,
+            shipmentData.shipmentNoDateDetails.volume,
+            shipmentData.shipmentNoDateDetails.weight,
+            shipmentData.shipmentNoDateDetails.length,
+            shipmentData.shipmentNoDateDetails.width,
+            shipmentData.shipmentNoDateDetails.height
         );
         await shipment.createShipment();
     });
@@ -94,22 +94,22 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page); // Define `action` here
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentUnassignedDetails.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentUnassignedDetails.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentFutureUnssignedDetails.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentFutureUnssignedDetails.sourceRef); // Input source reference
         await shipment.fillUpCustomerDetails( // Fill up customer details
-            shipmentData.shipmentUnassignedDetails.pickup,
-            shipmentData.shipmentUnassignedDetails.dropOff,
-            shipmentData.shipmentUnassignedDetails.customerManual,
-            shipmentData.shipmentUnassignedDetails.phone,
-            shipmentData.shipmentUnassignedDetails.email
+            shipmentData.shipmentFutureUnssignedDetails.pickup,
+            shipmentData.shipmentFutureUnssignedDetails.dropOff,
+            shipmentData.shipmentFutureUnssignedDetails.customerManual,
+            shipmentData.shipmentFutureUnssignedDetails.phone,
+            shipmentData.shipmentFutureUnssignedDetails.email
         );
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.shipmentUnassignedDetails.quantity,
-            shipmentData.shipmentUnassignedDetails.volume,
-            shipmentData.shipmentUnassignedDetails.weight,
-            shipmentData.shipmentUnassignedDetails.length,
-            shipmentData.shipmentUnassignedDetails.width,
-            shipmentData.shipmentUnassignedDetails.height
+            shipmentData.shipmentFutureUnssignedDetails.quantity,
+            shipmentData.shipmentFutureUnssignedDetails.volume,
+            shipmentData.shipmentFutureUnssignedDetails.weight,
+            shipmentData.shipmentFutureUnssignedDetails.length,
+            shipmentData.shipmentFutureUnssignedDetails.width,
+            shipmentData.shipmentFutureUnssignedDetails.height
         );
         await shipment.tickSelectDate(); // Tick select date 
         let futureDate = await action.getFutureDate(); // Get future date
@@ -122,22 +122,22 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page); // Define `action` here
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentAssignedDetails.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentUnassignedDetails.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentFutureAssignedDetails.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentFutureAssignedDetails.sourceRef); // Input source reference
         await shipment.fillUpCustomerDetails( // Fill up customer details
-            shipmentData.shipmentUnassignedDetails.pickup,
-            shipmentData.shipmentUnassignedDetails.dropOff,
-            shipmentData.shipmentUnassignedDetails.customerManual,
-            shipmentData.shipmentUnassignedDetails.phone,
-            shipmentData.shipmentUnassignedDetails.email
+            shipmentData.shipmentFutureAssignedDetails.pickup,
+            shipmentData.shipmentFutureAssignedDetails.dropOff,
+            shipmentData.shipmentFutureAssignedDetails.customerManual,
+            shipmentData.shipmentFutureAssignedDetails.phone,
+            shipmentData.shipmentFutureAssignedDetails.email
         );
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.shipmentUnassignedDetails.quantity,
-            shipmentData.shipmentUnassignedDetails.volume,
-            shipmentData.shipmentUnassignedDetails.weight,
-            shipmentData.shipmentUnassignedDetails.length,
-            shipmentData.shipmentUnassignedDetails.width,
-            shipmentData.shipmentUnassignedDetails.height
+            shipmentData.shipmentFutureAssignedDetails.quantity,
+            shipmentData.shipmentFutureAssignedDetails.volume,
+            shipmentData.shipmentFutureAssignedDetails.weight,
+            shipmentData.shipmentFutureAssignedDetails.length,
+            shipmentData.shipmentFutureAssignedDetails.width,
+            shipmentData.shipmentFutureAssignedDetails.height
         );
         await shipment.tickSelectDate(); // Tick select date 
         let futureDate = await action.getFutureDate(); // Get future date
