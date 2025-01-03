@@ -1,5 +1,6 @@
 //Shipments Page = Page Object for Shipments Page
 const { expect } = require("@playwright/test");
+
 const data = require('../data/test-data.json');
 
 class ShipmentsPage {
@@ -20,11 +21,13 @@ class ShipmentsPage {
         this.loadLength = page.getByLabel('Length');
         this.loadWidth = page.getByLabel('Width');
         this.loadHeight = page.getByLabel('Height');
+        this.tripDateField = page.getByLabel('Trip Date', { exact: true });
 
         // getByRole
         this.shipmentsPageButton = page.getByRole('link', { name: 'directions_car Shipments' });
         this.addShipmentButton = page.getByRole('button', { name: 'add' });
         this.createShipmentButton = page.getByRole('button', { name: 'Create' });
+        this.dateCancelButton = page.getByRole('button', { name: 'Cancel' }).nth(1);
 
         // getByLocator
         this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
@@ -69,6 +72,10 @@ class ShipmentsPage {
         await this.tripDateCheckBox.click();
     }
 
+    async selectDate(value) {
+        await this.tripDateField.fill(value);
+        await this.dateCancelButton.click();//to close the datepicker
+    }
     async createShipment() {
         await this.createShipmentButton.click();
         await this.page.waitForTimeout(2000);

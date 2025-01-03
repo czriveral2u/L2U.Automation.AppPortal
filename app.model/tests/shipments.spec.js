@@ -89,4 +89,63 @@ test.describe("Shipment Tests", () => {
         await shipment.createShipment();
     });
 
+    test('Create Unassigned Future Dated Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page); // Define `action` here
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentUnassignedDetails.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentUnassignedDetails.sourceRef); // Input source reference
+        await shipment.fillUpCustomerDetails( // Fill up customer details
+            shipmentData.shipmentUnassignedDetails.pickup,
+            shipmentData.shipmentUnassignedDetails.dropOff,
+            shipmentData.shipmentUnassignedDetails.customerManual,
+            shipmentData.shipmentUnassignedDetails.phone,
+            shipmentData.shipmentUnassignedDetails.email
+        );
+        await shipment.fillUpLoadDetails( // Fill up load details
+            shipmentData.shipmentUnassignedDetails.quantity,
+            shipmentData.shipmentUnassignedDetails.volume,
+            shipmentData.shipmentUnassignedDetails.weight,
+            shipmentData.shipmentUnassignedDetails.length,
+            shipmentData.shipmentUnassignedDetails.width,
+            shipmentData.shipmentUnassignedDetails.height
+        );
+        await shipment.tickSelectDate(); // Tick select date 
+        let futureDate = await action.getFutureDate(); // Get future date
+        await shipment.selectDate(futureDate.toString()); // Select date  
+        await shipment.createShipment(); // Click create button
+    });
+
+    test('Create Assigned Future Dated Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page); // Define `action` here
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentAssignedDetails.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentUnassignedDetails.sourceRef); // Input source reference
+        await shipment.fillUpCustomerDetails( // Fill up customer details
+            shipmentData.shipmentUnassignedDetails.pickup,
+            shipmentData.shipmentUnassignedDetails.dropOff,
+            shipmentData.shipmentUnassignedDetails.customerManual,
+            shipmentData.shipmentUnassignedDetails.phone,
+            shipmentData.shipmentUnassignedDetails.email
+        );
+        await shipment.fillUpLoadDetails( // Fill up load details
+            shipmentData.shipmentUnassignedDetails.quantity,
+            shipmentData.shipmentUnassignedDetails.volume,
+            shipmentData.shipmentUnassignedDetails.weight,
+            shipmentData.shipmentUnassignedDetails.length,
+            shipmentData.shipmentUnassignedDetails.width,
+            shipmentData.shipmentUnassignedDetails.height
+        );
+        await shipment.tickSelectDate(); // Tick select date 
+        let futureDate = await action.getFutureDate(); // Get future date
+        await shipment.selectDate(futureDate.toString()); // Select date  
+        await shipment.createShipment(); // Click create button
+    });
+
+
+
+
 });
