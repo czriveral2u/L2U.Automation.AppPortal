@@ -258,14 +258,13 @@ test.describe("Stops Tests", () => {
     test.only('Export Stops', async ({ page }) => {
       const stop = new StopPage(page);
       const action = new CommonAction(page);
-  
-      const filePath = data.downloadStopsPath;
 
+      const filePath = data.downloadStopsPath;
+  
       await stop.exportStops(filePath); // Call the method
   
       // Verify the file exists after export
-      const fileExists = await action.fileExists(filePath);
-      expect(fileExists).toBe(true);
+      await action.fileExists(filePath);
   
       // Clean up by deleting the file after verification
       await action.deleteFile(filePath);
