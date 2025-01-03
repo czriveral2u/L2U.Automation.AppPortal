@@ -174,4 +174,28 @@ test.describe("Stops Tests", () => {
       await stop.createStop(); //click create button
     });
 
+    test('Create Stops with autofill customer contact', async ({ page }) => {
+      const stop = new StopPage(page); // Create an instance of LoginPage
+  
+      await stop.openAddStop(); //Open stop form
+      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
+      await stop.selectTeamMember(
+        stopData.stopAutoCustomer.teamMember
+      );
+      await stop.fillUpSourceReference(
+        stopData.stopAutoCustomer.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopAutoCustomer.customerAuto
+      ); //input customer details
+      await stop.fillUpLoadDetails(
+        stopData.stopAutoCustomer.quantity, 
+        stopData.stopAutoCustomer.volume, 
+        stopData.stopAutoCustomer.weight, 
+        stopData.stopAutoCustomer.length, 
+        stopData.stopAutoCustomer.width, 
+        stopData.stopAutoCustomer.height
+      ); // fill up load details
+      await stop.createStop(); //click create button
+    });
 });

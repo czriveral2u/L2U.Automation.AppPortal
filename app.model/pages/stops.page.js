@@ -69,6 +69,12 @@ class StopsPage {
         await this.customerEmail.fill(email);
     }
 
+    async fillUpAutoCustomerDetails(name) {
+        await this.customerName.click();
+        await this.customerName.fill(name);
+        await this.page.getByText(name).click();
+    }
+
     async fillUpLoadDetails(quantity, volume, weight, length, width, height) {
         await this.loadQuantity.fill(quantity);
         await this.loadVolume.fill(volume);
@@ -85,8 +91,6 @@ class StopsPage {
     async selectFutureDate(value) {
         await this.tripDateField.fill(value);
         await this.dateCancelButton.click();//to close the datepicker
-
-        await this.page.waitForTimeout(5000);
     }
 
     async createStop() {

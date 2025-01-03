@@ -77,5 +77,18 @@
         "length": "10",
         "width": "10",
         "height": "10"
+    },
+
+    "stopAutoCustomer": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "AUTOCUSTOMER",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1",
+        "quantity": "10",
+        "volume": "10",
+        "weight": "10",
+        "length": "10",
+        "width": "10",
+        "height": "10"
     }
 }
