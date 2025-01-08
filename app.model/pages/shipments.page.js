@@ -59,6 +59,19 @@ class ShipmentsPage {
         await this.customerEmail.fill(email);
     }
 
+    async fillUpAutoCustomerDetails(pickup, dropOff, name) {
+        await this.pickup.click();
+        await this.pickup.fill(pickup);
+        await this.page.getByText(pickup).click();
+        await this.dropOff.click();
+        await this.dropOff.fill(dropOff);
+        await this.page.getByText(dropOff).click();
+        await this.customerName.click();
+        await this.customerName.fill(name);
+        await this.page.locator('#autocomplete-results').getByText(name).click();
+
+    }
+
     async fillUpLoadDetails(quantity, volume, weight, length, width, height) {
         await this.loadQuantity.fill(quantity);
         await this.loadVolume.fill(volume);

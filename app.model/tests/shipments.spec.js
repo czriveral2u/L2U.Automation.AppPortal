@@ -65,6 +65,29 @@ test.describe("Shipment Tests", () => {
         await shipment.createShipment();
     });
 
+    test('Create Shipment with autofill customer contact', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentAutoCustomer.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentAutoCustomer.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
+            shipmentData.shipmentAutoCustomer.pickup,
+            shipmentData.shipmentAutoCustomer.dropOff,
+            shipmentData.shipmentAutoCustomer.customerAuto
+        );
+        await shipment.fillUpLoadDetails( // Fill up load details
+            shipmentData.shipmentAutoCustomer.quantity,
+            shipmentData.shipmentAutoCustomer.volume,
+            shipmentData.shipmentAutoCustomer.weight,
+            shipmentData.shipmentAutoCustomer.length,
+            shipmentData.shipmentAutoCustomer.width,
+            shipmentData.shipmentAutoCustomer.height
+        );
+        await shipment.tickSelectDate();
+        await shipment.createShipment();
+    });
+
     test('Create Shipment with no Trip Date', async ({ page }) => {
         const shipment = new ShipmentsPage(page);
 

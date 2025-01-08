@@ -78,5 +78,21 @@
         "length": "8",
         "width": "10",
         "height": "10"
+    },
+    "shipmentAutoCustomer": {
+        "servicePackage1": "Service Package 1",
+        "teamMember": "Automation Stop Member",
+        "sourceRef": "AUTOFILLCUSTOMER",
+        "pickup": "PaddingtonNSW 2021, Australia",
+        "dropOff": "Surry HillsNSW 2010, Australia",
+        "customerAuto": "Customer Auto 1",
+        "phone": "+02123456789",
+        "email": "customer@example.com",
+        "quantity": "5",
+        "volume": "5",
+        "weight": "8",
+        "length": "8",
+        "width": "10",
+        "height": "10"
     }
 }
