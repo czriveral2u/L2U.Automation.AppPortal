@@ -255,6 +255,78 @@ test.describe("Stops Tests", () => {
       await stop.updateStop(); //click update button  
     });
 
+    test('Updating customer contact details and destination', async ({ page }) => {
+      const stop = new StopPage(page);
+  
+      //precondition
+      await stop.openAddStop(); //Open stop form
+      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
+      await stop.selectTeamMember(
+        stopData.updateCustomer.teamMember
+      );
+      await stop.fillUpSourceReference(
+        stopData.updateCustomer.sourceRef
+      ); // input source ref
+      await stop.fillUpCustomerDetails(
+        stopData.updateCustomer.customerManual, 
+        stopData.updateCustomer.destination, 
+        stopData.updateCustomer.phone, 
+        stopData.updateCustomer.email
+      ); //input customer details
+      await stop.createStop(); //click create button
+
+      //Update Stop Details
+      await stop.selectSourceReferenceView();
+      await stop.editStop(stopData.updateCustomer.sourceRef);
+      await stop.fillUpCustomerDetails(
+        stopData.updateCustomer.newCustomerManual, 
+        stopData.updateCustomer.newDestination, 
+        stopData.updateCustomer.newPhone, 
+        stopData.updateCustomer.newEmail
+      ); //input customer details
+      await stop.updateStop(); //click update button  
+    });
+
+    test('Updating Load of a Stop', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page); 
+  
+      //precondition
+      await stop.openAddStop(); //Open stop form
+      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
+      await stop.selectTeamMember(
+        stopData.updateLoad.teamMember
+      );
+      await stop.fillUpSourceReference(
+        stopData.updateLoad.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.updateLoad.customerAuto
+      ); //input customer details
+      await stop.fillUpLoadDetails(
+        stopData.updateLoad.quantity, 
+        stopData.updateLoad.volume, 
+        stopData.updateLoad.weight, 
+        stopData.updateLoad.length, 
+        stopData.updateLoad.width, 
+        stopData.updateLoad.height
+      ); // fill up load details
+      await stop.createStop(); //click create button
+
+      //Update Stop Details
+      await stop.selectSourceReferenceView();
+      await stop.editStop(stopData.updateLoad.sourceRef);
+      await stop.fillUpLoadDetails(
+        stopData.updateLoad.newQuantity, 
+        stopData.updateLoad.newVolume, 
+        stopData.updateLoad.newVolume, 
+        stopData.updateLoad.newLength, 
+        stopData.updateLoad.newWidth, 
+        stopData.updateLoad.newHeight
+      ); // fill up load details
+      await stop.updateStop(); //click update button  
+    });
+
     test('Export Stops', async ({ page }) => {
       const stop = new StopPage(page);
 

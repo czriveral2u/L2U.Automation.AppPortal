@@ -104,5 +104,38 @@
         "sourceRef": "STOPFUTURECURR",
         "teamMember": "Automation Stop Member",
         "customerAuto": "Customer Auto 1"
+    },
+
+    "updateCustomer": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "UPDATECUSTOMER",
+        "teamMember": "Automation Stop Member",
+        "customerManual": "Old Customer",
+        "destination": "PaddingtonNSW 2021, Australia",
+        "phone": "+61423456789",
+        "email": "test@gmail.com",
+        "newCustomerManual": "New Customer",
+        "newDestination": "Surry HillsNSW, Australia",
+        "newPhone": "+61444455566",
+        "newEmail": "newtest@gmail.com"
+    },
+    
+    "updateLoad": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "UPDATELOAD",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1",
+        "quantity": "10",
+        "volume": "10",
+        "weight": "10",
+        "length": "10",
+        "width": "10",
+        "height": "10",
+        "newQuantity": "20",
+        "newVolume": "20",
+        "newWeight": "20",
+        "newLength": "30",
+        "newWidth": "30",
+        "newHeight": "30"
     }
 }

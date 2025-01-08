@@ -90,6 +90,7 @@ class ShipmentsPage {
         await this.dateCancelButton.click();//to close the datepicker
     }
     async createShipment() {
+        await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
         await this.page.waitForTimeout(2000);
     }

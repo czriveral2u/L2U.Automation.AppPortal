@@ -100,11 +100,13 @@ class StopsPage {
     }
 
     async createStop() {
+        await this.page.waitForTimeout(500);
         await this.createButton.click();
         await this.page.waitForTimeout(2000);
     }
 
     async updateStop() {
+        await this.page.waitForTimeout(500);
         await this.updateButton.click();
         await this.page.waitForTimeout(2000);
     }
@@ -123,7 +125,7 @@ class StopsPage {
     }
     
     async editStop(value) {  
-    await this.page.getByRole('row', { name: value +' avatar' }).getByRole('button', { name: 'Edit' }).first().click();
+        await this.page.getByRole('row', { name: value +' avatar' }).getByRole('button', { name: 'Edit' }).first().click();
     }
 
     async exportStops(value) {       
