@@ -81,7 +81,7 @@
     },
     "shipmentAutoCustomer": {
         "servicePackage1": "Service Package 1",
-        "teamMember": "Automation Stop Member",
+        "teamMember": "Automation Shipment Member",
         "sourceRef": "AUTOFILLCUSTOMER",
         "pickup": "PaddingtonNSW 2021, Australia",
         "dropOff": "Surry HillsNSW 2010, Australia",
@@ -94,5 +94,35 @@
         "length": "8",
         "width": "10",
         "height": "10"
+    },
+    "shipmentCurrentToFuture": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "SHIPMENTCURRFUTURE",
+        "teamMember": "Automation Shipment Member",
+        "customerAuto": "Customer Auto 1"
+    },
+    "shipmentFutureToCurrent": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "SHIPMENTFUTURECURR",
+        "teamMember": "Automation Shipment Member",
+        "customerAuto": "Customer Auto 1"
+    },
+    "shipmentDifferentDOdate": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "DIFFDROPOFFDATE",
+        "teamMember": "Automation Shipment Member",
+        "customerAuto": "Customer Auto 1"
+    },
+    "shipmentTrackinglinkCurrent": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "TRACKLINKCURRENT",
+        "teamMember": "Automation Shipment Member",
+        "customerAuto": "Customer Auto 1"
+    },
+    "shipmentTrackinglinkFuture": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "TRACKLINKFUTURE",
+        "teamMember": "Automation Shipment Member",
+        "customerAuto": "Customer Auto 1"
     }
 }

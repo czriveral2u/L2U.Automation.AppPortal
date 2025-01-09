@@ -28,6 +28,9 @@ class ShipmentsPage {
         this.addShipmentButton = page.getByRole('button', { name: 'add' });
         this.createShipmentButton = page.getByRole('button', { name: 'Create' });
         this.dateCancelButton = page.getByRole('button', { name: 'Cancel' }).nth(1);
+        this.referenceNumberView = page.getByRole('link', { name: 'Reference Number keyboard_arrow_down' });
+        this.sourceReferenceView = page.getByRole('link', { name: 'Source Reference keyboard_arrow_down' });
+        this.sourceReferenceOption = page.getByRole('link', { name: 'Source Reference' });
 
         // getByLocator
         this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
@@ -94,6 +97,29 @@ class ShipmentsPage {
         await this.createShipmentButton.click();
         await this.page.waitForTimeout(2000);
     }
+
+    async editShipment(value) {
+        await this.page.getByRole('row', { name: value + ' avatar' }).getByRole('button', { name: 'Edit' }).first().click();
+    }
+
+    async updateShipment(value) {
+        await this.page.getByRole('button', { name: 'Update' }).click();
+    }
+
+    async selectSourceReferenceView() {
+        await this.referenceNumberView.click();
+        await this.sourceReferenceOption.click();
+        await this.sourceReferenceView.click();
+    }
+
+    async selectDropoffOptions() {
+        await this.page.getByRole('button', { name: 'Drop off Options' }).click();
+    }
+
+    // async createTrackingLink() {
+    //     await this.page.getByTitle('Create tracking link').click();
+    // }
+
 }
 
 module.exports = ShipmentsPage;

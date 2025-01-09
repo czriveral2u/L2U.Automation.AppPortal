@@ -168,7 +168,80 @@ test.describe("Shipment Tests", () => {
         await shipment.createShipment(); // Click create button
     });
 
+    test('Updating of Shipment from current to future', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page); // Define `action` here
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentCurrentToFuture.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentCurrentToFuture.sourceRef); // input source ref
+        await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
+            shipmentData.shipmentAutoCustomer.pickup,
+            shipmentData.shipmentAutoCustomer.dropOff,
+            shipmentData.shipmentAutoCustomer.customerAuto
+        );
+        await shipment.tickSelectDate();
+        await shipment.createShipment(); //click create button
+
+        //Update Shipment Details
+        await shipment.selectSourceReferenceView();
+        await shipment.editShipment(shipmentData.shipmentCurrentToFuture.sourceRef);
+        let futureDate = await action.getFutureDate(); //get future date
+        await shipment.selectDate(futureDate.toString()); //select date
+        await shipment.updateShipment(); //click update button  
+    });
+
+    test('Updating of Shipment from future to current', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page); // Define `action` here
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentFutureToCurrent.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentFutureToCurrent.sourceRef); // input source ref
+        await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
+            shipmentData.shipmentAutoCustomer.pickup,
+            shipmentData.shipmentAutoCustomer.dropOff,
+            shipmentData.shipmentAutoCustomer.customerAuto
+        );
+        let futureDate = await action.getFutureDate(); //get future date
+        await shipment.selectDate(futureDate.toString()); //select date
+        await shipment.createShipment(); //click create button
+
+        //Update Shipment Details
+        await shipment.selectSourceReferenceView();
+        await shipment.editShipment(shipmentData.shipmentCurrentToFuture.sourceRef);
+        let currentDate = await action.getCurrentDate(); //get future date
+        await shipment.selectDate(currentDate.toString());
+        await shipment.updateShipment(); //click update button  
+    });
 
 
+    test('Create Shipment with different Drop off Date', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentDifferentDOdate.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDifferentDOdate.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
+            shipmentData.shipmentAutoCustomer.pickup,
+            shipmentData.shipmentAutoCustomer.dropOff,
+            shipmentData.shipmentAutoCustomer.customerAuto
+        );
+        await shipment.fillUpLoadDetails( // Fill up load details
+            shipmentData.shipmentAutoCustomer.quantity,
+            shipmentData.shipmentAutoCustomer.volume,
+            shipmentData.shipmentAutoCustomer.weight,
+            shipmentData.shipmentAutoCustomer.length,
+            shipmentData.shipmentAutoCustomer.width,
+            shipmentData.shipmentAutoCustomer.height
+        );
+
+        await shipment.tickSelectDate();
+        await shipment.selectDropoffOptions();
+        let futureDate = await action.getFutureDate(); //get future date
+        await shipment.selectDate(futureDate.toString()); //select date
+        await shipment.createShipment();
+    });
 
 });
