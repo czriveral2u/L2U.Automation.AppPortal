@@ -8,10 +8,7 @@ class StopsPage {
         this.page = page;
         //locator
         this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
-        //this.stopTypeField = page.locator('div:nth-child(3) > .md-field > .v-select').click();
-        //this.servicePackageField = page.locator('/html/body/div[2]/div/div/div[3]/div/div/div[1]/div');
         //getByLabel
-        //this.servicePackageField = page.getByText('Service Package');
         this.sourceReference = page.getByLabel('Source Reference');
         this.customerName = page.getByLabel('Name');
         this.destination = page.getByLabel('Destination');
@@ -37,6 +34,7 @@ class StopsPage {
         this.exportStopsButton = page.getByRole('button', { name: 'get_app' });       
         //getByTestId
         this.teamMemberField = page.getByTestId('member-carrier-id');
+        this.stopTypeField = page.getByTestId('stop-type');
     }
 
     // Method to open add stop form

@@ -200,6 +200,62 @@ test.describe("Stops Tests", () => {
       await stop.createStop(); //click create button
     });
 
+    test.only('Create Stops with Pickup Type', async ({ page }) => {
+      const stop = new StopPage(page); // Create an instance of LoginPage
+  
+      await stop.openAddStop(); //Open stop form
+      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
+      await stop.selectTeamMember(
+        stopData.stopPickup.teamMember
+      );
+      await stop.selectStopType(
+        stopData.stopPickup.stopType
+      );
+      await stop.fillUpSourceReference(
+        stopData.stopPickup.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopPickup.customerAuto
+      ); //input customer details
+      await stop.fillUpLoadDetails(
+        stopData.stopPickup.quantity, 
+        stopData.stopPickup.volume, 
+        stopData.stopPickup.weight, 
+        stopData.stopPickup.length, 
+        stopData.stopPickup.width, 
+        stopData.stopPickup.height
+      ); // fill up load details
+      await stop.createStop(); //click create button
+    });
+
+    test.only('Create Stops with Drop Type', async ({ page }) => {
+      const stop = new StopPage(page); // Create an instance of LoginPage
+  
+      await stop.openAddStop(); //Open stop form
+      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
+      await stop.selectTeamMember(
+        stopData.stopDrop.teamMember
+      );
+      await stop.selectStopType(
+        stopData.stopDrop.stopType
+      );
+      await stop.fillUpSourceReference(
+        stopData.stopDrop.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopDrop.customerAuto
+      ); //input customer details
+      await stop.fillUpLoadDetails(
+        stopData.stopDrop.quantity, 
+        stopData.stopDrop.volume, 
+        stopData.stopDrop.weight, 
+        stopData.stopDrop.length, 
+        stopData.stopDrop.width, 
+        stopData.stopDrop.height
+      ); // fill up load details
+      await stop.createStop(); //click create button
+    });
+
     test('Updating of Stop from current to future', async ({ page }) => {
       const stop = new StopPage(page); // Create an instance of LoginPage
       const action = new CommonAction(page); 

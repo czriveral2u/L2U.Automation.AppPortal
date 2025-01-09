@@ -92,6 +92,34 @@
         "height": "10"
     },
 
+    "stopPickup": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "STOPPICKUP",
+        "stopType": "Pick Up",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1",
+        "quantity": "10",
+        "volume": "10",
+        "weight": "10",
+        "length": "10",
+        "width": "10",
+        "height": "10"
+    },
+    
+    "stopDrop": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "STOPDROP",
+        "stopType": "Drop",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1",
+        "quantity": "10",
+        "volume": "10",
+        "weight": "10",
+        "length": "10",
+        "width": "10",
+        "height": "10"
+    },
+
     "stopCurrentToFuture": {
         "servicePackage1": "Service Package 1",
         "sourceRef": "STOPCURRFUTURE",
