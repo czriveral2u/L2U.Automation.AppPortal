@@ -179,5 +179,13 @@
         "teamMember": "Automation Stop Member",
         "customerAuto": "Customer Auto 1",
         "newTeamMember": "Automation Extra Member"
+    },
+
+    "stopTeamRegion": {
+        "sourceRef": "STOPTEAMREGION",
+        "teamRegion": "TR Auto 2",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1",
+        "newTeamRegion": "TR Auto 3"
     }
 }

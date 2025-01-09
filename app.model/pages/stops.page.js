@@ -35,6 +35,7 @@ class StopsPage {
         //getByTestId
         this.teamMemberField = page.getByTestId('member-carrier-id');
         this.stopTypeField = page.getByTestId('stop-type');
+        this.teamRegionField = page.getByTestId('team-region').first();
     }
 
     // Method to open add stop form
@@ -51,6 +52,11 @@ class StopsPage {
     async selectTeamMember(value) {
         await this.teamMemberField.click();
         await this.page.getByRole('option', { name: value }).click();
+    }
+
+    async selectTeamRegion(value) {
+        await this.teamRegionField.click();
+        await this.page.getByRole('button', { name: value }).click();
     }
 
     async selectStopType(value) {

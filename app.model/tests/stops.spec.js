@@ -23,7 +23,6 @@ test.describe("Stops Tests", () => {
       const trip = new TripPage(page);
 
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.stopAssignedDetails.teamMember
       ); //select a driver
@@ -57,7 +56,6 @@ test.describe("Stops Tests", () => {
       const stop = new StopPage(page); // Create an instance of LoginPage
 
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.stopUnassignedDetails.teamMember
       ); //select a driver
@@ -87,7 +85,6 @@ test.describe("Stops Tests", () => {
       const stop = new StopPage(page); // Create an instance of LoginPage
 
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.stopNoDateDetails.teamMember
       );
@@ -117,7 +114,6 @@ test.describe("Stops Tests", () => {
       const action = new CommonAction(page); 
   
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.stopFutureAssignedDetails.teamMember
       );
@@ -148,7 +144,6 @@ test.describe("Stops Tests", () => {
       const action = new CommonAction(page); 
   
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.stopFutureUnassignedDetails.teamMember
       );
@@ -179,7 +174,6 @@ test.describe("Stops Tests", () => {
       const stop = new StopPage(page); // Create an instance of LoginPage
   
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.stopAutoCustomer.teamMember
       );
@@ -200,11 +194,10 @@ test.describe("Stops Tests", () => {
       await stop.createStop(); //click create button
     });
 
-    test.only('Create Stops with Pickup Type', async ({ page }) => {
+    test('Create Stops with Pickup Type', async ({ page }) => {
       const stop = new StopPage(page); // Create an instance of LoginPage
   
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.stopPickup.teamMember
       );
@@ -228,11 +221,10 @@ test.describe("Stops Tests", () => {
       await stop.createStop(); //click create button
     });
 
-    test.only('Create Stops with Drop Type', async ({ page }) => {
+    test('Create Stops with Drop Type', async ({ page }) => {
       const stop = new StopPage(page); // Create an instance of LoginPage
   
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.stopDrop.teamMember
       );
@@ -262,7 +254,6 @@ test.describe("Stops Tests", () => {
   
       //precondition
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.stopCurrentToFuture.teamMember
       );
@@ -288,7 +279,6 @@ test.describe("Stops Tests", () => {
   
       //precondition
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.stopFutureToCurrent.teamMember
       );
@@ -316,7 +306,6 @@ test.describe("Stops Tests", () => {
   
       //precondition
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.updateCustomer.teamMember
       );
@@ -349,7 +338,6 @@ test.describe("Stops Tests", () => {
   
       //precondition
       await stop.openAddStop(); //Open stop form
-      //await stop.selectServicePackage(data.servicePackage.servicePackage1) // select Service Package
       await stop.selectTeamMember(
         stopData.updateLoad.teamMember
       );
@@ -428,6 +416,34 @@ test.describe("Stops Tests", () => {
       await stop.editStop(stopData.stopAssignedToAnother.sourceRef);
       await stop.selectTeamMember(
         stopData.stopAssignedToAnother.newTeamMember
+      );
+      await stop.updateStop(); //click update button  
+
+    });
+
+    test('Updating the Team Region of a Stop', async ({ page }) => {
+      const stop = new StopPage(page);
+
+      await stop.openAddStop(); //Open stop form
+      await stop.selectTeamRegion(
+        stopData.stopTeamRegion.teamRegion
+      );
+      await stop.selectTeamMember(
+        stopData.stopTeamRegion.teamMember
+      ); //select a driver
+      await stop.fillUpSourceReference(
+        stopData.stopTeamRegion.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopTeamRegion.customerAuto
+      ); //input customer details
+      await stop.createStop(); //click create button
+
+      //Update Stop Details
+      await stop.selectSourceReferenceView();
+      await stop.editStop(stopData.stopTeamRegion.sourceRef);
+      await stop.selectTeamRegion(
+        stopData.stopTeamRegion.newTeamRegion
       );
       await stop.updateStop(); //click update button  
 
