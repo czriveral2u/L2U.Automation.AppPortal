@@ -103,7 +103,9 @@ class ShipmentsPage {
     }
 
     async updateShipment(value) {
+        await this.page.waitForTimeout(500);
         await this.page.getByRole('button', { name: 'Update' }).click();
+        await this.page.waitForTimeout(2000);
     }
 
     async selectSourceReferenceView() {
