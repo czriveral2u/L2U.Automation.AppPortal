@@ -12,7 +12,6 @@ class StopsPage {
         //this.servicePackageField = page.locator('/html/body/div[2]/div/div/div[3]/div/div/div[1]/div');
         //getByLabel
         //this.servicePackageField = page.getByText('Service Package');
-        this.teamMemberField = page.getByLabel('Unassigned Loading...');
         this.sourceReference = page.getByLabel('Source Reference');
         this.customerName = page.getByLabel('Name');
         this.destination = page.getByLabel('Destination');
@@ -36,8 +35,8 @@ class StopsPage {
         this.sourceReferenceView = page.getByRole('link', { name: 'Source Reference keyboard_arrow_down' });
         this.sourceReferenceOption = page.getByRole('link', { name: 'Source Reference' });
         this.exportStopsButton = page.getByRole('button', { name: 'get_app' });       
-        //getByText
-        //this.selectDate = page.getByText('20', { exact: true });
+        //getByTestId
+        this.teamMemberField = page.getByTestId('member-carrier-id');
     }
 
     // Method to open add stop form

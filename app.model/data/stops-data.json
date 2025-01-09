@@ -137,5 +137,19 @@
         "newLength": "30",
         "newWidth": "30",
         "newHeight": "30"
+    },
+    
+   "stopAssignedToUnassigned": {
+        "sourceRef": "STOPASSIGNEDUNASSIGNED",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1",
+        "newTeamMember": "Unassigned"
+    },
+
+    "stopAssignedToAnother": {
+        "sourceRef": "STOPASSIGNEDANOTHER",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1",
+        "newTeamMember": "Automation Extra Member"
     }
 }

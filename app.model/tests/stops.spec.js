@@ -327,6 +327,56 @@ test.describe("Stops Tests", () => {
       await stop.updateStop(); //click update button  
     });
 
+    test('Updating the team member of a Stop - Assigned to Unassigned', async ({ page }) => {
+      const stop = new StopPage(page);
+
+      await stop.openAddStop(); //Open stop form
+      await stop.selectTeamMember(
+        stopData.stopAssignedToUnassigned.teamMember
+      ); //select a driver
+      await stop.fillUpSourceReference(
+        stopData.stopAssignedToUnassigned.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopAssignedToUnassigned.customerAuto
+      ); //input customer details
+      await stop.createStop(); //click create button
+
+      //Update Stop Details
+      await stop.selectSourceReferenceView();
+      await stop.editStop(stopData.stopAssignedToUnassigned.sourceRef);
+      await stop.selectTeamMember(
+        stopData.stopAssignedToUnassigned.newTeamMember
+      );
+      await stop.updateStop(); //click update button  
+
+    });
+
+    test('Updating the team member of a Stop - Assigned to Another driver', async ({ page }) => {
+      const stop = new StopPage(page);
+
+      await stop.openAddStop(); //Open stop form
+      await stop.selectTeamMember(
+        stopData.stopAssignedToAnother.teamMember
+      ); //select a driver
+      await stop.fillUpSourceReference(
+        stopData.stopAssignedToAnother.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopAssignedToAnother.customerAuto
+      ); //input customer details
+      await stop.createStop(); //click create button
+
+      //Update Stop Details
+      await stop.selectSourceReferenceView();
+      await stop.editStop(stopData.stopAssignedToAnother.sourceRef);
+      await stop.selectTeamMember(
+        stopData.stopAssignedToAnother.newTeamMember
+      );
+      await stop.updateStop(); //click update button  
+
+    });
+
     test('Export Stops', async ({ page }) => {
       const stop = new StopPage(page);
 
