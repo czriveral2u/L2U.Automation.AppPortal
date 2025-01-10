@@ -1,7 +1,5 @@
-//Base Page = Use for Common Functionality
 const { expect } = require("@playwright/test");
 const data = require('../data/test-data.json');
-const ShipmentsPage = require('../pages/shipments.page.js');
 
 class CommonAction {
     constructor(page) {
@@ -21,56 +19,51 @@ class CommonAction {
         await this.page.waitForLoadState('domcontentloaded');
     }
 
-    // Method to navigate to check page existence
+    // Method to check page existence by title
     async checkPageExistence(value) {
         await this.page.waitForLoadState('domcontentloaded');
         await expect(this.page, value + ' page should be displayed').toHaveTitle(value);
     }
 
-    // Method to navigate to check page existence
+    // Method to check if a heading exists
     async checkHeadingExistence(value) {
         await this.page.waitForTimeout(1000);
         await expect(this.page.getByRole('heading', { name: value, exact: true }), value + ' should be displayed').toBeVisible();
     }
 
-    // Method to fix to check page existence
+    // Method to interact with fixed menu bar
     async fixedMenuBar(value) {
         await this.menuBarButton.click();
     }
 
-    // Method to get next day
+    // Method to get the next day's date in YYYY-MM-DD format
     async getFutureDate() {
         const today = new Date();
         const futureDate = new Date(today);
         futureDate.setDate(futureDate.getDate() + 1);
 
-        let formattedDate = await this.formatDate(futureDate); //format date
-
+        let formattedDate = await this.formatDate(futureDate); // Format the future date
         return formattedDate;
     }
 
+    // Method to get today's date in YYYY-MM-DD format
     async getCurrentDate() {
         const today = new Date();
-
-        let formattedDate = await this.formatDate(today); //format date
-
+        let formattedDate = await this.formatDate(today); // Format today's date
         return formattedDate;
     }
 
-    //Method to format Date
+    // Method to format a given date to YYYY-MM-DD format
     async formatDate(date) {
         var d = new Date(date),
             month = '' + (d.getMonth() + 1),
             day = '' + d.getDate(),
             year = d.getFullYear();
 
-        if (month.length < 2)
-            month = '0' + month;
-        if (day.length < 2)
-            day = '0' + day;
+        if (month.length < 2) month = '0' + month;
+        if (day.length < 2) day = '0' + day;
 
-        let yyyymmdd = [year, month, day].join('-');
-        return yyyymmdd;
+        return [year, month, day].join('-');
     }
 
     // Method to verify the URL of the new tab
@@ -79,50 +72,49 @@ class CommonAction {
         console.log('New tab URL:', newTabURL);
         expect(newTabURL).toContain(expectedURLPart);
     }
+
     // Method to wait for a popup (new tab)
     async waitForPopup(timeout = 60000) {
         const page2Promise = this.page.waitForEvent('popup', { timeout });
         return page2Promise;
     }
 
-    // Method to wait for a new tab (popup) and return the reference
+    // Method to get the new tab reference after waiting for a popup
     async getNewTabReference(pagePromise) {
         const newTab = await pagePromise;
         return newTab;
     }
 
     /**
-     * Wait for a new tab to load and bring it to the front, then return the ShipmentsPage instance for the new tab.
-     * @param {Page} page2 - The new page/tab that opened.
+     *Method to wait for a new tab to load, bring it to the front, and return the page instance.
+     * @param {Page} page - The new page/tab that opened.
      * @param {number} timeout - Optional timeout for waiting for the new tab to load (default 60000ms).
-     * @returns {Promise<ShipmentsPage>} The new instance of ShipmentsPage for the new tab.
+     * @returns {Promise<Page>} The page instance of the new tab.
      */
-    async waitForNewTabAndCreateShipment(page2, timeout = 60000) {
-        try {
-            // Wait for the new tab to load
-            await page2.waitForLoadState('domcontentloaded', { timeout });
-
-            // Bring the new tab to the front
-            await page2.bringToFront();
-
-            // Create and return the new instance of ShipmentsPage for the new tab
-            return new ShipmentsPage(page2);
-        } catch (error) {
-            console.error('Error waiting for new tab and creating shipment:', error);
-            throw error; // Re-throw the error to be handled by the caller
-        }
+    async waitForNewTabAndBringToFront(page, timeout = 120000) {
+        await page.waitForLoadState('domcontentloaded', { timeout });
+        await page.bringToFront();
+        return page;
     }
 
-    // Method to verify the success message is visible on the page
+    /**
+     * Method to wait for a new tab to load, bring it to the front, and create an instance of the specified page class.
+     * @param {Page} page - The new page/tab that opened.
+     * @param {Class} PageClass - The page class to instantiate (e.g., ShipmentsPage, StopPage).
+     * @param {number} timeout - Optional timeout for waiting for the new tab to load (default 60000ms).
+     * @returns {Promise<Object>} A new instance of the specified page class.
+     */
+    async waitForNewTabAndCreatePage(page, PageClass, timeout = 100000) {
+        const newPage = await this.waitForNewTabAndBringToFront(page, timeout);
+        return new PageClass(newPage);
+    }
+
+    // Method to verify if the success message is visible on the page
     async verifySuccessMessageTrackingLink(page, messageText = 'Successfully created a tracking link.') {
         const successMessage = await page.locator(`text="${messageText}"`);
         await successMessage.waitFor({ state: 'visible' }); // Wait for the success message to become visible
         expect(await successMessage.isVisible()).toBeTruthy(); // Verify that the success message is visible
     }
-
-
-
-
 }
 
-module.exports = CommonAction;  // Use `module.exports` for CommonJS  
+module.exports = CommonAction;  // Use `module.exports` for CommonJS

@@ -99,6 +99,7 @@ class ShipmentsPage {
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
         await this.page.waitForTimeout(2000);
+
     }
 
     async editShipment(value) {
@@ -126,7 +127,6 @@ class ShipmentsPage {
         await this.page.getByRole('cell', { name: value }).locator('div').last().click();
         await this.page.waitForTimeout(500);
     }
-
 
     async createTrackingLink() {
         try {

@@ -279,8 +279,7 @@ test.describe("Shipment Tests", () => {
         // Verify that the new tab is the correct page
         console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
         await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
-
-        const newShipment = await action.waitForNewTabAndCreateShipment(page2);  // This will wait and create a new ShipmentPage instance
+        const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
         await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
     });
@@ -320,8 +319,7 @@ test.describe("Shipment Tests", () => {
         // Verify that the new tab is the correct page
         console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
         await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
-
-        const newShipment = await action.waitForNewTabAndCreateShipment(page2);  // This will wait and create a new ShipmentPage instance
+        const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
         await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
     });
@@ -359,8 +357,7 @@ test.describe("Shipment Tests", () => {
         // Verify that the new tab is the correct page
         console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
         await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
-
-        const newShipment = await action.waitForNewTabAndCreateShipment(page2);  // This will wait and create a new ShipmentPage instance
+        const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
         await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
     });
@@ -398,8 +395,7 @@ test.describe("Shipment Tests", () => {
         // Verify that the new tab is the correct page
         console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
         await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
-
-        const newShipment = await action.waitForNewTabAndCreateShipment(page2);  // This will wait and create a new ShipmentPage instance
+        const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
         await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
     });
