@@ -1,6 +1,7 @@
 //Base Page = Use for Common Functionality
 const { expect } = require("@playwright/test");
-const data  = require('../data/test-data.json');
+const data = require('../data/test-data.json');
+const ShipmentsPage = require('../pages/shipments.page.js');
 
 class CommonAction {
     constructor(page) {
@@ -44,7 +45,7 @@ class CommonAction {
         futureDate.setDate(futureDate.getDate() + 1);
 
         let formattedDate = await this.formatDate(futureDate); //format date
-        
+
         return formattedDate;
     }
 
@@ -52,7 +53,7 @@ class CommonAction {
         const today = new Date();
 
         let formattedDate = await this.formatDate(today); //format date
-        
+
         return formattedDate;
     }
 
@@ -62,15 +63,65 @@ class CommonAction {
             month = '' + (d.getMonth() + 1),
             day = '' + d.getDate(),
             year = d.getFullYear();
-    
-        if (month.length < 2) 
+
+        if (month.length < 2)
             month = '0' + month;
-        if (day.length < 2) 
+        if (day.length < 2)
             day = '0' + day;
 
         let yyyymmdd = [year, month, day].join('-');
         return yyyymmdd;
     }
+
+    // Method to verify the URL of the new tab
+    async verifyNewTabURL(page2, expectedURLPart) {
+        const newTabURL = await page2.url();
+        console.log('New tab URL:', newTabURL);
+        expect(newTabURL).toContain(expectedURLPart);
+    }
+    // Method to wait for a popup (new tab)
+    async waitForPopup(timeout = 60000) {
+        const page2Promise = this.page.waitForEvent('popup', { timeout });
+        return page2Promise;
+    }
+
+    // Method to wait for a new tab (popup) and return the reference
+    async getNewTabReference(pagePromise) {
+        const newTab = await pagePromise;
+        return newTab;
+    }
+
+    /**
+     * Wait for a new tab to load and bring it to the front, then return the ShipmentsPage instance for the new tab.
+     * @param {Page} page2 - The new page/tab that opened.
+     * @param {number} timeout - Optional timeout for waiting for the new tab to load (default 60000ms).
+     * @returns {Promise<ShipmentsPage>} The new instance of ShipmentsPage for the new tab.
+     */
+    async waitForNewTabAndCreateShipment(page2, timeout = 60000) {
+        try {
+            // Wait for the new tab to load
+            await page2.waitForLoadState('domcontentloaded', { timeout });
+
+            // Bring the new tab to the front
+            await page2.bringToFront();
+
+            // Create and return the new instance of ShipmentsPage for the new tab
+            return new ShipmentsPage(page2);
+        } catch (error) {
+            console.error('Error waiting for new tab and creating shipment:', error);
+            throw error; // Re-throw the error to be handled by the caller
+        }
+    }
+
+    // Method to verify the success message is visible on the page
+    async verifySuccessMessageTrackingLink(page, messageText = 'Successfully created a tracking link.') {
+        const successMessage = await page.locator(`text="${messageText}"`);
+        await successMessage.waitFor({ state: 'visible' }); // Wait for the success message to become visible
+        expect(await successMessage.isVisible()).toBeTruthy(); // Verify that the success message is visible
+    }
+
+
+
 
 }
 

@@ -244,4 +244,165 @@ test.describe("Shipment Tests", () => {
         await shipment.createShipment();
     });
 
+    test('Create Tracking Link for Future-Dated Unassigned Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        // Opening the Add Shipments page and filling in the form
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentTrackinglinkFutureUnassigned.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentTrackinglinkFutureUnassigned.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentAutoCustomer.pickup,
+            shipmentData.shipmentAutoCustomer.dropOff,
+            shipmentData.shipmentTrackinglinkFutureUnassigned.customerAuto
+        );
+        await shipment.fillUpLoadDetails(
+            shipmentData.shipmentAutoCustomer.quantity,
+            shipmentData.shipmentAutoCustomer.volume,
+            shipmentData.shipmentAutoCustomer.weight,
+            shipmentData.shipmentAutoCustomer.length,
+            shipmentData.shipmentAutoCustomer.width,
+            shipmentData.shipmentAutoCustomer.height
+        );
+
+        // Selecting the future date
+        await shipment.tickSelectDate();
+        let futureDate = await action.getFutureDate(); // Get future date
+        await shipment.selectDate(futureDate.toString()); // Select date
+        await shipment.createShipment(); // Click create button
+        await shipment.selectSourceReferenceView();  // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentTrackinglinkFutureUnassigned.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
+
+        const newShipment = await action.waitForNewTabAndCreateShipment(page2);  // This will wait and create a new ShipmentPage instance
+        await newShipment.createTrackingLink();
+        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+    });
+
+    test('Create Tracking Link for Future-Dated Assigned Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        // Opening the Add Shipments page and filling in the form
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentTrackinglinkFutureAssigned.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentTrackinglinkFutureAssigned.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentAutoCustomer.pickup,
+            shipmentData.shipmentAutoCustomer.dropOff,
+            shipmentData.shipmentTrackinglinkFutureAssigned.customerAuto
+        );
+        await shipment.fillUpLoadDetails(
+            shipmentData.shipmentAutoCustomer.quantity,
+            shipmentData.shipmentAutoCustomer.volume,
+            shipmentData.shipmentAutoCustomer.weight,
+            shipmentData.shipmentAutoCustomer.length,
+            shipmentData.shipmentAutoCustomer.width,
+            shipmentData.shipmentAutoCustomer.height
+        );
+
+        // Selecting the future date
+        await shipment.tickSelectDate();
+        let futureDate = await action.getFutureDate(); // Get future date
+        await shipment.selectDate(futureDate.toString()); // Select date
+        await shipment.createShipment(); // Click create button
+        await shipment.selectSourceReferenceView();  // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentTrackinglinkFutureAssigned.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
+
+        const newShipment = await action.waitForNewTabAndCreateShipment(page2);  // This will wait and create a new ShipmentPage instance
+        await newShipment.createTrackingLink();
+        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+    });
+
+    test('Create Tracking Link for Current-Dated Assigned Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        // Opening the Add Shipments page and filling in the form
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentTrackinglinkCurrentAssigned.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentTrackinglinkCurrentAssigned.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentAutoCustomer.pickup,
+            shipmentData.shipmentAutoCustomer.dropOff,
+            shipmentData.shipmentTrackinglinkCurrentAssigned.customerAuto
+        );
+        await shipment.fillUpLoadDetails(
+            shipmentData.shipmentAutoCustomer.quantity,
+            shipmentData.shipmentAutoCustomer.volume,
+            shipmentData.shipmentAutoCustomer.weight,
+            shipmentData.shipmentAutoCustomer.length,
+            shipmentData.shipmentAutoCustomer.width,
+            shipmentData.shipmentAutoCustomer.height
+        );
+
+        // Selecting the future date
+        await shipment.tickSelectDate();
+        await shipment.createShipment(); // Click create button
+        await shipment.selectSourceReferenceView();  // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentTrackinglinkCurrentAssigned.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
+
+        const newShipment = await action.waitForNewTabAndCreateShipment(page2);  // This will wait and create a new ShipmentPage instance
+        await newShipment.createTrackingLink();
+        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+    });
+
+    test('Create Tracking Link for Current-Dated Unassigned Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        // Opening the Add Shipments page and filling in the form
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentTrackinglinkCurrentUnassigned.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentTrackinglinkCurrentUnassigned.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentAutoCustomer.pickup,
+            shipmentData.shipmentAutoCustomer.dropOff,
+            shipmentData.shipmentTrackinglinkCurrentUnassigned.customerAuto
+        );
+        await shipment.fillUpLoadDetails(
+            shipmentData.shipmentAutoCustomer.quantity,
+            shipmentData.shipmentAutoCustomer.volume,
+            shipmentData.shipmentAutoCustomer.weight,
+            shipmentData.shipmentAutoCustomer.length,
+            shipmentData.shipmentAutoCustomer.width,
+            shipmentData.shipmentAutoCustomer.height
+        );
+
+        // Selecting the future date
+        await shipment.tickSelectDate();
+        await shipment.createShipment(); // Click create button
+        await shipment.selectSourceReferenceView();  // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentTrackinglinkCurrentUnassigned.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
+
+        const newShipment = await action.waitForNewTabAndCreateShipment(page2);  // This will wait and create a new ShipmentPage instance
+        await newShipment.createTrackingLink();
+        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+    });
+
+
 });

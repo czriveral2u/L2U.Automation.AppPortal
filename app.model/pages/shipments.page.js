@@ -34,6 +34,9 @@ class ShipmentsPage {
 
         // getByLocator
         this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
+        //this.trackingLink = page.locator('text="add_location_alt Create"');
+        this.trackingLink = page.getByText('add_location_alt Create');
+
     }
 
     async openAddShipments() {
@@ -118,9 +121,25 @@ class ShipmentsPage {
         await this.page.getByRole('button', { name: 'Drop off Options' }).click();
     }
 
-    // async createTrackingLink() {
-    //     await this.page.getByTitle('Create tracking link').click();
-    // }
+    async selectShipment(value) {
+        await this.page.waitForTimeout(2000);
+        await this.page.getByRole('cell', { name: value }).locator('div').last().click();
+        await this.page.waitForTimeout(500);
+    }
+
+
+    async createTrackingLink() {
+        try {
+            await this.trackingLink.waitFor({ state: 'visible', timeout: 6000 });
+            await this.trackingLink.click();
+        } catch (error) {
+            console.error('Error creating tracking link:', error);
+        }
+    }
+
+
+
+
 
 }
 

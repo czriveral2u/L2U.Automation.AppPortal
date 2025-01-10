@@ -113,16 +113,28 @@
         "teamMember": "Automation Shipment Member",
         "customerAuto": "Customer Auto 1"
     },
-    "shipmentTrackinglinkCurrent": {
+    "shipmentTrackinglinkCurrentAssigned": {
         "servicePackage1": "Service Package 1",
         "sourceRef": "TRACKLINKCURRENT",
         "teamMember": "Automation Shipment Member",
         "customerAuto": "Customer Auto 1"
     },
-    "shipmentTrackinglinkFuture": {
+    "shipmentTrackinglinkFutureAssigned": {
         "servicePackage1": "Service Package 1",
         "sourceRef": "TRACKLINKFUTURE",
         "teamMember": "Automation Shipment Member",
+        "customerAuto": "Customer Auto 1"
+    },
+    "shipmentTrackinglinkCurrentUnassigned": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "TRACKLINKCURRENTUNASSIGN",
+        "teamMember": "Unassigned",
+        "customerAuto": "Customer Auto 1"
+    },
+    "shipmentTrackinglinkFutureUnassigned": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "TRACKLINKFUTUREUNASSIGN",
+        "teamMember": "Unassigned",
         "customerAuto": "Customer Auto 1"
     }
 }
