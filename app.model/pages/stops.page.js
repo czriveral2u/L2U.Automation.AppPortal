@@ -21,6 +21,9 @@ class StopsPage {
         this.loadWidth = page.getByLabel('Width');
         this.loadHeight = page.getByLabel('Height');
         this.tripDateField = page.getByLabel('Trip Date', { exact: true });
+        this.notesField = page.getByLabel('Notes');
+        this.customField = page.getByLabel('Text field Custom');
+        this.runField = page.getByLabel('Run (Optional)');
         //getByRole
         this.stopPageButton = page.getByRole('link', { name: 'place Stops' });
         this.tripPageButton = page.getByRole('link', { name: 'commute Trips' });
@@ -36,6 +39,7 @@ class StopsPage {
         this.teamMemberField = page.getByTestId('member-carrier-id');
         this.stopTypeField = page.getByTestId('stop-type');
         this.teamRegionField = page.getByTestId('team-region').first();
+        this.skillsField = page.getByTestId('skills-option');
     }
 
     // Method to open add stop form
@@ -100,6 +104,23 @@ class StopsPage {
     async selectDate(value) {
         await this.tripDateField.fill(value);
         await this.dateCancelButton.click();//to close the datepicker
+    }
+
+    async selectSkill(value) {
+        await this.skillsField.click();
+        await this.page.locator('span').filter({ hasText: value }).first().click();
+    }
+
+    async fillUpNotes(value) {
+        await this.notesField.fill(value);
+    }
+
+    async fillUpCustomField(value) {
+        await this.customField.fill(value);
+    }
+
+    async fillUpRun(value) {
+        await this.runField.fill(value);
     }
 
     async createStop() {

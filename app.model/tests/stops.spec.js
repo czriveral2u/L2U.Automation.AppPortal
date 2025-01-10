@@ -334,7 +334,6 @@ test.describe("Stops Tests", () => {
 
     test('Updating Load of a Stop', async ({ page }) => {
       const stop = new StopPage(page);
-      const action = new CommonAction(page); 
   
       //precondition
       await stop.openAddStop(); //Open stop form
@@ -368,6 +367,52 @@ test.describe("Stops Tests", () => {
         stopData.updateLoad.newWidth, 
         stopData.updateLoad.newHeight
       ); // fill up load details
+      await stop.updateStop(); //click update button  
+    });
+
+    test('Updating Skills,Notes, Run, Custom fields of a Stop', async ({ page }) => {
+      const stop = new StopPage(page);
+  
+      //precondition
+      await stop.openAddStop(); //Open stop form
+      await stop.selectTeamMember(
+        stopData.updateOtherField.teamMember
+      );
+      await stop.fillUpSourceReference(
+        stopData.updateOtherField.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.updateOtherField.customerAuto
+      ); //input customer details
+      await stop.selectSkill(
+        stopData.updateOtherField.skill
+      );
+      await stop.fillUpNotes(
+        stopData.updateOtherField.notes
+      );
+      await stop.fillUpCustomField(
+        stopData.updateOtherField.customField
+      );
+      await stop.fillUpRun(
+        stopData.updateOtherField.run
+      );
+      await stop.createStop(); //click create button
+
+      //Update Stop Details
+      await stop.selectSourceReferenceView();
+      await stop.editStop(stopData.updateOtherField.sourceRef);
+      await stop.selectSkill(
+        stopData.updateOtherField.newSkill
+      );
+      await stop.fillUpNotes(
+        stopData.updateOtherField.newNotes
+      );
+      await stop.fillUpCustomField(
+        stopData.updateOtherField.newCustomField
+      );
+      await stop.fillUpRun(
+        stopData.updateOtherField.newRun
+      );
       await stop.updateStop(); //click update button  
     });
 

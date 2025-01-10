@@ -166,6 +166,22 @@
         "newWidth": "30",
         "newHeight": "30"
     },
+
+    "updateOtherField": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "UPDATEFIELD",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1",
+        "skill": "Skill 1",
+        "notes": "Notes Test",
+        "run": "1111",
+        "customField": "Custom Test",
+        "newSkill": "Skill 2",
+        "newNotes": "Notes Test New",
+        "newRun": "2222",
+        "newCustomField": "Custom Test New"
+
+    },
     
    "stopAssignedToUnassigned": {
         "sourceRef": "STOPASSIGNEDUNASSIGNED",
