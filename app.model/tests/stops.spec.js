@@ -494,6 +494,34 @@ test.describe("Stops Tests", () => {
 
     });
 
+    test('Updating the appointment time of a Stop', async ({ page }) => {
+      const stop = new StopPage(page);
+
+      await stop.openAddStop(); //Open stop form
+      await stop.selectTeamMember(
+        stopData.stopUpdateTime.teamMember
+      ); //select a driver
+      await stop.fillUpSourceReference(
+        stopData.stopUpdateTime.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopUpdateTime.customerAuto
+      ); //input customer details
+      await stop.selectTime(
+        stopData.stopUpdateTime.appntTime
+      ); //select a driver
+      await stop.createStop(); //click create button
+
+      //Update Stop Details
+      await stop.selectSourceReferenceView();
+      await stop.editStop(stopData.stopUpdateTime.sourceRef);
+      await stop.selectTime(
+        stopData.stopUpdateTime.newAppntTime
+      ); //select a driver
+      await stop.updateStop(); //click update button  
+
+    });
+
     test('Export Stops', async ({ page }) => {
       const stop = new StopPage(page);
 

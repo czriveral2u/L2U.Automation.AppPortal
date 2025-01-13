@@ -7,7 +7,7 @@ class StopsPage {
     constructor(page) {
         this.page = page;
         //locator
-        this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
+        //this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
         //getByLabel
         this.sourceReference = page.getByLabel('Source Reference');
         this.customerName = page.getByLabel('Name');
@@ -40,6 +40,8 @@ class StopsPage {
         this.stopTypeField = page.getByTestId('stop-type');
         this.teamRegionField = page.getByTestId('team-region').first();
         this.skillsField = page.getByTestId('skills-option');
+        this.timeField = page.getByTestId('time').nth(1);
+        this.tripDateCheckBox = page.getByTestId('trip-date-checkbox');
     }
 
     // Method to open add stop form
@@ -104,6 +106,11 @@ class StopsPage {
     async selectDate(value) {
         await this.tripDateField.fill(value);
         await this.dateCancelButton.click();//to close the datepicker
+    }
+
+    async selectTime(value) {
+        await this.timeField.click();
+        await this.page.getByRole('option', { name: value }).click();
     }
 
     async selectSkill(value) {

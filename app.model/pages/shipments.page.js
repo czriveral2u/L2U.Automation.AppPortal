@@ -35,13 +35,10 @@ class ShipmentsPage {
         this.sourceReferenceView = page.getByRole('link', { name: 'Source Reference keyboard_arrow_down' });
         this.sourceReferenceOption = page.getByRole('link', { name: 'Source Reference' });
 
-        // getByLocator
-        this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
-
-        // getByText
-
+        // getByTestId
+        this.tripDateCheckBox = page.getByTestId('trip-date-checkbox');
+        //this.trackingLink = page.locator('text="add_location_alt Create"');
         this.trackingLink = page.getByText('add_location_alt Create');
-
         //getByTestId
         this.skillsField = page.getByTestId('skills-option');
 

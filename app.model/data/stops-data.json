@@ -203,5 +203,13 @@
         "teamMember": "Automation Stop Member",
         "customerAuto": "Customer Auto 1",
         "newTeamRegion": "TR Auto 3"
+    },
+
+    "stopUpdateTime": {
+        "sourceRef": "STOPAPPNTTIME",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1",
+        "appntTime": "Any Time",
+        "newAppntTime": "Morning"
     }
 }
