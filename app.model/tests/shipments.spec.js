@@ -430,6 +430,95 @@ test.describe("Shipment Tests", () => {
         await shipment.updateShipment();
     });
 
+    test('Update Shipment Load', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.updateShipmentLoad.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.updateShipmentLoad.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+            shipmentData.updateShipmentLoad.pickup,
+            shipmentData.updateShipmentLoad.dropOff,
+            shipmentData.updateShipmentLoad.customerAuto,
+        );
+
+        await shipment.fillUpLoadDetails( // Fill up load details
+            shipmentData.updateShipmentLoad.quantity,
+            shipmentData.updateShipmentLoad.volume,
+            shipmentData.updateShipmentLoad.weight,
+            shipmentData.updateShipmentLoad.length,
+            shipmentData.updateShipmentLoad.width,
+            shipmentData.updateShipmentLoad.height
+        );
+
+
+        await shipment.createShipment();
+
+        //Update Load Details
+        await shipment.selectSourceReferenceView();
+        await shipment.editShipment(shipmentData.updateShipmentLoad.sourceRef);
+        await shipment.fillUpLoadDetails( // Fill up load details
+            shipmentData.updateShipmentLoad.newQuantity,
+            shipmentData.updateShipmentLoad.newVolume,
+            shipmentData.updateShipmentLoad.newWeight,
+            shipmentData.updateShipmentLoad.newLength,
+            shipmentData.updateShipmentLoad.newWidth,
+            shipmentData.updateShipmentLoad.newHeight
+        );
+        await shipment.updateShipment();
+    });
+
+    test('Update Shipment Skills,Notes,Run and Custom Field', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.updateOtherDetails.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.updateOtherDetails.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+            shipmentData.updateOtherDetails.pickup,
+            shipmentData.updateOtherDetails.dropOff,
+            shipmentData.updateOtherDetails.customerAuto,
+        );
+
+        await shipment.fillUpNotes(
+            shipmentData.updateOtherDetails.notes
+        );
+
+        await shipment.selectSkill(
+            shipmentData.updateOtherDetails.skill
+        );
+        await shipment.fillUpCustomField(
+            shipmentData.updateOtherDetails.customField
+        );
+        await shipment.fillUpRun(
+            shipmentData.updateOtherDetails.run
+        );
+
+        await shipment.createShipment();
+
+        //Update Other Fields
+        await shipment.selectSourceReferenceView();
+        await shipment.editShipment(shipmentData.updateOtherDetails.sourceRef);
+
+        await shipment.fillUpNotes(
+            shipmentData.updateOtherDetails.newNotes
+        );
+
+        await shipment.selectSkill(
+            shipmentData.updateOtherDetails.newSkill
+        );
+        await shipment.fillUpCustomField(
+            shipmentData.updateOtherDetails.newCustomField
+        );
+        await shipment.fillUpRun(
+            shipmentData.updateOtherDetails.newRun
+        );
+
+        await shipment.updateShipment();
+    });
+
 
 
 });

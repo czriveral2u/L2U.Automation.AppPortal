@@ -15,6 +15,9 @@ class ShipmentsPage {
         this.customerName = page.getByLabel('Name');
         this.customerPhone = page.getByLabel('Phone');
         this.customerEmail = page.getByLabel('Email');
+        this.notesField = page.getByLabel('Notes');
+        this.customField = page.getByLabel('Text field Custom');
+        this.runField = page.getByLabel('Run (Optional)');
         this.loadQuantity = page.getByLabel('Quantity');
         this.loadVolume = page.getByLabel('Volume');
         this.loadWeight = page.getByLabel('Weight');
@@ -34,8 +37,13 @@ class ShipmentsPage {
 
         // getByLocator
         this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
-        //this.trackingLink = page.locator('text="add_location_alt Create"');
+
+        // getByText
+
         this.trackingLink = page.getByText('add_location_alt Create');
+
+        //getByTestId
+        this.skillsField = page.getByTestId('skills-option');
 
     }
 
@@ -95,6 +103,24 @@ class ShipmentsPage {
         await this.tripDateField.fill(value);
         await this.dateCancelButton.click();//to close the datepicker
     }
+
+    async selectSkill(value) {
+        await this.skillsField.click();
+        await this.page.locator('span').filter({ hasText: value }).first().click();
+    }
+
+    async fillUpNotes(value) {
+        await this.notesField.fill(value);
+    }
+
+    async fillUpCustomField(value) {
+        await this.customField.fill(value);
+    }
+
+    async fillUpRun(value) {
+        await this.runField.fill(value);
+    }
+
     async createShipment() {
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
