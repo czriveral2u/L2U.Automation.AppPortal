@@ -400,5 +400,36 @@ test.describe("Shipment Tests", () => {
         await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
     });
 
+    test('Updating customer contact details and addresses', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.updateShipmentContact.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.updateShipmentContact.sourceRef); // Input source reference
+        await shipment.fillUpCustomerDetails( // Fill up customer details
+            shipmentData.updateShipmentContact.pickup,
+            shipmentData.updateShipmentContact.dropOff,
+            shipmentData.updateShipmentContact.customerManual,
+            shipmentData.updateShipmentContact.phone,
+            shipmentData.updateShipmentContact.email
+        );
+
+        await shipment.createShipment();
+
+        //Update Shipment Contact Details
+        await shipment.selectSourceReferenceView();
+        await shipment.editShipment(shipmentData.updateShipmentContact.sourceRef);
+        await shipment.fillUpCustomerDetails(
+            shipmentData.updateShipmentContact.newPickup,
+            shipmentData.updateShipmentContact.newDropoff,
+            shipmentData.updateShipmentContact.newCustomerManual,
+            shipmentData.updateShipmentContact.newPhone,
+            shipmentData.updateShipmentContact.newEmail
+        );
+        await shipment.updateShipment();
+    });
+
+
 
 });

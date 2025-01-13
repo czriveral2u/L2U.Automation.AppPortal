@@ -136,5 +136,20 @@
         "sourceRef": "TRACKLINKFUTUREUNASSIGN",
         "teamMember": "Unassigned",
         "customerAuto": "Customer Auto 1"
+    },
+    "updateShipmentContact": {
+        "servicePackage1": "Service Package 1",
+        "sourceRef": "UPDATECUSTOMERSHIP",
+        "teamMember": "Automation Stop Member",
+        "pickup": "Surry HillsNSW 2010, Australia",
+        "dropOff": "PaddingtonNSW 2021, Australia",
+        "customerManual": "Old Customer",
+        "phone": "+61423456789",
+        "email": "test@gmail.com",
+        "newCustomerManual": "New Customer",
+        "newPickup": "PaddingtonNSW 2021, Australia",
+        "newDropoff": "Surry HillsNSW, Australia",
+        "newPhone": "+61444455566",
+        "newEmail": "newtest@gmail.com"
     }
 }
