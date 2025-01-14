@@ -8,7 +8,7 @@ class ShipmentsPage {
         this.page = page;
 
         // getByLabel
-        this.teamMemberField = page.getByLabel('Unassigned Loading...');
+        this.teamMemberField = page.getByTestId('member-carrier-id');
         this.sourceReference = page.getByLabel('Source Reference');
         this.pickup = page.getByLabel('Pickup');
         this.dropOff = page.getByLabel('Drop off');
@@ -35,12 +35,16 @@ class ShipmentsPage {
         this.sourceReferenceView = page.getByRole('link', { name: 'Source Reference keyboard_arrow_down' });
         this.sourceReferenceOption = page.getByRole('link', { name: 'Source Reference' });
 
-        // getByTestId
-        this.tripDateCheckBox = page.getByTestId('trip-date-checkbox');
-        //this.trackingLink = page.locator('text="add_location_alt Create"');
+        // getByLocator
+        this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
+
+        // getByText
+
         this.trackingLink = page.getByText('add_location_alt Create');
+
         //getByTestId
         this.skillsField = page.getByTestId('skills-option');
+        this.teamRegionField = page.getByTestId('team-region').first();
 
     }
 
@@ -139,6 +143,11 @@ class ShipmentsPage {
         await this.referenceNumberView.click();
         await this.sourceReferenceOption.click();
         await this.sourceReferenceView.click();
+    }
+
+    async selectTeamRegion(value) {
+        await this.teamRegionField.click();
+        await this.page.getByRole('button', { name: value }).click();
     }
 
     async selectDropoffOptions() {

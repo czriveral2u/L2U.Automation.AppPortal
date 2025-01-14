@@ -520,5 +520,78 @@ test.describe("Shipment Tests", () => {
     });
 
 
+    test('Updating Team Member for Shipment Assigned to Unassigned Driver', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentAssignedToUnassigned.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentAssignedToUnassigned.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+            shipmentData.shipmentAssignedToUnassigned.pickup,
+            shipmentData.shipmentAssignedToUnassigned.dropOff,
+            shipmentData.shipmentAssignedToUnassigned.customerAuto,
+        );
+
+        await shipment.createShipment();
+
+        //Update Shipment Assignee
+        await shipment.selectSourceReferenceView();
+        await shipment.editShipment(shipmentData.shipmentAssignedToUnassigned.sourceRef);
+        await shipment.selectTeamMember(
+            shipmentData.shipmentAssignedToUnassigned.newTeamMember
+        );
+
+        await shipment.updateShipment();
+    });
+
+    test('Updating Team Member for Shipment Assigned to Another Driver', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentAssignedToAnotherDriver.teamMember); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentAssignedToAnotherDriver.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+            shipmentData.shipmentAssignedToAnotherDriver.pickup,
+            shipmentData.shipmentAssignedToAnotherDriver.dropOff,
+            shipmentData.shipmentAssignedToAnotherDriver.customerAuto,
+        );
+
+        await shipment.createShipment();
+
+        //Update Shipment Assignee
+        await shipment.selectSourceReferenceView();
+        await shipment.editShipment(shipmentData.shipmentAssignedToAnotherDriver.sourceRef);
+        await shipment.selectTeamMember(
+            shipmentData.shipmentAssignedToAnotherDriver.newTeamMember
+        );
+
+        await shipment.updateShipment();
+    });
+
+    test('Updating Shipment Team Region', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamRegion(shipmentData.shipmentTeamRegion.teamRegion); // Select a driver
+        await shipment.selectTeamMember(shipmentData.shipmentTeamRegion.teamMember); //Select TR
+        await shipment.fillUpSourceReference(shipmentData.shipmentTeamRegion.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+            shipmentData.shipmentTeamRegion.pickup,
+            shipmentData.shipmentTeamRegion.dropOff,
+            shipmentData.shipmentTeamRegion.customerAuto,
+        );
+
+        await shipment.createShipment();
+
+        //Update Shipment Team Region
+        await shipment.selectSourceReferenceView();
+        await shipment.editShipment(shipmentData.shipmentTeamRegion.sourceRef);
+        await shipment.selectTeamRegion(shipmentData.shipmentTeamRegion.newteamRegion); // Select a new TR
+
+        await shipment.updateShipment();
+    });
 
 });

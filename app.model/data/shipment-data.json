@@ -140,7 +140,7 @@
     "updateShipmentContact": {
         "servicePackage1": "Service Package 1",
         "sourceRef": "UPDATECUSTOMERSHIP",
-        "teamMember": "Automation Stop Member",
+        "teamMember": "Automation Shipment Member",
         "pickup": "Surry HillsNSW 2010, Australia",
         "dropOff": "PaddingtonNSW 2021, Australia",
         "customerManual": "Old Customer",
@@ -157,7 +157,7 @@
         "pickup": "Surry HillsNSW 2010, Australia",
         "dropOff": "PaddingtonNSW 2021, Australia",
         "sourceRef": "UPDATESHIPMENTLOAD",
-        "teamMember": "Automation Stop Member",
+        "teamMember": "Automation Shipment Member",
         "customerAuto": "Customer Auto 1",
         "quantity": "10",
         "volume": "10",
@@ -177,7 +177,7 @@
         "sourceRef": "UPDATEOTHERDETAILS",
         "pickup": "Surry HillsNSW 2010, Australia",
         "dropOff": "PaddingtonNSW 2021, Australia",
-        "teamMember": "Automation Stop Member",
+        "teamMember": "Automation Shipment Member",
         "customerAuto": "Customer Auto 1",
         "skill": "Skill 1",
         "notes": "Notes Test",
@@ -187,5 +187,31 @@
         "newNotes": "Notes Test New",
         "newRun": "2222",
         "newCustomField": "Custom Test New"
+    },
+    "shipmentAssignedToUnassigned": {
+        "sourceRef": "SHIPASSIGNEDUNASSIGNED",
+        "pickup": "Surry HillsNSW 2010, Australia",
+        "dropOff": "PaddingtonNSW 2021, Australia",
+        "teamMember": "Automation Shipment Member",
+        "customerAuto": "Customer Auto 1",
+        "newTeamMember": "Unassigned"
+    },
+    "shipmentAssignedToAnotherDriver": {
+        "sourceRef": "SHIPNEWDRIVER",
+        "pickup": "Surry HillsNSW 2010, Australia",
+        "dropOff": "PaddingtonNSW 2021, Australia",
+        "teamMember": "Automation Shipment Member",
+        "customerAuto": "Customer Auto 1",
+        "newTeamMember": "Automation Ship Another"
+    },
+    "shipmentTeamRegion": {
+        "sourceRef": "SHIPMENTTEAMREGION",
+        "teamRegion": "TR Auto 1",
+        "pickup": "Surry HillsNSW 2010, Australia",
+        "dropOff": "PaddingtonNSW 2021, Australia",
+        "teamMember": "Automation Shipment Member",
+        "customerAuto": "Customer Auto 1",
+        "newTeamMember": "Automation Ship Another",
+        "newteamRegion": "TR Auto 2"
     }
 }
