@@ -42,6 +42,7 @@ class StopsPage {
         this.skillsField = page.getByTestId('skills-option');
         this.timeField = page.getByTestId('time').nth(1);
         this.tripDateCheckBox = page.getByTestId('trip-date-checkbox');
+        this.trackingLink = page.getByText('add_location_alt Create');
     }
 
     // Method to open add stop form
@@ -148,11 +149,10 @@ class StopsPage {
         await this.sourceReferenceView.click();
     }
 
-    async openStopDetails(value) {  
-        const page1Promise = this.page.waitForEvent('popup');
-        await this.page.getByRole('link', { name: value }).click();
-        const page1 = await page1Promise;
-        await page1.waitForLoadState('domcontentloaded');
+    async selectStop(value) {
+        await this.page.waitForTimeout(2000);
+        await this.page.getByRole('cell', { name: value }).locator('div').last().click();
+        await this.page.waitForTimeout(500);
     }
     
     async editStop(value) {  
@@ -165,6 +165,15 @@ class StopsPage {
         await this.exportStopsButton.click(); // Click export button
         const download = await downloadPromise;
         await download.saveAs(value);
+    }
+
+    async createTrackingLink() {
+        try {
+            await this.trackingLink.waitFor({ state: 'visible', timeout: 6000 });
+            await this.trackingLink.click();
+        } catch (error) {
+            console.error('Error creating tracking link:', error);
+        }
     }
 }
 

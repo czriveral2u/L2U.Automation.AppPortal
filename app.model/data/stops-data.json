@@ -211,5 +211,29 @@
         "customerAuto": "Customer Auto 1",
         "appntTime": "Any Time",
         "newAppntTime": "Morning"
+    },
+
+    "trackFutureUnassigned": {
+        "sourceRef": "TRACKFUTUNASSIGNED",
+        "teamMember": "Unassigned",
+        "customerAuto": "Customer Auto 1"
+    },
+    
+    "trackFutureAssigned": {
+        "sourceRef": "TRACKFUTASSIGNED",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1"
+    },
+
+    "trackCurrentUnassigned": {
+        "sourceRef": "TRACKCURUNASSIGNED",
+        "teamMember": "Unassigned",
+        "customerAuto": "Customer Auto 1"
+    },
+
+    "trackCurrentAssigned": {
+        "sourceRef": "TRACKCURASSIGNED",
+        "teamMember": "Automation Stop Member",
+        "customerAuto": "Customer Auto 1"
     }
 }

@@ -522,6 +522,132 @@ test.describe("Stops Tests", () => {
 
     });
 
+    test('Create Tracking Link for Future-Dated Unassigned Stop', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
+
+      await stop.openAddStop(); //Open stop form
+      await stop.selectTeamMember(
+        stopData.trackFutureUnassigned.teamMember
+      ); //select a driver
+      await stop.fillUpSourceReference(
+        stopData.trackFutureUnassigned.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.trackFutureUnassigned.customerAuto
+      ); //input customer details
+      await stop.tickSelectDate(); //tick select date  
+      let futureDate = await action.getFutureDate(); //get future date
+      await stop.selectDate(futureDate.toString()); //select date  
+      await stop.createStop();
+
+      // Selecting the future date
+      await stop.selectSourceReferenceView();  // Switch to the source reference view
+      const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+      await stop.selectStop(stopData.trackFutureUnassigned.sourceRef); // Trigger the popup (new tab)
+      const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+      // Verify that the new tab is the correct page
+      console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+      await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+      const newStop = await action.waitForNewTabAndCreatePage(page2, StopPage, 60000);
+      await newStop.createTrackingLink();
+      await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+    });
+
+    test('Create Tracking Link for Future-Dated Assigned Stop', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
+
+      await stop.openAddStop(); //Open stop form
+      await stop.selectTeamMember(
+        stopData.trackFutureAssigned.teamMember
+      ); //select a driver
+      await stop.fillUpSourceReference(
+        stopData.trackFutureAssigned.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.trackFutureAssigned.customerAuto
+      ); //input customer details
+      let futureDate = await action.getFutureDate(); //get future date
+      await stop.selectDate(futureDate.toString()); //select date  
+      await stop.createStop();
+
+      // Selecting the future date
+      await stop.selectSourceReferenceView();  // Switch to the source reference view
+      const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+      await stop.selectStop(stopData.trackFutureAssigned.sourceRef); // Trigger the popup (new tab)
+      const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+      // Verify that the new tab is the correct page
+      console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+      await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+      const newStop = await action.waitForNewTabAndCreatePage(page2, StopPage, 60000);
+      await newStop.createTrackingLink();
+      await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+    });
+
+    test('Create Tracking Link for Current-Dated Unassigned Stop', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
+
+      await stop.openAddStop(); //Open stop form
+      await stop.selectTeamMember(
+        stopData.trackCurrentUnassigned.teamMember
+      ); //select a driver
+      await stop.fillUpSourceReference(
+        stopData.trackCurrentUnassigned.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.trackCurrentUnassigned.customerAuto
+      ); //input customer details
+      await stop.tickSelectDate(); //tick select date  
+      await stop.createStop();
+
+      // Selecting the future date
+      await stop.selectSourceReferenceView();  // Switch to the source reference view
+      const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+      await stop.selectStop(stopData.trackCurrentUnassigned.sourceRef); // Trigger the popup (new tab)
+      const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+      // Verify that the new tab is the correct page
+      console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+      await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+      const newStop = await action.waitForNewTabAndCreatePage(page2, StopPage, 60000);
+      await newStop.createTrackingLink();
+      await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+    });
+
+    test('Create Tracking Link for Current-Dated Assigned Stop', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
+
+      await stop.openAddStop(); //Open stop form
+      await stop.selectTeamMember(
+        stopData.trackCurrentAssigned.teamMember
+      ); //select a driver
+      await stop.fillUpSourceReference(
+        stopData.trackCurrentAssigned.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.trackCurrentAssigned.customerAuto
+      ); //input customer details
+      await stop.createStop();
+
+      // Selecting the future date
+      await stop.selectSourceReferenceView();  // Switch to the source reference view
+      const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+      await stop.selectStop(stopData.trackCurrentAssigned.sourceRef); // Trigger the popup (new tab)
+      const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+      // Verify that the new tab is the correct page
+      console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+      await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+      const newStop = await action.waitForNewTabAndCreatePage(page2, StopPage, 60000);
+      await newStop.createTrackingLink();
+      await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+    });
+
     test('Export Stops', async ({ page }) => {
       const stop = new StopPage(page);
 
