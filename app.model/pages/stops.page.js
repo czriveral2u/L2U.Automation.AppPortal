@@ -7,7 +7,7 @@ class StopsPage {
     constructor(page) {
         this.page = page;
         //locator
-        //this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
+        this.selectAllCheckbox = page.locator('.md-table-head-label > .md-checkbox > .md-checkbox-container');
         //getByLabel
         this.sourceReference = page.getByLabel('Source Reference');
         this.customerName = page.getByLabel('Name');
@@ -30,6 +30,7 @@ class StopsPage {
         this.addStopButton = page.getByRole('button', { name: 'add' });
         this.createButton = page.getByRole('button', { name: 'Create' });
         this.updateButton = page.getByRole('button', { name: 'Update' });
+        this.confirmButton = page.getByRole('button', { name: 'Confirm' });
         this.dateCancelButton = page.getByRole('button', { name: 'Cancel' }).nth(1);
         this.referenceNumberView = page.getByRole('link', { name: 'Reference Number keyboard_arrow_down' });
         this.sourceReferenceView = page.getByRole('link', { name: 'Source Reference keyboard_arrow_down' });
@@ -42,7 +43,9 @@ class StopsPage {
         this.skillsField = page.getByTestId('skills-option');
         this.timeField = page.getByTestId('time').nth(1);
         this.tripDateCheckBox = page.getByTestId('trip-date-checkbox');
+
         this.trackingLink = page.getByText('add_location_alt Create');
+        this.bulkDeleteButton = page.getByTitle('Delete Stops');
     }
 
     // Method to open add stop form
@@ -174,6 +177,38 @@ class StopsPage {
         } catch (error) {
             console.error('Error creating tracking link:', error);
         }
+    }
+
+    async goToStopPage() {
+        await this.stopPageButton.click();
+    }
+
+    async selectAll() {
+        await this.selectAllCheckbox.click();
+    }
+
+    async bulkDelete() {
+        await this.bulkDeleteButton.click();
+        await this.confirmButton.click();
+    }
+
+    async deleteStop(value) {  
+        await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'delete' }).last().click();
+        await this.confirmButton.click();
+    }
+
+    async creationOfStop(source) {
+        await this.addStopButton.click();
+        //sourceRef
+        await this.sourceReference.fill(source);
+        //Customer
+        await this.customerName.click();
+        await this.customerName.fill("Customer Auto 1");
+        await this.page.locator('#autocomplete-results').getByText("Customer Auto 1").click();
+
+        await this.page.waitForTimeout(500);
+        await this.createButton.click();
+        await this.page.waitForTimeout(2000);
     }
 }
 

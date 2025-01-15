@@ -235,5 +235,9 @@
         "sourceRef": "TRACKCURASSIGNED",
         "teamMember": "Automation Stop Member",
         "customerAuto": "Customer Auto 1"
+    },
+
+    "stopCreate": {
+        "sourceRef": "STOPCREATE"
     }
 }

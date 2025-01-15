@@ -656,4 +656,36 @@ test.describe("Stops Tests", () => {
       //add additional verification logic here if needed
     });
 
+    test('Bulk deletion of Stops', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
+
+      //Update Stop Details
+      await stop.goToStopPage();
+      await stop.selectAll();
+      await stop.bulkDelete();
+      await action.verifySuccessMessage('stops have been deleted!');
+
+    });
+
+    test('Single deletion of Stops', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
+
+      //Update Stop Details
+      await stop.goToStopPage();
+      await stop.creationOfStop(
+        stopData.stopCreate.sourceRef
+      );
+
+      //Delete
+      await stop.selectSourceReferenceView(); 
+      await stop.deleteStop(
+        stopData.stopCreate.sourceRef
+      );
+      await action.verifySuccessMessage('Stop was deleted!');
+
+    });
+
+
 });
