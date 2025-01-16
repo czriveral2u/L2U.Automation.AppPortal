@@ -239,5 +239,21 @@
 
     "stopCreate": {
         "sourceRef": "STOPCREATE"
+    },
+
+    "bulkAssign": {
+        "sourceRef": "BULKASSIGNED"
+    },
+
+    "singleAssign": {
+        "sourceRef": "SINGLEASSIGNED"
+    },
+
+    "bulkChangeStatus": {
+        "sourceRef": "BULKCHASTATUS"
+    },
+
+    "singleChangeStatus": {
+        "sourceRef": "SINGLECHASTATUS"
     }
 }

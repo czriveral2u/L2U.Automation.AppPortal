@@ -47,6 +47,7 @@ class StopsPage {
         this.tripDateCheckBox = page.getByTestId('trip-date-checkbox');
 
         this.trackingLink = page.getByText('add_location_alt Create');
+        this.bulkChangeStatusButton = page.getByText('Change Status Pending Enroute');
         this.bulkDeleteButton = page.getByTitle('Delete Stops');
     }
 
@@ -213,10 +214,38 @@ class StopsPage {
         await this.assignButton.click();
     }
 
+    async bulkChangeStatus() {
+        await this.bulkChangeStatusButton.click();
+        await this.page.getByText('Enroute').first().click();
+        await this.confirmButton.click();
+    }
+
+    async changeStatusStop(value) { 
+        await this.page.getByRole('row', { name: value +' avatar' }).getByRole('cell', { name: 'Pending Pending Enroute' }).locator('span').last().click();
+        await this.page.getByText('Enroute').first().click();
+    }
+
     async creationOfStop(source) {
         await this.addStopButton.click();
         //sourceRef
         await this.sourceReference.fill(source);
+        //Customer
+        await this.customerName.click();
+        await this.customerName.fill("Customer Auto 1");
+        await this.page.locator('#autocomplete-results').getByText("Customer Auto 1").click();
+
+        await this.page.waitForTimeout(500);
+        await this.createButton.click();
+        await this.page.waitForTimeout(2000);
+    }
+
+    async creationOfStopAssigned(source) {
+        await this.addStopButton.click();
+        //sourceRef
+        await this.sourceReference.fill(source);
+        //teammeber
+        await this.teamMemberField.click();
+        await this.page.getByRole('option', { name: "Automation Stop Member" }).click();
         //Customer
         await this.customerName.click();
         await this.customerName.fill("Customer Auto 1");

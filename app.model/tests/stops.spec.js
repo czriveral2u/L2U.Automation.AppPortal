@@ -661,6 +661,10 @@ test.describe("Stops Tests", () => {
       const action = new CommonAction(page);
 
       await stop.goToStopPage();
+      await stop.creationOfStop(
+        stopData.stopCreate.sourceRef
+      );
+
       await stop.selectAll();
       await stop.bulkDelete();
       await action.verifySuccessMessage('stops have been deleted!');
@@ -685,37 +689,91 @@ test.describe("Stops Tests", () => {
 
     });
 
-    test.only('Bulk reassigning of Stops', async ({ page }) => {
+    test('Bulk reassigning of Stops', async ({ page }) => {
       const stop = new StopPage(page);
       const action = new CommonAction(page);
 
       await stop.goToStopPage();
       await stop.creationOfStop(
-        stopData.stopCreate.sourceRef
+        stopData.bulkAssign.sourceRef
       );
       await stop.creationOfStop(
-        stopData.stopCreate.sourceRef
+        stopData.bulkAssign.sourceRef
       );
 
       await stop.selectAll();
       await stop.bulkAssign();
       await action.verifySuccessMessage('have been assigned to');
+
+      //delete
+      await stop.selectAll();
+      await stop.bulkDelete();
+      await action.verifySuccessMessage('stops have been deleted!');
     });
 
-    test.only('Single reassigning of Stops', async ({ page }) => {
+    test('Single reassigning of Stops', async ({ page }) => {
       const stop = new StopPage(page);
       const action = new CommonAction(page);
 
       await stop.goToStopPage();
       await stop.creationOfStop(
-        stopData.stopCreate.sourceRef
+        stopData.singleAssign.sourceRef
       );
       //ReAssigned
       await stop.selectSourceReferenceView(); 
       await stop.reassignedStop(
-        stopData.stopCreate.sourceRef
+        stopData.singleAssign.sourceRef
       );
       await action.verifySuccessMessage('Stop was assigned to');
+
+      //delete
+      await stop.selectAll();
+      await stop.bulkDelete();
+      await action.verifySuccessMessage('stops have been deleted!');
+    });
+
+    test('Bulk Changing of Stop statuses', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
+
+      await stop.goToStopPage();
+      await stop.creationOfStopAssigned(
+        stopData.bulkChangeStatus.sourceRef
+      );
+      await stop.creationOfStopAssigned(
+        stopData.bulkChangeStatus.sourceRef
+      );
+
+      await stop.selectAll();
+      await stop.bulkChangeStatus();
+      await action.verifySuccessMessage('had their status changed to');      
+      
+      //delete
+      await stop.selectAll();
+      await stop.bulkDelete();
+      await action.verifySuccessMessage('stops have been deleted!');
+    });
+
+    test('Single Changing of Stop statuses', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
+
+      await stop.goToStopPage();
+      await stop.creationOfStopAssigned(
+        stopData.singleChangeStatus.sourceRef
+      );
+
+      //change status
+      await stop.selectSourceReferenceView(); 
+      await stop.changeStatusStop(
+        stopData.singleChangeStatus.sourceRef
+      );
+      await action.verifySuccessMessage('Stop status was changed to');      
+      
+      //delete
+      await stop.selectAll();
+      await stop.bulkDelete();
+      await action.verifySuccessMessage('stops have been deleted!');
     });
 
 });
