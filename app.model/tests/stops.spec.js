@@ -660,7 +660,6 @@ test.describe("Stops Tests", () => {
       const stop = new StopPage(page);
       const action = new CommonAction(page);
 
-      //Update Stop Details
       await stop.goToStopPage();
       await stop.selectAll();
       await stop.bulkDelete();
@@ -672,7 +671,6 @@ test.describe("Stops Tests", () => {
       const stop = new StopPage(page);
       const action = new CommonAction(page);
 
-      //Update Stop Details
       await stop.goToStopPage();
       await stop.creationOfStop(
         stopData.stopCreate.sourceRef
@@ -687,5 +685,37 @@ test.describe("Stops Tests", () => {
 
     });
 
+    test.only('Bulk reassigning of Stops', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
+
+      await stop.goToStopPage();
+      await stop.creationOfStop(
+        stopData.stopCreate.sourceRef
+      );
+      await stop.creationOfStop(
+        stopData.stopCreate.sourceRef
+      );
+
+      await stop.selectAll();
+      await stop.bulkAssign();
+      await action.verifySuccessMessage('have been assigned to');
+    });
+
+    test.only('Single reassigning of Stops', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
+
+      await stop.goToStopPage();
+      await stop.creationOfStop(
+        stopData.stopCreate.sourceRef
+      );
+      //ReAssigned
+      await stop.selectSourceReferenceView(); 
+      await stop.reassignedStop(
+        stopData.stopCreate.sourceRef
+      );
+      await action.verifySuccessMessage('Stop was assigned to');
+    });
 
 });

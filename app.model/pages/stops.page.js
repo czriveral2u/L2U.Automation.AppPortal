@@ -8,6 +8,8 @@ class StopsPage {
         this.page = page;
         //locator
         this.selectAllCheckbox = page.locator('.md-table-head-label > .md-checkbox > .md-checkbox-container');
+        this.bulkAssignButton = page.locator('.bulk-section > div:nth-child(2) > button').first();
+        this.assignButton = page.locator('.modal-footer > button').first();
         //getByLabel
         this.sourceReference = page.getByLabel('Source Reference');
         this.customerName = page.getByLabel('Name');
@@ -195,6 +197,20 @@ class StopsPage {
     async deleteStop(value) {  
         await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'delete' }).last().click();
         await this.confirmButton.click();
+    }
+
+    async bulkAssign() {
+        await this.bulkAssignButton.click();
+        await this.teamMemberField.click();
+        await this.page.getByRole('option', { name: "Automation Stop Member" }).click();
+        await this.assignButton.click();
+    }
+
+    async reassignedStop(value) {  
+        await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'Assign' }).last().click();
+        await this.teamMemberField.click();
+        await this.page.getByRole('option', { name: "Automation Stop Member" }).click();
+        await this.assignButton.click();
     }
 
     async creationOfStop(source) {
