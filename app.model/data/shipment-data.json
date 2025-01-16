@@ -213,5 +213,25 @@
         "customerAuto": "Customer Auto 1",
         "newTeamMember": "Automation Ship Another",
         "newteamRegion": "TR Auto 2"
+    },
+    "shipmentDropoffApptTime": {
+        "sourceRef": "SHIPDROPTIMEUPDATE",
+        "teamRegion": "TR Auto 1",
+        "pickup": "Surry HillsNSW 2010, Australia",
+        "dropOff": "PaddingtonNSW 2021, Australia",
+        "teamMember": "Automation Shipment Member",
+        "customerAuto": "Customer Auto 1",
+        "ApptTime": "Any Time",
+        "newApptTime": "Morning"
+    },
+    "shipmentPickupApptTime": {
+        "sourceRef": "SHIPPPICKUPTIMEUPDATE",
+        "teamRegion": "TR Auto 1",
+        "pickup": "Surry HillsNSW 2010, Australia",
+        "dropOff": "PaddingtonNSW 2021, Australia",
+        "teamMember": "Automation Shipment Member",
+        "customerAuto": "Customer Auto 1",
+        "ApptTime": "Any Time",
+        "newApptTime": "Morning"
     }
 }

@@ -594,4 +594,59 @@ test.describe("Shipment Tests", () => {
         await shipment.updateShipment();
     });
 
+
+    test('Updating Shipment Dropoff Appointment Time', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamRegion(shipmentData.shipmentDropoffApptTime.teamRegion); // Select a driver
+        await shipment.selectTeamMember(shipmentData.shipmentDropoffApptTime.teamMember); //Select TR
+        await shipment.fillUpSourceReference(shipmentData.shipmentDropoffApptTime.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+            shipmentData.shipmentDropoffApptTime.pickup,
+            shipmentData.shipmentDropoffApptTime.dropOff,
+            shipmentData.shipmentDropoffApptTime.customerAuto,
+        );
+        await shipment.selectDropoffOptions();
+        await shipment.selectTime(shipmentData.shipmentDropoffApptTime.ApptTime);
+        await shipment.createShipment();
+
+        await shipment.selectSourceReferenceView();
+        await shipment.editShipment(shipmentData.shipmentDropoffApptTime.sourceRef);
+        await shipment.selectDropoffOptions();
+        await shipment.clearApptTime();
+        await shipment.updateTime(shipmentData.shipmentDropoffApptTime.newApptTime, 6000);  //Update Shipment DropOff Appointment time
+
+        await shipment.updateShipment();
+    });
+
+
+    test('Updating Shipment Pickup Appointment Time', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamRegion(shipmentData.shipmentPickupApptTime.teamRegion); // Select a driver
+        await shipment.selectTeamMember(shipmentData.shipmentPickupApptTime.teamMember); //Select TR
+        await shipment.fillUpSourceReference(shipmentData.shipmentPickupApptTime.sourceRef); // Input source reference
+        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+            shipmentData.shipmentPickupApptTime.pickup,
+            shipmentData.shipmentPickupApptTime.dropOff,
+            shipmentData.shipmentPickupApptTime.customerAuto,
+        );
+        await shipment.selectPickupOptions();
+        await shipment.selectTime(shipmentData.shipmentPickupApptTime.ApptTime);
+        await shipment.createShipment();
+
+        await shipment.selectSourceReferenceView();
+        await shipment.editShipment(shipmentData.shipmentPickupApptTime.sourceRef);
+        await shipment.selectPickupOptions();
+        await shipment.clearApptTime();
+        await shipment.updateTime(shipmentData.shipmentPickupApptTime.newApptTime, 6000);
+
+        await shipment.updateShipment();
+    });
+
+
 });

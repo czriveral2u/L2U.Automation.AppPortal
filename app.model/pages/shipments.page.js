@@ -37,13 +37,15 @@ class ShipmentsPage {
 
         // getByLocator
         this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
+        this.timeField = page.locator('.main-time-picker-container')
 
         // getByText
-
         this.trackingLink = page.getByText('add_location_alt Create');
 
         //getByTestId
         this.skillsField = page.getByTestId('skills-option');
+        this.clearTimeButton = page.getByTestId('time').getByLabel('Clear Selected');
+        this.timeUpdateField = page.getByTestId('time').locator('svg').nth(1);
         this.teamRegionField = page.getByTestId('team-region').first();
 
     }
@@ -100,6 +102,20 @@ class ShipmentsPage {
         await this.tripDateCheckBox.click();
     }
 
+    async selectTime(value) {
+        await this.timeField.click();
+        await this.page.getByRole('option', { name: value }).click();
+    }
+
+    async clearApptTime(value) {
+        await this.clearTimeButton.click();
+    }
+
+    async updateTime(value) {
+        await this.timeUpdateField.click();
+        await this.page.getByRole('option', { name: value }).click();
+    }
+
     async selectDate(value) {
         await this.tripDateField.fill(value);
         await this.dateCancelButton.click();//to close the datepicker
@@ -125,7 +141,7 @@ class ShipmentsPage {
     async createShipment() {
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(3000);
 
     }
 
@@ -136,7 +152,7 @@ class ShipmentsPage {
     async updateShipment(value) {
         await this.page.waitForTimeout(500);
         await this.page.getByRole('button', { name: 'Update' }).click();
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(3000);
     }
 
     async selectSourceReferenceView() {
@@ -152,6 +168,10 @@ class ShipmentsPage {
 
     async selectDropoffOptions() {
         await this.page.getByRole('button', { name: 'Drop off Options' }).click();
+    }
+
+    async selectPickupOptions() {
+        await this.page.getByRole('button', { name: 'Pickup Options' }).click();
     }
 
     async selectShipment(value) {
