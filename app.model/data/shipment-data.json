@@ -233,5 +233,8 @@
         "customerAuto": "Customer Auto 1",
         "ApptTime": "Any Time",
         "newApptTime": "Morning"
+    },
+    "shipmentCreate": {
+        "sourceRef": "SHIPMENTCREATE"
     }
 }

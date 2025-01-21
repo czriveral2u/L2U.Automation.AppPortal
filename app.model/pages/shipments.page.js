@@ -34,13 +34,17 @@ class ShipmentsPage {
         this.referenceNumberView = page.getByRole('link', { name: 'Reference Number keyboard_arrow_down' });
         this.sourceReferenceView = page.getByRole('link', { name: 'Source Reference keyboard_arrow_down' });
         this.sourceReferenceOption = page.getByRole('link', { name: 'Source Reference' });
+        this.shipmentPageButton = page.getByRole('link', { name: 'directions_car Shipments' });
+        this.confirmButton = page.getByRole('button', { name: 'Confirm' });
 
         // getByLocator
         this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
         this.timeField = page.locator('.main-time-picker-container')
+        this.selectAllCheckbox = page.locator('.md-table-head-label > .md-checkbox > .md-checkbox-container');
 
         // getByText
         this.trackingLink = page.getByText('add_location_alt Create');
+        this.bulkDeleteButton = page.getByTitle('Delete Shipments');
 
         //getByTestId
         this.skillsField = page.getByTestId('skills-option');
@@ -187,6 +191,43 @@ class ShipmentsPage {
         } catch (error) {
             console.error('Error creating tracking link:', error);
         }
+    }
+
+    async creationOfShipment(source, pickup, dropOff) {
+        await this.addShipmentButton.click();
+        //sourceRef
+        await this.sourceReference.fill(source);
+        //Customer
+        await this.pickup.click();
+        await this.pickup.fill("Surry HillsNSW 2010, Australia");
+        await this.page.getByText("Surry HillsNSW 2010, Australia").click();
+        await this.dropOff.click();
+        await this.dropOff.fill("PaddingtonNSW 2021, Australia");
+        await this.page.getByText("PaddingtonNSW 2021, Australia").click();
+        await this.customerName.click();
+        await this.customerName.fill("Customer Auto 1");
+        await this.page.locator('#autocomplete-results').getByText("Customer Auto 1").click();
+        await this.page.waitForTimeout(500);
+        await this.createShipmentButton.click();
+        await this.page.waitForTimeout(2000);
+    }
+
+    async goToShipmentPage() {
+        await this.shipmentPageButton.click();
+    }
+
+    async selectAll() {
+        await this.selectAllCheckbox.click();
+    }
+
+    async bulkDelete() {
+        await this.bulkDeleteButton.click();
+        await this.confirmButton.click();
+    }
+
+    async deleteShipment(value) {
+        await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'delete' }).last().click();
+        await this.confirmButton.click();
     }
 
 

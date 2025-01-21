@@ -648,5 +648,44 @@ test.describe("Shipment Tests", () => {
         await shipment.updateShipment();
     });
 
+    test('Single deletion of Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.goToShipmentPage();
+        await shipment.creationOfShipment(
+            shipmentData.shipmentCreate.sourceRef
+        );
+
+        //Delete
+        await shipment.selectSourceReferenceView();
+        await shipment.deleteShipment(
+            shipmentData.shipmentCreate.sourceRef
+        );
+        await action.verifySuccessMessage('Shipment was deleted!');
+
+    });
+
+    test('Bulk deletion of Shipments', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.goToShipmentPage();
+
+        //1st shipment creation
+        await shipment.creationOfShipment(
+            shipmentData.shipmentCreate.sourceRef
+        );
+
+        //2nd shipment creation
+        await shipment.creationOfShipment(
+            shipmentData.shipmentCreate.sourceRef
+        );
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+        await action.verifySuccessMessage('shipments have been deleted!');
+
+    });
+
 
 });
