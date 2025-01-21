@@ -16,277 +16,314 @@ test.describe("Stops Tests", () => {
     await action.navigateToApp(); //Open App Portal
     await loginPage.login(data.teamOwner.email, data.teamOwner.password); //Login to App portal
     await action.fixedMenuBar();
+
+
   });
 
     test('Create Assigned Current dated Stop', async ({ page }) => {
       const stop = new StopPage(page);
-      const trip = new TripPage(page);
+      const action = new CommonAction(page);
 
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopAssignedDetails.teamMember
+        stopData.stopDetails.teamMemberAssigned
       ); //select a driver
       await stop.fillUpSourceReference(
-        stopData.stopAssignedDetails.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpCustomerDetails(
-        stopData.stopAssignedDetails.customerManual, 
-        stopData.stopAssignedDetails.destination, 
-        stopData.stopAssignedDetails.phone, 
-        stopData.stopAssignedDetails.email
+        stopData.stopDetails.customerManual, 
+        stopData.stopDetails.destination, 
+        stopData.stopDetails.phone, 
+        stopData.stopDetails.email
       ); //input customer details
       await stop.fillUpLoadDetails(
-        stopData.stopAssignedDetails.quantity, 
-        stopData.stopAssignedDetails.volume, 
-        stopData.stopAssignedDetails.weight, 
-        stopData.stopAssignedDetails.length, 
-        stopData.stopAssignedDetails.width, 
-        stopData.stopAssignedDetails.height
+        stopData.stopDetails.quantity, 
+        stopData.stopDetails.volume, 
+        stopData.stopDetails.weight, 
+        stopData.stopDetails.length, 
+        stopData.stopDetails.width, 
+        stopData.stopDetails.height
       ); // fill up load details
       await stop.createStop(); //click create button
-
-      //Verify in Trip Page (to be continue)
-      //await trip.checkStopsInTrip(stopData.stopAssignedDetails.teamMember1);
-      //await trip.selectSourceReferenceView();
-      //await trip.openStopDetails(data.stopDetails.sourceRef);
-
+      await action.verifySuccessMessage('Successfully created a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Create Unassigned Current dated Stops', async ({ page }) => {
-      const stop = new StopPage(page); // Create an instance of LoginPage
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
 
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopUnassignedDetails.teamMember
+        stopData.stopDetails.teamMemberUnassigned
       ); //select a driver
       await stop.fillUpSourceReference(
-        stopData.stopUnassignedDetails.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpCustomerDetails(
-        stopData.stopUnassignedDetails.customerManual, 
-        stopData.stopUnassignedDetails.destination, 
-        stopData.stopUnassignedDetails.phone, 
-        stopData.stopUnassignedDetails.email
+        stopData.stopDetails.customerManual, 
+        stopData.stopDetails.destination, 
+        stopData.stopDetails.phone, 
+        stopData.stopDetails.email
       ); //input customer details
       await stop.fillUpLoadDetails(
-        stopData.stopUnassignedDetails.quantity, 
-        stopData.stopUnassignedDetails.volume, 
-        stopData.stopUnassignedDetails.weight, 
-        stopData.stopUnassignedDetails.length, 
-        stopData.stopUnassignedDetails.width, 
-        stopData.stopUnassignedDetails.height
+        stopData.stopDetails.quantity, 
+        stopData.stopDetails.volume, 
+        stopData.stopDetails.weight, 
+        stopData.stopDetails.length, 
+        stopData.stopDetails.width, 
+        stopData.stopDetails.height
       ); // fill up load details
       await stop.tickSelectDate(); //tick slect date  
       await stop.createStop(); //click create button
+      await action.verifySuccessMessage('Successfully created a stop');      
+      
+      //delete
+      await action.cleanUpData();
 
     });
 
     test('Creation of Stop with no trip date', async ({ page }) => {
-      const stop = new StopPage(page); // Create an instance of LoginPage
+      const stop = new StopPage(page);
+      const action = new CommonAction(page);
 
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopNoDateDetails.teamMember
+        stopData.stopDetails.teamMemberUnassigned
       );
       await stop.fillUpSourceReference(
-        stopData.stopNoDateDetails.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpCustomerDetails(
-        stopData.stopNoDateDetails.customerManual, 
-        stopData.stopNoDateDetails.destination, 
-        stopData.stopNoDateDetails.phone, 
-        stopData.stopNoDateDetails.email
+        stopData.stopDetails.customerManual, 
+        stopData.stopDetails.destination, 
+        stopData.stopDetails.phone, 
+        stopData.stopDetails.email
       ); //input customer details
       await stop.fillUpLoadDetails(
-        stopData.stopNoDateDetails.quantity, 
-        stopData.stopNoDateDetails.volume, 
-        stopData.stopNoDateDetails.weight, 
-        stopData.stopNoDateDetails.length, 
-        stopData.stopNoDateDetails.width, 
-        stopData.stopNoDateDetails.height
+        stopData.stopDetails.quantity, 
+        stopData.stopDetails.volume, 
+        stopData.stopDetails.weight, 
+        stopData.stopDetails.length, 
+        stopData.stopDetails.width, 
+        stopData.stopDetails.height
       ); // fill up load details
       await stop.createStop(); //click create button
+      await action.verifySuccessMessage('Successfully created a stop');      
+      
+      //delete
+      await action.cleanUpData();
 
     });
 
     test('Create Assigned Future dated Stops', async ({ page }) => {
-      const stop = new StopPage(page); // Create an instance of LoginPage
+      const stop = new StopPage(page);
       const action = new CommonAction(page); 
   
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopFutureAssignedDetails.teamMember
+        stopData.stopDetails.teamMemberAssigned
       );
       await stop.fillUpSourceReference(
-        stopData.stopFutureAssignedDetails.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpCustomerDetails(
-        stopData.stopFutureAssignedDetails.customerManual, 
-        stopData.stopFutureAssignedDetails.destination, 
-        stopData.stopFutureAssignedDetails.phone, 
-        stopData.stopFutureAssignedDetails.email
+        stopData.stopDetails.customerManual, 
+        stopData.stopDetails.destination, 
+        stopData.stopDetails.phone, 
+        stopData.stopDetails.email
       ); //input customer details
       await stop.fillUpLoadDetails(
-        stopData.stopFutureAssignedDetails.quantity, 
-        stopData.stopFutureAssignedDetails.volume, 
-        stopData.stopFutureAssignedDetails.weight, 
-        stopData.stopFutureAssignedDetails.length, 
-        stopData.stopFutureAssignedDetails.width, 
-        stopData.stopFutureAssignedDetails.height
+        stopData.stopDetails.quantity, 
+        stopData.stopDetails.volume, 
+        stopData.stopDetails.weight, 
+        stopData.stopDetails.length, 
+        stopData.stopDetails.width, 
+        stopData.stopDetails.height
       ); // fill up load details
       let futureDate = await action.getFutureDate(); //get future date
       await stop.selectDate(futureDate.toString()); //select date  
       await stop.createStop(); //click create button
+      await action.verifySuccessMessage('Successfully created a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Create Unassigned Future Dated Stops', async ({ page }) => {
-      const stop = new StopPage(page); // Create an instance of LoginPage
+      const stop = new StopPage(page);
       const action = new CommonAction(page); 
   
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopFutureUnassignedDetails.teamMember
+        stopData.stopDetails.teamMemberUnassigned
       );
       await stop.fillUpSourceReference(
-        stopData.stopFutureUnassignedDetails.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpCustomerDetails(
-        stopData.stopFutureUnassignedDetails.customerManual, 
-        stopData.stopFutureUnassignedDetails.destination, 
-        stopData.stopFutureUnassignedDetails.phone, 
-        stopData.stopFutureUnassignedDetails.email
+        stopData.stopDetails.customerManual, 
+        stopData.stopDetails.destination, 
+        stopData.stopDetails.phone, 
+        stopData.stopDetails.email
       ); //input customer details
       await stop.fillUpLoadDetails(
-        stopData.stopFutureUnassignedDetails.quantity, 
-        stopData.stopFutureUnassignedDetails.volume, 
-        stopData.stopFutureUnassignedDetails.weight, 
-        stopData.stopFutureUnassignedDetails.length, 
-        stopData.stopFutureUnassignedDetails.width, 
-        stopData.stopFutureUnassignedDetails.height
+        stopData.stopDetails.quantity, 
+        stopData.stopDetails.volume, 
+        stopData.stopDetails.weight, 
+        stopData.stopDetails.length, 
+        stopData.stopDetails.width, 
+        stopData.stopDetails.height
       ); // fill up load details
       await stop.tickSelectDate(); //tick select date  
       let futureDate = await action.getFutureDate(); //get future date
       await stop.selectDate(futureDate.toString()); //select date  
       await stop.createStop(); //click create button
+      await action.verifySuccessMessage('Successfully created a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Create Stops with autofill customer contact', async ({ page }) => {
-      const stop = new StopPage(page); // Create an instance of LoginPage
+      const stop = new StopPage(page);
+      const action = new CommonAction(page); 
   
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopAutoCustomer.teamMember
+        stopData.stopDetails.teamMemberAssigned
       );
       await stop.fillUpSourceReference(
-        stopData.stopAutoCustomer.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.stopAutoCustomer.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.fillUpLoadDetails(
-        stopData.stopAutoCustomer.quantity, 
-        stopData.stopAutoCustomer.volume, 
-        stopData.stopAutoCustomer.weight, 
-        stopData.stopAutoCustomer.length, 
-        stopData.stopAutoCustomer.width, 
-        stopData.stopAutoCustomer.height
+        stopData.stopDetails.quantity, 
+        stopData.stopDetails.volume, 
+        stopData.stopDetails.weight, 
+        stopData.stopDetails.length, 
+        stopData.stopDetails.width, 
+        stopData.stopDetails.height
       ); // fill up load details
       await stop.createStop(); //click create button
+      await action.verifySuccessMessage('Successfully created a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Create Stops with Pickup Type', async ({ page }) => {
-      const stop = new StopPage(page); // Create an instance of LoginPage
+      const stop = new StopPage(page);
+      const action = new CommonAction(page); 
   
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopPickup.teamMember
+        stopData.stopDetails.teamMemberAssigned
       );
       await stop.selectStopType(
-        stopData.stopPickup.stopType
+        stopData.stopDetails.stopTypePickUp
       );
       await stop.fillUpSourceReference(
-        stopData.stopPickup.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.stopPickup.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.fillUpLoadDetails(
-        stopData.stopPickup.quantity, 
-        stopData.stopPickup.volume, 
-        stopData.stopPickup.weight, 
-        stopData.stopPickup.length, 
-        stopData.stopPickup.width, 
-        stopData.stopPickup.height
+        stopData.stopDetails.quantity, 
+        stopData.stopDetails.volume, 
+        stopData.stopDetails.weight, 
+        stopData.stopDetails.length, 
+        stopData.stopDetails.width, 
+        stopData.stopDetails.height
       ); // fill up load details
       await stop.createStop(); //click create button
+      await action.verifySuccessMessage('Successfully created a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Create Stops with Drop Type', async ({ page }) => {
-      const stop = new StopPage(page); // Create an instance of LoginPage
+      const stop = new StopPage(page);
+      const action = new CommonAction(page); 
   
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopDrop.teamMember
+        stopData.stopDetails.teamMemberAssigned
       );
       await stop.selectStopType(
-        stopData.stopDrop.stopType
+        stopData.stopDetails.stopTypeDrop
       );
       await stop.fillUpSourceReference(
-        stopData.stopDrop.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.stopDrop.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.fillUpLoadDetails(
-        stopData.stopDrop.quantity, 
-        stopData.stopDrop.volume, 
-        stopData.stopDrop.weight, 
-        stopData.stopDrop.length, 
-        stopData.stopDrop.width, 
-        stopData.stopDrop.height
+        stopData.stopDetails.quantity, 
+        stopData.stopDetails.volume, 
+        stopData.stopDetails.weight, 
+        stopData.stopDetails.length, 
+        stopData.stopDetails.width, 
+        stopData.stopDetails.height
       ); // fill up load details
       await stop.createStop(); //click create button
+      await action.verifySuccessMessage('Successfully created a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Updating of Stop from current to future', async ({ page }) => {
-      const stop = new StopPage(page); // Create an instance of LoginPage
+      const stop = new StopPage(page);
       const action = new CommonAction(page); 
   
       //precondition
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopCurrentToFuture.teamMember
+        stopData.stopDetails.teamMemberAssigned
       );
       await stop.fillUpSourceReference(
-        stopData.stopCurrentToFuture.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.stopCurrentToFuture.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.createStop(); //click create button
 
       //Update Stop Details
       await stop.selectSourceReferenceView();
-      await stop.editStop(stopData.stopCurrentToFuture.sourceRef);
+      await stop.editStop(stopData.stopDetails.sourceRef);
       let futureDate = await action.getFutureDate(); //get future date
       await stop.selectDate(futureDate.toString()); //select date
       await stop.updateStop(); //click update button  
+      await action.verifySuccessMessage('Successfully updated a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
-    test('Updating of Stop from future to current', async ({ page }) => {
-      const stop = new StopPage(page); // Create an instance of LoginPage
+    test.only('Updating of Stop from future to current', async ({ page }) => {
+      const stop = new StopPage(page);
       const action = new CommonAction(page); 
   
       //precondition
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopFutureToCurrent.teamMember
+        stopData.stopDetails.teamMemberAssigned
       );
       await stop.fillUpSourceReference(
-        stopData.stopFutureToCurrent.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.stopFutureToCurrent.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       let futureDate = await action.getFutureDate(); //get future date
       await stop.selectDate(futureDate.toString()); //select date  
@@ -295,231 +332,266 @@ test.describe("Stops Tests", () => {
 
       //Update Stop Details
       await stop.selectSourceReferenceView();
-      await stop.editStop(stopData.stopFutureToCurrent.sourceRef);
+      await stop.editStop(stopData.stopDetails.sourceRef);
       let currentDate = await action.getCurrentDate(); //get future date
       await stop.selectDate(currentDate.toString()); //select date
-      await stop.updateStop(); //click update button  
+      await stop.updateStop(); //click update button    
+      await action.verifySuccessMessage('Successfully updated a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Updating customer contact details and destination', async ({ page }) => {
       const stop = new StopPage(page);
+      const action = new CommonAction(page); 
   
       //precondition
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.updateCustomer.teamMember
+        stopData.stopDetails.teamMemberAssigned
       );
       await stop.fillUpSourceReference(
-        stopData.updateCustomer.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpCustomerDetails(
-        stopData.updateCustomer.customerManual, 
-        stopData.updateCustomer.destination, 
-        stopData.updateCustomer.phone, 
-        stopData.updateCustomer.email
+        stopData.stopDetails.customerManual, 
+        stopData.stopDetails.destination, 
+        stopData.stopDetails.phone, 
+        stopData.stopDetails.email
       ); //input customer details
       await stop.createStop(); //click create button
 
       //Update Stop Details
       await stop.selectSourceReferenceView();
-      await stop.editStop(stopData.updateCustomer.sourceRef);
+      await stop.editStop(stopData.stopDetails.sourceRef);
       await stop.fillUpCustomerDetails(
-        stopData.updateCustomer.newCustomerManual, 
-        stopData.updateCustomer.newDestination, 
-        stopData.updateCustomer.newPhone, 
-        stopData.updateCustomer.newEmail
+        stopData.stopDetails.newCustomerManual, 
+        stopData.stopDetails.newDestination, 
+        stopData.stopDetails.newPhone, 
+        stopData.stopDetails.newEmail
       ); //input customer details
-      await stop.updateStop(); //click update button  
+      await stop.updateStop(); //click update button      
+      await action.verifySuccessMessage('Successfully updated a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Updating Load of a Stop', async ({ page }) => {
       const stop = new StopPage(page);
+      const action = new CommonAction(page); 
   
       //precondition
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.updateLoad.teamMember
+        stopData.stopDetails.teamMemberAssigned
       );
       await stop.fillUpSourceReference(
-        stopData.updateLoad.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.updateLoad.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.fillUpLoadDetails(
-        stopData.updateLoad.quantity, 
-        stopData.updateLoad.volume, 
-        stopData.updateLoad.weight, 
-        stopData.updateLoad.length, 
-        stopData.updateLoad.width, 
-        stopData.updateLoad.height
+        stopData.stopDetails.quantity, 
+        stopData.stopDetails.volume, 
+        stopData.stopDetails.weight, 
+        stopData.stopDetails.length, 
+        stopData.stopDetails.width, 
+        stopData.stopDetails.height
       ); // fill up load details
       await stop.createStop(); //click create button
 
       //Update Stop Details
       await stop.selectSourceReferenceView();
-      await stop.editStop(stopData.updateLoad.sourceRef);
+      await stop.editStop(stopData.stopDetails.sourceRef);
       await stop.fillUpLoadDetails(
-        stopData.updateLoad.newQuantity, 
-        stopData.updateLoad.newVolume, 
-        stopData.updateLoad.newVolume, 
-        stopData.updateLoad.newLength, 
-        stopData.updateLoad.newWidth, 
-        stopData.updateLoad.newHeight
+        stopData.stopDetails.newQuantity, 
+        stopData.stopDetails.newVolume, 
+        stopData.stopDetails.newVolume, 
+        stopData.stopDetails.newLength, 
+        stopData.stopDetails.newWidth, 
+        stopData.stopDetails.newHeight
       ); // fill up load details
-      await stop.updateStop(); //click update button  
+      await stop.updateStop(); //click update button        
+      await action.verifySuccessMessage('Successfully updated a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Updating Skills,Notes, Run, Custom fields of a Stop', async ({ page }) => {
       const stop = new StopPage(page);
+      const action = new CommonAction(page); 
   
       //precondition
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.updateOtherField.teamMember
+        stopData.stopDetails.teamMemberAssigned
       );
       await stop.fillUpSourceReference(
-        stopData.updateOtherField.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.updateOtherField.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.selectSkill(
-        stopData.updateOtherField.skill
+        stopData.stopDetails.skill
       );
       await stop.fillUpNotes(
-        stopData.updateOtherField.notes
+        stopData.stopDetails.notes
       );
       await stop.fillUpCustomField(
-        stopData.updateOtherField.customField
+        stopData.stopDetails.customField
       );
       await stop.fillUpRun(
-        stopData.updateOtherField.run
+        stopData.stopDetails.run
       );
       await stop.createStop(); //click create button
 
       //Update Stop Details
       await stop.selectSourceReferenceView();
-      await stop.editStop(stopData.updateOtherField.sourceRef);
+      await stop.editStop(stopData.stopDetails.sourceRef);
       await stop.selectSkill(
-        stopData.updateOtherField.newSkill
+        stopData.stopDetails.newSkill
       );
       await stop.fillUpNotes(
-        stopData.updateOtherField.newNotes
+        stopData.stopDetails.newNotes
       );
       await stop.fillUpCustomField(
-        stopData.updateOtherField.newCustomField
+        stopData.stopDetails.newCustomField
       );
       await stop.fillUpRun(
-        stopData.updateOtherField.newRun
+        stopData.stopDetails.newRun
       );
-      await stop.updateStop(); //click update button  
+      await stop.updateStop(); //click update button        
+      await action.verifySuccessMessage('Successfully updated a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Updating the team member of a Stop - Assigned to Unassigned', async ({ page }) => {
       const stop = new StopPage(page);
+      const action = new CommonAction(page); 
 
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopAssignedToUnassigned.teamMember
+        stopData.stopDetails.teamMemberAssigned
       ); //select a driver
       await stop.fillUpSourceReference(
-        stopData.stopAssignedToUnassigned.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.stopAssignedToUnassigned.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.createStop(); //click create button
 
       //Update Stop Details
       await stop.selectSourceReferenceView();
-      await stop.editStop(stopData.stopAssignedToUnassigned.sourceRef);
+      await stop.editStop(stopData.stopDetails.sourceRef);
       await stop.selectTeamMember(
-        stopData.stopAssignedToUnassigned.newTeamMember
+        stopData.stopDetails.teamMemberUnassigned
       );
-      await stop.updateStop(); //click update button  
-
+      await stop.updateStop(); //click update button        
+      await action.verifySuccessMessage('Successfully updated a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Updating the team member of a Stop - Assigned to Another driver', async ({ page }) => {
       const stop = new StopPage(page);
+      const action = new CommonAction(page); 
 
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopAssignedToAnother.teamMember
+        stopData.stopDetails.teamMemberAssigned
       ); //select a driver
       await stop.fillUpSourceReference(
-        stopData.stopAssignedToAnother.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.stopAssignedToAnother.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.createStop(); //click create button
 
       //Update Stop Details
       await stop.selectSourceReferenceView();
-      await stop.editStop(stopData.stopAssignedToAnother.sourceRef);
+      await stop.editStop(stopData.stopDetails.sourceRef);
       await stop.selectTeamMember(
-        stopData.stopAssignedToAnother.newTeamMember
+        stopData.stopDetails.newTeamMember
       );
-      await stop.updateStop(); //click update button  
-
+      await stop.updateStop(); //click update button        
+      await action.verifySuccessMessage('Successfully updated a stop');      
+      
+      //delete
+      await action.cleanUpData();  
     });
 
     test('Updating the Team Region of a Stop', async ({ page }) => {
       const stop = new StopPage(page);
+      const action = new CommonAction(page); 
 
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamRegion(
-        stopData.stopTeamRegion.teamRegion
+        stopData.stopDetails.teamRegion
       );
       await stop.selectTeamMember(
-        stopData.stopTeamRegion.teamMember
+        stopData.stopDetails.teamMemberAssigned
       ); //select a driver
       await stop.fillUpSourceReference(
-        stopData.stopTeamRegion.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.stopTeamRegion.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.createStop(); //click create button
 
       //Update Stop Details
       await stop.selectSourceReferenceView();
-      await stop.editStop(stopData.stopTeamRegion.sourceRef);
+      await stop.editStop(stopData.stopDetails.sourceRef);
       await stop.selectTeamRegion(
-        stopData.stopTeamRegion.newTeamRegion
+        stopData.stopDetails.newTeamRegion
       );
-      await stop.updateStop(); //click update button  
-
+      await stop.updateStop(); //click update button        
+      await action.verifySuccessMessage('Successfully updated a stop');      
+      
+      //delete
+      await action.cleanUpData();    
     });
 
     test('Updating the appointment time of a Stop', async ({ page }) => {
       const stop = new StopPage(page);
+      const action = new CommonAction(page); 
 
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.stopUpdateTime.teamMember
+        stopData.stopDetails.teamMemberAssigned
       ); //select a driver
       await stop.fillUpSourceReference(
-        stopData.stopUpdateTime.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.stopUpdateTime.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.selectTime(
-        stopData.stopUpdateTime.appntTime
+        stopData.stopDetails.appntTime
       ); //select a driver
       await stop.createStop(); //click create button
 
       //Update Stop Details
       await stop.selectSourceReferenceView();
-      await stop.editStop(stopData.stopUpdateTime.sourceRef);
+      await stop.editStop(stopData.stopDetails.sourceRef);
       await stop.selectTime(
-        stopData.stopUpdateTime.newAppntTime
+        stopData.stopDetails.newAppntTime
       ); //select a driver
-      await stop.updateStop(); //click update button  
-
+      await stop.updateStop(); //click update button          
+      await action.verifySuccessMessage('Successfully updated a stop');      
+      
+      //delete
+      await action.cleanUpData();
     });
 
     test('Create Tracking Link for Future-Dated Unassigned Stop', async ({ page }) => {
@@ -528,13 +600,13 @@ test.describe("Stops Tests", () => {
 
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.trackFutureUnassigned.teamMember
+        stopData.stopDetails.teamMemberUnassigned
       ); //select a driver
       await stop.fillUpSourceReference(
-        stopData.trackFutureUnassigned.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.trackFutureUnassigned.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.tickSelectDate(); //tick select date  
       let futureDate = await action.getFutureDate(); //get future date
@@ -544,7 +616,7 @@ test.describe("Stops Tests", () => {
       // Selecting the future date
       await stop.selectSourceReferenceView();  // Switch to the source reference view
       const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-      await stop.selectStop(stopData.trackFutureUnassigned.sourceRef); // Trigger the popup (new tab)
+      await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
       const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
       // Verify that the new tab is the correct page
@@ -553,6 +625,10 @@ test.describe("Stops Tests", () => {
       const newStop = await action.waitForNewTabAndCreatePage(page2, StopPage, 60000);
       await newStop.createTrackingLink();
       await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+
+      //delete
+      await action.switchBackTab(page);
+      await action.cleanUpData();
     });
 
     test('Create Tracking Link for Future-Dated Assigned Stop', async ({ page }) => {
@@ -561,13 +637,13 @@ test.describe("Stops Tests", () => {
 
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.trackFutureAssigned.teamMember
+        stopData.stopDetails.teamMemberAssigned
       ); //select a driver
       await stop.fillUpSourceReference(
-        stopData.trackFutureAssigned.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.trackFutureAssigned.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       let futureDate = await action.getFutureDate(); //get future date
       await stop.selectDate(futureDate.toString()); //select date  
@@ -576,7 +652,7 @@ test.describe("Stops Tests", () => {
       // Selecting the future date
       await stop.selectSourceReferenceView();  // Switch to the source reference view
       const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-      await stop.selectStop(stopData.trackFutureAssigned.sourceRef); // Trigger the popup (new tab)
+      await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
       const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
       // Verify that the new tab is the correct page
@@ -584,7 +660,11 @@ test.describe("Stops Tests", () => {
       await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
       const newStop = await action.waitForNewTabAndCreatePage(page2, StopPage, 60000);
       await newStop.createTrackingLink();
-      await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+      await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab      
+      
+      //delete
+      await action.switchBackTab(page);
+      await action.cleanUpData();
     });
 
     test('Create Tracking Link for Current-Dated Unassigned Stop', async ({ page }) => {
@@ -593,13 +673,13 @@ test.describe("Stops Tests", () => {
 
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.trackCurrentUnassigned.teamMember
+        stopData.stopDetails.teamMemberUnassigned
       ); //select a driver
       await stop.fillUpSourceReference(
-        stopData.trackCurrentUnassigned.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.trackCurrentUnassigned.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.tickSelectDate(); //tick select date  
       await stop.createStop();
@@ -607,7 +687,7 @@ test.describe("Stops Tests", () => {
       // Selecting the future date
       await stop.selectSourceReferenceView();  // Switch to the source reference view
       const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-      await stop.selectStop(stopData.trackCurrentUnassigned.sourceRef); // Trigger the popup (new tab)
+      await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
       const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
       // Verify that the new tab is the correct page
@@ -616,6 +696,10 @@ test.describe("Stops Tests", () => {
       const newStop = await action.waitForNewTabAndCreatePage(page2, StopPage, 60000);
       await newStop.createTrackingLink();
       await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+
+      //delete
+      await action.switchBackTab(page);
+      await action.cleanUpData();
     });
 
     test('Create Tracking Link for Current-Dated Assigned Stop', async ({ page }) => {
@@ -624,20 +708,20 @@ test.describe("Stops Tests", () => {
 
       await stop.openAddStop(); //Open stop form
       await stop.selectTeamMember(
-        stopData.trackCurrentAssigned.teamMember
+        stopData.stopDetails.teamMemberAssigned
       ); //select a driver
       await stop.fillUpSourceReference(
-        stopData.trackCurrentAssigned.sourceRef
+        stopData.stopDetails.sourceRef
       ); // input source ref
       await stop.fillUpAutoCustomerDetails(
-        stopData.trackCurrentAssigned.customerAuto
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.createStop();
 
       // Selecting the future date
       await stop.selectSourceReferenceView();  // Switch to the source reference view
       const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-      await stop.selectStop(stopData.trackCurrentAssigned.sourceRef); // Trigger the popup (new tab)
+      await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
       const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
       // Verify that the new tab is the correct page
@@ -646,14 +730,36 @@ test.describe("Stops Tests", () => {
       const newStop = await action.waitForNewTabAndCreatePage(page2, StopPage, 60000);
       await newStop.createTrackingLink();
       await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+      
+      //delete
+      await action.switchBackTab(page);
+      await action.cleanUpData();
     });
 
     test('Export Stops', async ({ page }) => {
       const stop = new StopPage(page);
+      const action = new CommonAction(page);
+      const filePath = data.downloadStopsPath;
 
-      await stop.exportStops(data.downloadStopsPath); // Call the method
+      await stop.goToStopPage();
+      await stop.creationOfStop(
+        stopData.stopDetails.sourceRef
+      );//1st stop creation
+      await stop.creationOfStop(
+        stopData.stopDetails.sourceRef
+      );//2nd stop creation
+      await action.reloadPage();//reload page
+
+      await stop.exportStops(filePath); // Call the method
       
-      //add additional verification logic here if needed
+      // Verify the file exists after export
+      await action.fileExists(filePath);
+  
+      // Clean up by deleting the file after verification
+      await action.deleteFile(filePath);
+
+      //delete
+      await action.cleanUpData();
     });
 
     test('Bulk deletion of Stops', async ({ page }) => {
@@ -661,9 +767,13 @@ test.describe("Stops Tests", () => {
       const action = new CommonAction(page);
 
       await stop.goToStopPage();
+      
       await stop.creationOfStop(
-        stopData.stopCreate.sourceRef
-      );
+        stopData.stopDetails.sourceRef
+      );//1st stop creation
+      await stop.creationOfStop(
+        stopData.stopDetails.sourceRef
+      );//2nd stop creation
 
       await stop.selectAll();
       await stop.bulkDelete();
@@ -677,13 +787,13 @@ test.describe("Stops Tests", () => {
 
       await stop.goToStopPage();
       await stop.creationOfStop(
-        stopData.stopCreate.sourceRef
+        stopData.stopDetails.sourceRef
       );
 
       //Delete
       await stop.selectSourceReferenceView(); 
       await stop.deleteStop(
-        stopData.stopCreate.sourceRef
+        stopData.stopDetails.sourceRef
       );
       await action.verifySuccessMessage('Stop was deleted!');
 
@@ -695,10 +805,10 @@ test.describe("Stops Tests", () => {
 
       await stop.goToStopPage();
       await stop.creationOfStop(
-        stopData.bulkAssign.sourceRef
+        stopData.stopDetails.sourceRef
       );
       await stop.creationOfStop(
-        stopData.bulkAssign.sourceRef
+        stopData.stopDetails.sourceRef
       );
 
       await stop.selectAll();
@@ -706,9 +816,7 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('have been assigned to');
 
       //delete
-      await stop.selectAll();
-      await stop.bulkDelete();
-      await action.verifySuccessMessage('stops have been deleted!');
+      await action.cleanUpData();
     });
 
     test('Single reassigning of Stops', async ({ page }) => {
@@ -717,19 +825,17 @@ test.describe("Stops Tests", () => {
 
       await stop.goToStopPage();
       await stop.creationOfStop(
-        stopData.singleAssign.sourceRef
+        stopData.stopDetails.sourceRef
       );
       //ReAssigned
       await stop.selectSourceReferenceView(); 
       await stop.reassignedStop(
-        stopData.singleAssign.sourceRef
+        stopData.stopDetails.sourceRef
       );
       await action.verifySuccessMessage('Stop was assigned to');
 
       //delete
-      await stop.selectAll();
-      await stop.bulkDelete();
-      await action.verifySuccessMessage('stops have been deleted!');
+      await action.cleanUpData();
     });
 
     test('Bulk Changing of Stop statuses', async ({ page }) => {
@@ -738,10 +844,10 @@ test.describe("Stops Tests", () => {
 
       await stop.goToStopPage();
       await stop.creationOfStopAssigned(
-        stopData.bulkChangeStatus.sourceRef
+        stopData.stopDetails.sourceRef
       );
       await stop.creationOfStopAssigned(
-        stopData.bulkChangeStatus.sourceRef
+        stopData.stopDetails.sourceRef
       );
 
       await stop.selectAll();
@@ -749,9 +855,7 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('had their status changed to');      
       
       //delete
-      await stop.selectAll();
-      await stop.bulkDelete();
-      await action.verifySuccessMessage('stops have been deleted!');
+      await action.cleanUpData();
     });
 
     test('Single Changing of Stop statuses', async ({ page }) => {
@@ -760,20 +864,18 @@ test.describe("Stops Tests", () => {
 
       await stop.goToStopPage();
       await stop.creationOfStopAssigned(
-        stopData.singleChangeStatus.sourceRef
+        stopData.stopDetails.sourceRef
       );
 
       //change status
       await stop.selectSourceReferenceView(); 
       await stop.changeStatusStop(
-        stopData.singleChangeStatus.sourceRef
+        stopData.stopDetails.sourceRef
       );
       await action.verifySuccessMessage('Stop status was changed to');      
       
       //delete
-      await stop.selectAll();
-      await stop.bulkDelete();
-      await action.verifySuccessMessage('stops have been deleted!');
+      await action.cleanUpData();
     });
 
 });

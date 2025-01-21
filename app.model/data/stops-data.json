@@ -1,9 +1,12 @@
 {
-    "stopAssignedDetails": {
+    "stopDetails": {
         "servicePackage1": "Service Package 1",
-        "sourceRef": "ASSIGNEDSTOP",
-        "teamMember": "Automation Stop Member",
-        "customerManual": "Assigned Current Customer",
+        "teamRegion": "TR Auto 2",
+        "sourceRef": "STOPAUTOMATION",
+        "teamMemberAssigned": "Automation Stop Member",
+        "teamMemberUnassigned": "Unassigned",
+        "customerManual": "Manual Customer",
+        "customerAuto": "Customer Auto 1",
         "destination": "Double BayNSW, Australia",
         "phone": "+61423456789",
         "email": "test@gmail.com",
@@ -12,248 +15,35 @@
         "weight": "10",
         "length": "10",
         "width": "10",
-        "height": "10"
-    },
+        "height": "10",
+        "skill": "Skill 1",
+        "notes": "Notes Test",
+        "run": "1111",
+        "customField": "Custom Test",
+        "appntTime": "Any Time",
 
-    "stopUnassignedDetails": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "UNASSIGNEDSTOP",
-        "teamMember": "Unassigned",
-        "customerManual": "Unassigned Current Customer",
-        "destination": "Surry HillsNSW, Australia",
-        "phone": "+61423456789",
-        "email": "test@gmail.com",
-        "quantity": "10",
-        "volume": "10",
-        "weight": "10",
-        "length": "10",
-        "width": "10",
-        "height": "10"
-    },
+        "stopTypePickUp": "Pick Up",
+        "stopTypeDrop": "Drop",
 
-    "stopNoDateDetails": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "NOSTOPDATE",
-        "teamMember": "Unassigned",
-        "customerManual": "No Date Customer",
-        "destination": "PaddingtonNSW 2021, Australia",
-        "phone": "+61423456789",
-        "email": "test@gmail.com",
-        "quantity": "10",
-        "volume": "10",
-        "weight": "10",
-        "length": "10",
-        "width": "10",
-        "height": "10"
-    },
-
-    "stopFutureAssignedDetails": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "FUTUREDATEASSIGNED",
-        "teamMember": "Automation Stop Member",
-        "customerManual": "Future Assigned Customer",
-        "destination": "PaddingtonNSW 2021, Australia",
-        "phone": "+61423456789",
-        "email": "test@gmail.com",
-        "quantity": "10",
-        "volume": "10",
-        "weight": "10",
-        "length": "10",
-        "width": "10",
-        "height": "10"
-    },
-
-    "stopFutureUnassignedDetails": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "FUTUREDATEUNASSIGNED",
-        "teamMember": "Unassigned",
-        "customerManual": "Future Unassigned Customer",
-        "destination": "Surry HillsNSW, Australia",
-        "phone": "+61423456789",
-        "email": "test@gmail.com",
-        "quantity": "10",
-        "volume": "10",
-        "weight": "10",
-        "length": "10",
-        "width": "10",
-        "height": "10"
-    },
-
-    "stopAutoCustomer": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "AUTOCUSTOMER",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1",
-        "quantity": "10",
-        "volume": "10",
-        "weight": "10",
-        "length": "10",
-        "width": "10",
-        "height": "10"
-    },
-
-    "stopPickup": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "STOPPICKUP",
-        "stopType": "Pick Up",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1",
-        "quantity": "10",
-        "volume": "10",
-        "weight": "10",
-        "length": "10",
-        "width": "10",
-        "height": "10"
-    },
-    
-    "stopDrop": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "STOPDROP",
-        "stopType": "Drop",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1",
-        "quantity": "10",
-        "volume": "10",
-        "weight": "10",
-        "length": "10",
-        "width": "10",
-        "height": "10"
-    },
-
-    "stopCurrentToFuture": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "STOPCURRFUTURE",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1"
-    },
-
-    "stopFutureToCurrent": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "STOPFUTURECURR",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1"
-    },
-
-    "updateCustomer": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "UPDATECUSTOMER",
-        "teamMember": "Automation Stop Member",
-        "customerManual": "Old Customer",
-        "destination": "PaddingtonNSW 2021, Australia",
-        "phone": "+61423456789",
-        "email": "test@gmail.com",
         "newCustomerManual": "New Customer",
         "newDestination": "Surry HillsNSW, Australia",
         "newPhone": "+61444455566",
-        "newEmail": "newtest@gmail.com"
-    },
-    
-    "updateLoad": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "UPDATELOAD",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1",
-        "quantity": "10",
-        "volume": "10",
-        "weight": "10",
-        "length": "10",
-        "width": "10",
-        "height": "10",
+        "newEmail": "newtest@gmail.com",
+
         "newQuantity": "20",
         "newVolume": "20",
         "newWeight": "20",
         "newLength": "30",
         "newWidth": "30",
-        "newHeight": "30"
-    },
+        "newHeight": "30",
 
-    "updateOtherField": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "UPDATEFIELD",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1",
-        "skill": "Skill 1",
-        "notes": "Notes Test",
-        "run": "1111",
-        "customField": "Custom Test",
         "newSkill": "Skill 2",
         "newNotes": "Notes Test New",
         "newRun": "2222",
-        "newCustomField": "Custom Test New"
+        "newCustomField": "Custom Test New",
 
-    },
-    
-   "stopAssignedToUnassigned": {
-        "sourceRef": "STOPASSIGNEDUNASSIGNED",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1",
-        "newTeamMember": "Unassigned"
-    },
-
-    "stopAssignedToAnother": {
-        "sourceRef": "STOPASSIGNEDANOTHER",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1",
-        "newTeamMember": "Automation Extra Member"
-    },
-
-    "stopTeamRegion": {
-        "sourceRef": "STOPTEAMREGION",
-        "teamRegion": "TR Auto 2",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1",
-        "newTeamRegion": "TR Auto 3"
-    },
-
-    "stopUpdateTime": {
-        "sourceRef": "STOPAPPNTTIME",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1",
-        "appntTime": "Any Time",
+        "newTeamMember": "Automation Extra Member",
+        "newTeamRegion": "TR Auto 3",
         "newAppntTime": "Morning"
-    },
-
-    "trackFutureUnassigned": {
-        "sourceRef": "TRACKFUTUNASSIGNED",
-        "teamMember": "Unassigned",
-        "customerAuto": "Customer Auto 1"
-    },
-    
-    "trackFutureAssigned": {
-        "sourceRef": "TRACKFUTASSIGNED",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1"
-    },
-
-    "trackCurrentUnassigned": {
-        "sourceRef": "TRACKCURUNASSIGNED",
-        "teamMember": "Unassigned",
-        "customerAuto": "Customer Auto 1"
-    },
-
-    "trackCurrentAssigned": {
-        "sourceRef": "TRACKCURASSIGNED",
-        "teamMember": "Automation Stop Member",
-        "customerAuto": "Customer Auto 1"
-    },
-
-    "stopCreate": {
-        "sourceRef": "STOPCREATE"
-    },
-
-    "bulkAssign": {
-        "sourceRef": "BULKASSIGNED"
-    },
-
-    "singleAssign": {
-        "sourceRef": "SINGLEASSIGNED"
-    },
-
-    "bulkChangeStatus": {
-        "sourceRef": "BULKCHASTATUS"
-    },
-
-    "singleChangeStatus": {
-        "sourceRef": "SINGLECHASTATUS"
     }
 }

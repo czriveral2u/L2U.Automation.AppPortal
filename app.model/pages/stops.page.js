@@ -166,7 +166,6 @@ class StopsPage {
     }
 
     async exportStops(value) {       
-        await this.stopPageButton.click(); // Navigate to Stops page
         const downloadPromise = this.page.waitForEvent('download');
         await this.exportStopsButton.click(); // Click export button
         const download = await downloadPromise;
