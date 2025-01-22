@@ -6,10 +6,7 @@ class CommonAction {
     constructor(page) {
         this.page = page;
         this.menuBarButton = page.getByRole('button', { name: 'view_list' });
-        this.confirmButton = page.getByRole('button', { name: 'Confirm' });
         this.closeButton = page.getByRole('button', { name: 'close' });
-        this.bulkDeleteButton = page.getByTitle('Delete Stops');
-        this.selectAllCheckbox = page.locator('.md-table-head-label > .md-checkbox > .md-checkbox-container');
     }
 
     // Method to navigate to App Portal
@@ -132,12 +129,6 @@ class CommonAction {
             await this.closeButton.click();
         }
         await page.bringToFront();
-    }
-
-    async cleanUpData() {
-        await this.selectAllCheckbox.click();
-        await this.bulkDeleteButton.click();
-        await this.confirmButton.click();
     }
 
     async reloadPage() {

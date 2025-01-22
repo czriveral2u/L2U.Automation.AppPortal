@@ -17,99 +17,123 @@ test.describe("Shipment Tests", () => {
 
     test('Create Assigned Current Dated Shipment', async ({ page }) => {
         const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentAssignedDetails.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentAssignedDetails.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpCustomerDetails( // Fill up customer details
-            shipmentData.shipmentAssignedDetails.pickup,
-            shipmentData.shipmentAssignedDetails.dropOff,
-            shipmentData.shipmentAssignedDetails.customerManual,
-            shipmentData.shipmentAssignedDetails.phone,
-            shipmentData.shipmentAssignedDetails.email
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerManual,
+            shipmentData.shipmentDetails.phone,
+            shipmentData.shipmentDetails.email
         );
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.shipmentAssignedDetails.quantity,
-            shipmentData.shipmentAssignedDetails.volume,
-            shipmentData.shipmentAssignedDetails.weight,
-            shipmentData.shipmentAssignedDetails.length,
-            shipmentData.shipmentAssignedDetails.width,
-            shipmentData.shipmentAssignedDetails.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
 
         await shipment.createShipment();
+        await action.verifySuccessMessage('Successfully created a shipment');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Create Unassigned Current Dated Shipment', async ({ page }) => {
         const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentUnassignedDetails.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentUnassignedDetails.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpCustomerDetails( // Fill up customer details
-            shipmentData.shipmentUnassignedDetails.pickup,
-            shipmentData.shipmentUnassignedDetails.dropOff,
-            shipmentData.shipmentUnassignedDetails.customerManual,
-            shipmentData.shipmentUnassignedDetails.phone,
-            shipmentData.shipmentUnassignedDetails.email
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerManual,
+            shipmentData.shipmentDetails.phone,
+            shipmentData.shipmentDetails.email
         );
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.shipmentUnassignedDetails.quantity,
-            shipmentData.shipmentUnassignedDetails.volume,
-            shipmentData.shipmentUnassignedDetails.weight,
-            shipmentData.shipmentUnassignedDetails.length,
-            shipmentData.shipmentUnassignedDetails.width,
-            shipmentData.shipmentUnassignedDetails.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
         await shipment.tickSelectDate();
         await shipment.createShipment();
+        await action.verifySuccessMessage('Successfully created a shipment');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Create Shipment with autofill customer contact', async ({ page }) => {
         const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentAutoCustomer.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentAutoCustomer.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
-            shipmentData.shipmentAutoCustomer.pickup,
-            shipmentData.shipmentAutoCustomer.dropOff,
-            shipmentData.shipmentAutoCustomer.customerAuto
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.shipmentAutoCustomer.quantity,
-            shipmentData.shipmentAutoCustomer.volume,
-            shipmentData.shipmentAutoCustomer.weight,
-            shipmentData.shipmentAutoCustomer.length,
-            shipmentData.shipmentAutoCustomer.width,
-            shipmentData.shipmentAutoCustomer.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
         await shipment.tickSelectDate();
         await shipment.createShipment();
+        await action.verifySuccessMessage('Successfully created a shipment');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Create Shipment with no Trip Date', async ({ page }) => {
         const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentNoDateDetails.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentNoDateDetails.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpCustomerDetails( // Fill up customer details
-            shipmentData.shipmentNoDateDetails.pickup,
-            shipmentData.shipmentNoDateDetails.dropOff,
-            shipmentData.shipmentNoDateDetails.customerManual,
-            shipmentData.shipmentNoDateDetails.phone,
-            shipmentData.shipmentNoDateDetails.email
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerManual,
+            shipmentData.shipmentDetails.phone,
+            shipmentData.shipmentDetails.email
         );
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.shipmentNoDateDetails.quantity,
-            shipmentData.shipmentNoDateDetails.volume,
-            shipmentData.shipmentNoDateDetails.weight,
-            shipmentData.shipmentNoDateDetails.length,
-            shipmentData.shipmentNoDateDetails.width,
-            shipmentData.shipmentNoDateDetails.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
         await shipment.createShipment();
+        await action.verifySuccessMessage('Successfully created a shipment');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Create Unassigned Future Dated Shipment', async ({ page }) => {
@@ -117,27 +141,32 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page); // Define `action` here
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentFutureUnssignedDetails.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentFutureUnssignedDetails.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpCustomerDetails( // Fill up customer details
-            shipmentData.shipmentFutureUnssignedDetails.pickup,
-            shipmentData.shipmentFutureUnssignedDetails.dropOff,
-            shipmentData.shipmentFutureUnssignedDetails.customerManual,
-            shipmentData.shipmentFutureUnssignedDetails.phone,
-            shipmentData.shipmentFutureUnssignedDetails.email
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerManual,
+            shipmentData.shipmentDetails.phone,
+            shipmentData.shipmentDetails.email
         );
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.shipmentFutureUnssignedDetails.quantity,
-            shipmentData.shipmentFutureUnssignedDetails.volume,
-            shipmentData.shipmentFutureUnssignedDetails.weight,
-            shipmentData.shipmentFutureUnssignedDetails.length,
-            shipmentData.shipmentFutureUnssignedDetails.width,
-            shipmentData.shipmentFutureUnssignedDetails.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
         await shipment.tickSelectDate(); // Tick select date 
         let futureDate = await action.getFutureDate(); // Get future date
         await shipment.selectDate(futureDate.toString()); // Select date  
         await shipment.createShipment(); // Click create button
+        await action.verifySuccessMessage('Successfully created a shipment');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Create Assigned Future Dated Shipment', async ({ page }) => {
@@ -145,27 +174,32 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page); // Define `action` here
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentFutureAssignedDetails.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentFutureAssignedDetails.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpCustomerDetails( // Fill up customer details
-            shipmentData.shipmentFutureAssignedDetails.pickup,
-            shipmentData.shipmentFutureAssignedDetails.dropOff,
-            shipmentData.shipmentFutureAssignedDetails.customerManual,
-            shipmentData.shipmentFutureAssignedDetails.phone,
-            shipmentData.shipmentFutureAssignedDetails.email
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerManual,
+            shipmentData.shipmentDetails.phone,
+            shipmentData.shipmentDetails.email
         );
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.shipmentFutureAssignedDetails.quantity,
-            shipmentData.shipmentFutureAssignedDetails.volume,
-            shipmentData.shipmentFutureAssignedDetails.weight,
-            shipmentData.shipmentFutureAssignedDetails.length,
-            shipmentData.shipmentFutureAssignedDetails.width,
-            shipmentData.shipmentFutureAssignedDetails.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
         await shipment.tickSelectDate(); // Tick select date 
         let futureDate = await action.getFutureDate(); // Get future date
         await shipment.selectDate(futureDate.toString()); // Select date  
         await shipment.createShipment(); // Click create button
+        await action.verifySuccessMessage('Successfully created a shipment');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Updating of Shipment from current to future', async ({ page }) => {
@@ -173,22 +207,27 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page); // Define `action` here
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentCurrentToFuture.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentCurrentToFuture.sourceRef); // input source ref
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // input source ref
         await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
-            shipmentData.shipmentAutoCustomer.pickup,
-            shipmentData.shipmentAutoCustomer.dropOff,
-            shipmentData.shipmentAutoCustomer.customerAuto
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.tickSelectDate();
         await shipment.createShipment(); //click create button
 
         //Update Shipment Details
         await shipment.selectSourceReferenceView();
-        await shipment.editShipment(shipmentData.shipmentCurrentToFuture.sourceRef);
+        await shipment.editShipment(shipmentData.shipmentDetails.sourceRef);
         let futureDate = await action.getFutureDate(); //get future date
         await shipment.selectDate(futureDate.toString()); //select date
-        await shipment.updateShipment(); //click update button  
+        await shipment.updateShipment(); //click update button    
+        await action.verifySuccessMessage('Shipment updated');         
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Updating of Shipment from future to current', async ({ page }) => {
@@ -196,12 +235,12 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page); // Define `action` here
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentFutureToCurrent.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentFutureToCurrent.sourceRef); // input source ref
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // input source ref
         await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
-            shipmentData.shipmentAutoCustomer.pickup,
-            shipmentData.shipmentAutoCustomer.dropOff,
-            shipmentData.shipmentAutoCustomer.customerAuto
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
         let futureDate = await action.getFutureDate(); //get future date
         await shipment.selectDate(futureDate.toString()); //select date
@@ -209,10 +248,15 @@ test.describe("Shipment Tests", () => {
 
         //Update Shipment Details
         await shipment.selectSourceReferenceView();
-        await shipment.editShipment(shipmentData.shipmentCurrentToFuture.sourceRef);
+        await shipment.editShipment(shipmentData.shipmentDetails.sourceRef);
         let currentDate = await action.getCurrentDate(); //get future date
         await shipment.selectDate(currentDate.toString());
         await shipment.updateShipment(); //click update button  
+        await action.verifySuccessMessage('Shipment updated');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();  
     });
 
 
@@ -221,27 +265,32 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentDifferentDOdate.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentDifferentDOdate.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
-            shipmentData.shipmentAutoCustomer.pickup,
-            shipmentData.shipmentAutoCustomer.dropOff,
-            shipmentData.shipmentAutoCustomer.customerAuto
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.shipmentAutoCustomer.quantity,
-            shipmentData.shipmentAutoCustomer.volume,
-            shipmentData.shipmentAutoCustomer.weight,
-            shipmentData.shipmentAutoCustomer.length,
-            shipmentData.shipmentAutoCustomer.width,
-            shipmentData.shipmentAutoCustomer.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
 
         await shipment.tickSelectDate();
         await shipment.selectDropoffOptions();
         let futureDate = await action.getFutureDate(); //get future date
         await shipment.selectDate(futureDate.toString()); //select date
-        await shipment.createShipment();
+        await shipment.createShipment();        
+        await action.verifySuccessMessage('Successfully created a shipment');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Create Tracking Link for Future-Dated Unassigned Shipment', async ({ page }) => {
@@ -250,20 +299,20 @@ test.describe("Shipment Tests", () => {
 
         // Opening the Add Shipments page and filling in the form
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentTrackinglinkFutureUnassigned.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentTrackinglinkFutureUnassigned.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails(
-            shipmentData.shipmentAutoCustomer.pickup,
-            shipmentData.shipmentAutoCustomer.dropOff,
-            shipmentData.shipmentTrackinglinkFutureUnassigned.customerAuto
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails(
-            shipmentData.shipmentAutoCustomer.quantity,
-            shipmentData.shipmentAutoCustomer.volume,
-            shipmentData.shipmentAutoCustomer.weight,
-            shipmentData.shipmentAutoCustomer.length,
-            shipmentData.shipmentAutoCustomer.width,
-            shipmentData.shipmentAutoCustomer.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
 
         // Selecting the future date
@@ -273,7 +322,7 @@ test.describe("Shipment Tests", () => {
         await shipment.createShipment(); // Click create button
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-        await shipment.selectShipment(shipmentData.shipmentTrackinglinkFutureUnassigned.sourceRef); // Trigger the popup (new tab)
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
         const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
         // Verify that the new tab is the correct page
@@ -281,7 +330,12 @@ test.describe("Shipment Tests", () => {
         await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
         const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
-        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab      
+        
+        //delete
+        await action.switchBackTab(page);
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Create Tracking Link for Future-Dated Assigned Shipment', async ({ page }) => {
@@ -290,20 +344,20 @@ test.describe("Shipment Tests", () => {
 
         // Opening the Add Shipments page and filling in the form
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentTrackinglinkFutureAssigned.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentTrackinglinkFutureAssigned.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails(
-            shipmentData.shipmentAutoCustomer.pickup,
-            shipmentData.shipmentAutoCustomer.dropOff,
-            shipmentData.shipmentTrackinglinkFutureAssigned.customerAuto
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails(
-            shipmentData.shipmentAutoCustomer.quantity,
-            shipmentData.shipmentAutoCustomer.volume,
-            shipmentData.shipmentAutoCustomer.weight,
-            shipmentData.shipmentAutoCustomer.length,
-            shipmentData.shipmentAutoCustomer.width,
-            shipmentData.shipmentAutoCustomer.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
 
         // Selecting the future date
@@ -313,7 +367,7 @@ test.describe("Shipment Tests", () => {
         await shipment.createShipment(); // Click create button
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-        await shipment.selectShipment(shipmentData.shipmentTrackinglinkFutureAssigned.sourceRef); // Trigger the popup (new tab)
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
         const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
         // Verify that the new tab is the correct page
@@ -321,7 +375,12 @@ test.describe("Shipment Tests", () => {
         await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
         const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
-        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab      
+        
+        //delete
+        await action.switchBackTab(page);
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Create Tracking Link for Current-Dated Assigned Shipment', async ({ page }) => {
@@ -330,20 +389,20 @@ test.describe("Shipment Tests", () => {
 
         // Opening the Add Shipments page and filling in the form
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentTrackinglinkCurrentAssigned.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentTrackinglinkCurrentAssigned.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails(
-            shipmentData.shipmentAutoCustomer.pickup,
-            shipmentData.shipmentAutoCustomer.dropOff,
-            shipmentData.shipmentTrackinglinkCurrentAssigned.customerAuto
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails(
-            shipmentData.shipmentAutoCustomer.quantity,
-            shipmentData.shipmentAutoCustomer.volume,
-            shipmentData.shipmentAutoCustomer.weight,
-            shipmentData.shipmentAutoCustomer.length,
-            shipmentData.shipmentAutoCustomer.width,
-            shipmentData.shipmentAutoCustomer.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
 
         // Selecting the future date
@@ -351,7 +410,7 @@ test.describe("Shipment Tests", () => {
         await shipment.createShipment(); // Click create button
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-        await shipment.selectShipment(shipmentData.shipmentTrackinglinkCurrentAssigned.sourceRef); // Trigger the popup (new tab)
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
         const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
         // Verify that the new tab is the correct page
@@ -359,7 +418,12 @@ test.describe("Shipment Tests", () => {
         await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
         const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
-        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab      
+        
+        //delete
+        await action.switchBackTab(page);
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Create Tracking Link for Current-Dated Unassigned Shipment', async ({ page }) => {
@@ -368,20 +432,20 @@ test.describe("Shipment Tests", () => {
 
         // Opening the Add Shipments page and filling in the form
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentTrackinglinkCurrentUnassigned.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentTrackinglinkCurrentUnassigned.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails(
-            shipmentData.shipmentAutoCustomer.pickup,
-            shipmentData.shipmentAutoCustomer.dropOff,
-            shipmentData.shipmentTrackinglinkCurrentUnassigned.customerAuto
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails(
-            shipmentData.shipmentAutoCustomer.quantity,
-            shipmentData.shipmentAutoCustomer.volume,
-            shipmentData.shipmentAutoCustomer.weight,
-            shipmentData.shipmentAutoCustomer.length,
-            shipmentData.shipmentAutoCustomer.width,
-            shipmentData.shipmentAutoCustomer.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
 
         // Selecting the future date
@@ -389,7 +453,7 @@ test.describe("Shipment Tests", () => {
         await shipment.createShipment(); // Click create button
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-        await shipment.selectShipment(shipmentData.shipmentTrackinglinkCurrentUnassigned.sourceRef); // Trigger the popup (new tab)
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
         const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
         // Verify that the new tab is the correct page
@@ -397,7 +461,12 @@ test.describe("Shipment Tests", () => {
         await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
         const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
-        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab      
+        
+        //delete
+        await action.switchBackTab(page);
+        await shipment.selectAll();
+        await shipment.bulkDelete();
     });
 
     test('Updating customer contact details and addresses', async ({ page }) => {
@@ -405,29 +474,34 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.updateShipmentContact.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.updateShipmentContact.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpCustomerDetails( // Fill up customer details
-            shipmentData.updateShipmentContact.pickup,
-            shipmentData.updateShipmentContact.dropOff,
-            shipmentData.updateShipmentContact.customerManual,
-            shipmentData.updateShipmentContact.phone,
-            shipmentData.updateShipmentContact.email
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerManual,
+            shipmentData.shipmentDetails.phone,
+            shipmentData.shipmentDetails.email
         );
 
         await shipment.createShipment();
 
         //Update Shipment Contact Details
         await shipment.selectSourceReferenceView();
-        await shipment.editShipment(shipmentData.updateShipmentContact.sourceRef);
+        await shipment.editShipment(shipmentData.shipmentDetails.sourceRef);
         await shipment.fillUpCustomerDetails(
-            shipmentData.updateShipmentContact.newPickup,
-            shipmentData.updateShipmentContact.newDropoff,
-            shipmentData.updateShipmentContact.newCustomerManual,
-            shipmentData.updateShipmentContact.newPhone,
-            shipmentData.updateShipmentContact.newEmail
+            shipmentData.shipmentDetails.newPickup,
+            shipmentData.shipmentDetails.newDropoff,
+            shipmentData.shipmentDetails.newCustomerManual,
+            shipmentData.shipmentDetails.newPhone,
+            shipmentData.shipmentDetails.newEmail
         );
-        await shipment.updateShipment();
+        await shipment.updateShipment();  
+        await action.verifySuccessMessage('Shipment updated');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();  
     });
 
     test('Update Shipment Load', async ({ page }) => {
@@ -435,21 +509,21 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.updateShipmentLoad.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.updateShipmentLoad.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails( // Fill up customer details
-            shipmentData.updateShipmentLoad.pickup,
-            shipmentData.updateShipmentLoad.dropOff,
-            shipmentData.updateShipmentLoad.customerAuto,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto,
         );
 
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.updateShipmentLoad.quantity,
-            shipmentData.updateShipmentLoad.volume,
-            shipmentData.updateShipmentLoad.weight,
-            shipmentData.updateShipmentLoad.length,
-            shipmentData.updateShipmentLoad.width,
-            shipmentData.updateShipmentLoad.height
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
         );
 
 
@@ -457,16 +531,21 @@ test.describe("Shipment Tests", () => {
 
         //Update Load Details
         await shipment.selectSourceReferenceView();
-        await shipment.editShipment(shipmentData.updateShipmentLoad.sourceRef);
+        await shipment.editShipment(shipmentData.shipmentDetails.sourceRef);
         await shipment.fillUpLoadDetails( // Fill up load details
-            shipmentData.updateShipmentLoad.newQuantity,
-            shipmentData.updateShipmentLoad.newVolume,
-            shipmentData.updateShipmentLoad.newWeight,
-            shipmentData.updateShipmentLoad.newLength,
-            shipmentData.updateShipmentLoad.newWidth,
-            shipmentData.updateShipmentLoad.newHeight
+            shipmentData.shipmentDetails.newQuantity,
+            shipmentData.shipmentDetails.newVolume,
+            shipmentData.shipmentDetails.newWeight,
+            shipmentData.shipmentDetails.newLength,
+            shipmentData.shipmentDetails.newWidth,
+            shipmentData.shipmentDetails.newHeight
         );
-        await shipment.updateShipment();
+        await shipment.updateShipment();  
+        await action.verifySuccessMessage('Shipment updated');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();  
     });
 
     test('Update Shipment Skills,Notes,Run and Custom Field', async ({ page }) => {
@@ -474,49 +553,54 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.updateOtherDetails.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.updateOtherDetails.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails( // Fill up customer details
-            shipmentData.updateOtherDetails.pickup,
-            shipmentData.updateOtherDetails.dropOff,
-            shipmentData.updateOtherDetails.customerAuto,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto,
         );
 
         await shipment.fillUpNotes(
-            shipmentData.updateOtherDetails.notes
+            shipmentData.shipmentDetails.notes
         );
 
         await shipment.selectSkill(
-            shipmentData.updateOtherDetails.skill
+            shipmentData.shipmentDetails.skill
         );
         await shipment.fillUpCustomField(
-            shipmentData.updateOtherDetails.customField
+            shipmentData.shipmentDetails.customField
         );
         await shipment.fillUpRun(
-            shipmentData.updateOtherDetails.run
+            shipmentData.shipmentDetails.run
         );
 
         await shipment.createShipment();
 
         //Update Other Fields
         await shipment.selectSourceReferenceView();
-        await shipment.editShipment(shipmentData.updateOtherDetails.sourceRef);
+        await shipment.editShipment(shipmentData.shipmentDetails.sourceRef);
 
         await shipment.fillUpNotes(
-            shipmentData.updateOtherDetails.newNotes
+            shipmentData.shipmentDetails.newNotes
         );
 
         await shipment.selectSkill(
-            shipmentData.updateOtherDetails.newSkill
+            shipmentData.shipmentDetails.newSkill
         );
         await shipment.fillUpCustomField(
-            shipmentData.updateOtherDetails.newCustomField
+            shipmentData.shipmentDetails.newCustomField
         );
         await shipment.fillUpRun(
-            shipmentData.updateOtherDetails.newRun
+            shipmentData.shipmentDetails.newRun
         );
 
-        await shipment.updateShipment();
+        await shipment.updateShipment();  
+        await action.verifySuccessMessage('Shipment updated');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete(); 
     });
 
 
@@ -525,24 +609,29 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentAssignedToUnassigned.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentAssignedToUnassigned.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails( // Fill up customer details
-            shipmentData.shipmentAssignedToUnassigned.pickup,
-            shipmentData.shipmentAssignedToUnassigned.dropOff,
-            shipmentData.shipmentAssignedToUnassigned.customerAuto,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto,
         );
 
         await shipment.createShipment();
 
         //Update Shipment Assignee
         await shipment.selectSourceReferenceView();
-        await shipment.editShipment(shipmentData.shipmentAssignedToUnassigned.sourceRef);
+        await shipment.editShipment(shipmentData.shipmentDetails.sourceRef);
         await shipment.selectTeamMember(
-            shipmentData.shipmentAssignedToUnassigned.newTeamMember
+            shipmentData.shipmentDetails.teamMemberUnassigned
         );
 
-        await shipment.updateShipment();
+        await shipment.updateShipment();  
+        await action.verifySuccessMessage('Shipment updated');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete(); 
     });
 
     test('Updating Team Member for Shipment Assigned to Another Driver', async ({ page }) => {
@@ -550,24 +639,29 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamMember(shipmentData.shipmentAssignedToAnotherDriver.teamMember); // Select a driver
-        await shipment.fillUpSourceReference(shipmentData.shipmentAssignedToAnotherDriver.sourceRef); // Input source reference
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails( // Fill up customer details
-            shipmentData.shipmentAssignedToAnotherDriver.pickup,
-            shipmentData.shipmentAssignedToAnotherDriver.dropOff,
-            shipmentData.shipmentAssignedToAnotherDriver.customerAuto,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto,
         );
 
         await shipment.createShipment();
 
         //Update Shipment Assignee
         await shipment.selectSourceReferenceView();
-        await shipment.editShipment(shipmentData.shipmentAssignedToAnotherDriver.sourceRef);
+        await shipment.editShipment(shipmentData.shipmentDetails.sourceRef);
         await shipment.selectTeamMember(
-            shipmentData.shipmentAssignedToAnotherDriver.newTeamMember
+            shipmentData.shipmentDetails.newTeamMember
         );
 
-        await shipment.updateShipment();
+        await shipment.updateShipment();  
+        await action.verifySuccessMessage('Shipment updated');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete(); 
     });
 
     test('Updating Shipment Team Region', async ({ page }) => {
@@ -575,23 +669,28 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamRegion(shipmentData.shipmentTeamRegion.teamRegion); // Select a driver
-        await shipment.selectTeamMember(shipmentData.shipmentTeamRegion.teamMember); //Select TR
-        await shipment.fillUpSourceReference(shipmentData.shipmentTeamRegion.sourceRef); // Input source reference
+        await shipment.selectTeamRegion(shipmentData.shipmentDetails.teamRegion); // Select a driver
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); //Select TR
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails( // Fill up customer details
-            shipmentData.shipmentTeamRegion.pickup,
-            shipmentData.shipmentTeamRegion.dropOff,
-            shipmentData.shipmentTeamRegion.customerAuto,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto,
         );
 
         await shipment.createShipment();
 
         //Update Shipment Team Region
         await shipment.selectSourceReferenceView();
-        await shipment.editShipment(shipmentData.shipmentTeamRegion.sourceRef);
-        await shipment.selectTeamRegion(shipmentData.shipmentTeamRegion.newteamRegion); // Select a new TR
+        await shipment.editShipment(shipmentData.shipmentDetails.sourceRef);
+        await shipment.selectTeamRegion(shipmentData.shipmentDetails.newteamRegion); // Select a new TR
 
         await shipment.updateShipment();
+        await action.verifySuccessMessage('Shipment updated');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete(); 
     });
 
 
@@ -600,25 +699,30 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamRegion(shipmentData.shipmentDropoffApptTime.teamRegion); // Select a driver
-        await shipment.selectTeamMember(shipmentData.shipmentDropoffApptTime.teamMember); //Select TR
-        await shipment.fillUpSourceReference(shipmentData.shipmentDropoffApptTime.sourceRef); // Input source reference
+        await shipment.selectTeamRegion(shipmentData.shipmentDetails.teamRegion); // Select a driver
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); //Select TR
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails( // Fill up customer details
-            shipmentData.shipmentDropoffApptTime.pickup,
-            shipmentData.shipmentDropoffApptTime.dropOff,
-            shipmentData.shipmentDropoffApptTime.customerAuto,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto,
         );
         await shipment.selectDropoffOptions();
-        await shipment.selectTime(shipmentData.shipmentDropoffApptTime.ApptTime);
+        await shipment.selectTime(shipmentData.shipmentDetails.ApptTime);
         await shipment.createShipment();
 
         await shipment.selectSourceReferenceView();
-        await shipment.editShipment(shipmentData.shipmentDropoffApptTime.sourceRef);
+        await shipment.editShipment(shipmentData.shipmentDetails.sourceRef);
         await shipment.selectDropoffOptions();
         await shipment.clearApptTime();
-        await shipment.updateTime(shipmentData.shipmentDropoffApptTime.newApptTime, 6000);  //Update Shipment DropOff Appointment time
+        await shipment.updateTime(shipmentData.shipmentDetails.newApptTime);  //Update Shipment DropOff Appointment time
 
         await shipment.updateShipment();
+        await action.verifySuccessMessage('Shipment updated');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete(); 
     });
 
 
@@ -627,25 +731,30 @@ test.describe("Shipment Tests", () => {
         const action = new CommonAction(page);
 
         await shipment.openAddShipments(); // Open Shipments page
-        await shipment.selectTeamRegion(shipmentData.shipmentPickupApptTime.teamRegion); // Select a driver
-        await shipment.selectTeamMember(shipmentData.shipmentPickupApptTime.teamMember); //Select TR
-        await shipment.fillUpSourceReference(shipmentData.shipmentPickupApptTime.sourceRef); // Input source reference
+        await shipment.selectTeamRegion(shipmentData.shipmentDetails.teamRegion); // Select a driver
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); //Select TR
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
         await shipment.fillUpAutoCustomerDetails( // Fill up customer details
-            shipmentData.shipmentPickupApptTime.pickup,
-            shipmentData.shipmentPickupApptTime.dropOff,
-            shipmentData.shipmentPickupApptTime.customerAuto,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto,
         );
         await shipment.selectPickupOptions();
-        await shipment.selectTime(shipmentData.shipmentPickupApptTime.ApptTime);
+        await shipment.selectTime(shipmentData.shipmentDetails.ApptTime);
         await shipment.createShipment();
 
         await shipment.selectSourceReferenceView();
-        await shipment.editShipment(shipmentData.shipmentPickupApptTime.sourceRef);
+        await shipment.editShipment(shipmentData.shipmentDetails.sourceRef);
         await shipment.selectPickupOptions();
         await shipment.clearApptTime();
-        await shipment.updateTime(shipmentData.shipmentPickupApptTime.newApptTime, 6000);
+        await shipment.updateTime(shipmentData.shipmentDetails.newApptTime);
 
         await shipment.updateShipment();
+        await action.verifySuccessMessage('Shipment updated');      
+      
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete(); 
     });
 
     test('Single deletion of Shipment', async ({ page }) => {
@@ -654,16 +763,15 @@ test.describe("Shipment Tests", () => {
 
         await shipment.goToShipmentPage();
         await shipment.creationOfShipment(
-            shipmentData.shipmentCreate.sourceRef
+            shipmentData.shipmentDetails.sourceRef
         );
 
         //Delete
         await shipment.selectSourceReferenceView();
         await shipment.deleteShipment(
-            shipmentData.shipmentCreate.sourceRef
+            shipmentData.shipmentDetails.sourceRef
         );
         await action.verifySuccessMessage('Shipment was deleted!');
-
     });
 
     test('Bulk deletion of Shipments', async ({ page }) => {
@@ -674,18 +782,15 @@ test.describe("Shipment Tests", () => {
 
         //1st shipment creation
         await shipment.creationOfShipment(
-            shipmentData.shipmentCreate.sourceRef
+            shipmentData.shipmentDetails.sourceRef
         );
 
         //2nd shipment creation
         await shipment.creationOfShipment(
-            shipmentData.shipmentCreate.sourceRef
+            shipmentData.shipmentDetails.sourceRef
         );
         await shipment.selectAll();
         await shipment.bulkDelete();
         await action.verifySuccessMessage('shipments have been deleted!');
-
     });
-
-
 });

@@ -49,7 +49,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully created a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Create Unassigned Current dated Stops', async ({ page }) => {
@@ -82,7 +83,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully created a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
 
     });
 
@@ -115,7 +117,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully created a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
 
     });
 
@@ -150,7 +153,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully created a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Create Unassigned Future Dated Stops', async ({ page }) => {
@@ -185,7 +189,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully created a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Create Stops with autofill customer contact', async ({ page }) => {
@@ -214,7 +219,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully created a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Create Stops with Pickup Type', async ({ page }) => {
@@ -246,7 +252,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully created a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Create Stops with Drop Type', async ({ page }) => {
@@ -278,7 +285,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully created a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Updating of Stop from current to future', async ({ page }) => {
@@ -307,7 +315,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully updated a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Updating of Stop from future to current', async ({ page }) => {
@@ -339,7 +348,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully updated a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Updating customer contact details and destination', async ({ page }) => {
@@ -375,7 +385,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully updated a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Updating Load of a Stop', async ({ page }) => {
@@ -418,7 +429,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully updated a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Updating Skills,Notes, Run, Custom fields of a Stop', async ({ page }) => {
@@ -469,7 +481,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully updated a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Updating the team member of a Stop - Assigned to Unassigned', async ({ page }) => {
@@ -498,7 +511,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully updated a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Updating the team member of a Stop - Assigned to Another driver', async ({ page }) => {
@@ -527,7 +541,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully updated a stop');      
       
       //delete
-      await action.cleanUpData();  
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Updating the Team Region of a Stop', async ({ page }) => {
@@ -559,7 +574,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully updated a stop');      
       
       //delete
-      await action.cleanUpData();    
+      await stop.selectAll();
+      await stop.bulkDelete();    
     });
 
     test('Updating the appointment time of a Stop', async ({ page }) => {
@@ -591,7 +607,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Successfully updated a stop');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Create Tracking Link for Future-Dated Unassigned Stop', async ({ page }) => {
@@ -628,7 +645,8 @@ test.describe("Stops Tests", () => {
 
       //delete
       await action.switchBackTab(page);
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Create Tracking Link for Future-Dated Assigned Stop', async ({ page }) => {
@@ -664,7 +682,8 @@ test.describe("Stops Tests", () => {
       
       //delete
       await action.switchBackTab(page);
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Create Tracking Link for Current-Dated Unassigned Stop', async ({ page }) => {
@@ -699,7 +718,8 @@ test.describe("Stops Tests", () => {
 
       //delete
       await action.switchBackTab(page);
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Create Tracking Link for Current-Dated Assigned Stop', async ({ page }) => {
@@ -733,7 +753,8 @@ test.describe("Stops Tests", () => {
       
       //delete
       await action.switchBackTab(page);
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Export Stops', async ({ page }) => {
@@ -759,7 +780,8 @@ test.describe("Stops Tests", () => {
       await action.deleteFile(filePath);
 
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Bulk deletion of Stops', async ({ page }) => {
@@ -816,7 +838,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('have been assigned to');
 
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Single reassigning of Stops', async ({ page }) => {
@@ -835,7 +858,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Stop was assigned to');
 
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Bulk Changing of Stop statuses', async ({ page }) => {
@@ -855,7 +879,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('had their status changed to');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
     test('Single Changing of Stop statuses', async ({ page }) => {
@@ -875,7 +900,8 @@ test.describe("Stops Tests", () => {
       await action.verifySuccessMessage('Stop status was changed to');      
       
       //delete
-      await action.cleanUpData();
+      await stop.selectAll();
+      await stop.bulkDelete();
     });
 
 });

@@ -1,240 +1,48 @@
 {
-    "shipmentAssignedDetails": {
+    "shipmentDetails": {
         "servicePackage1": "Service Package 1",
-        "teamMember": "Automation Shipment Member",
-        "sourceRef": "SHIPMENTASSIGNED123",
+        "teamRegion": "TR Auto 1",
+        "teamMemberAssigned": "Automation Shipment Member",
+        "teamMemberUnassigned": "Unassigned",
+        "sourceRef": "SHIPMENTAUTOMATION",
         "pickup": "Surry HillsNSW 2010, Australia",
         "dropOff": "PaddingtonNSW 2021, Australia",
         "customerManual": "Manual Customer Shipment",
-        "phone": "+02123456789",
-        "email": "runnerautomation+shipment@gmail.com",
-        "quantity": "5",
-        "volume": "5",
-        "weight": "8",
-        "length": "8",
-        "width": "10",
-        "height": "10"
-    },
-    "shipmentUnassignedDetails": {
-        "servicePackage1": "Service Package 1",
-        "teamMember": "Unassigned",
-        "sourceRef": "SHIPMENTUNASSIGNED123",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "customerManual": "Manual Customer Shipment",
-        "phone": "+02123456789",
-        "email": "runnerautomation+shipment@gmail.com",
-        "quantity": "5",
-        "volume": "5",
-        "weight": "8",
-        "length": "8",
-        "width": "10",
-        "height": "10"
-    },
-    "shipmentNoDateDetails": {
-        "servicePackage1": "Service Package 1",
-        "teamMember": "Unassigned",
-        "sourceRef": "NOSHIPMENTDATE",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "customerManual": "Manual Customer Shipment",
-        "phone": "+02123456789",
-        "email": "runnerautomation+shipment@gmail.com",
-        "quantity": "5",
-        "volume": "5",
-        "weight": "8",
-        "length": "8",
-        "width": "10",
-        "height": "10"
-    },
-    "shipmentFutureAssignedDetails": {
-        "servicePackage1": "Service Package 1",
-        "teamMember": "Automation Shipment Member",
-        "sourceRef": "FUTUREDATEASSIGNEDSHIPMENT",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "customerManual": "Manual Customer Shipment",
-        "phone": "+02123456789",
-        "email": "runnerautomation+shipment@gmail.com",
-        "quantity": "5",
-        "volume": "5",
-        "weight": "8",
-        "length": "8",
-        "width": "10",
-        "height": "10"
-    },
-    "shipmentFutureUnssignedDetails": {
-        "servicePackage1": "Service Package 1",
-        "teamMember": "Unassigned",
-        "sourceRef": "FUTUREDATEUNASSIGNEDSHIPMENT",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "customerManual": "Manual Customer Shipment",
-        "phone": "+02123456789",
-        "email": "runnerautomation+shipment@gmail.com",
-        "quantity": "5",
-        "volume": "5",
-        "weight": "8",
-        "length": "8",
-        "width": "10",
-        "height": "10"
-    },
-    "shipmentAutoCustomer": {
-        "servicePackage1": "Service Package 1",
-        "teamMember": "Automation Shipment Member",
-        "sourceRef": "AUTOFILLCUSTOMER",
-        "pickup": "PaddingtonNSW 2021, Australia",
-        "dropOff": "Surry HillsNSW 2010, Australia",
         "customerAuto": "Customer Auto 1",
         "phone": "+02123456789",
-        "email": "customer@example.com",
+        "email": "runnerautomation+shipment@gmail.com",
         "quantity": "5",
         "volume": "5",
         "weight": "8",
         "length": "8",
         "width": "10",
-        "height": "10"
-    },
-    "shipmentCurrentToFuture": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "SHIPMENTCURRFUTURE",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1"
-    },
-    "shipmentFutureToCurrent": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "SHIPMENTFUTURECURR",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1"
-    },
-    "shipmentDifferentDOdate": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "DIFFDROPOFFDATE",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1"
-    },
-    "shipmentTrackinglinkCurrentAssigned": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "TRACKLINKCURRENT",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1"
-    },
-    "shipmentTrackinglinkFutureAssigned": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "TRACKLINKFUTURE",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1"
-    },
-    "shipmentTrackinglinkCurrentUnassigned": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "TRACKLINKCURRENTUNASSIGN",
-        "teamMember": "Unassigned",
-        "customerAuto": "Customer Auto 1"
-    },
-    "shipmentTrackinglinkFutureUnassigned": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "TRACKLINKFUTUREUNASSIGN",
-        "teamMember": "Unassigned",
-        "customerAuto": "Customer Auto 1"
-    },
-    "updateShipmentContact": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "UPDATECUSTOMERSHIP",
-        "teamMember": "Automation Shipment Member",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "customerManual": "Old Customer",
-        "phone": "+61423456789",
-        "email": "test@gmail.com",
+        "height": "10",
+        "skill": "Skill 1",
+        "notes": "Notes Test",
+        "run": "1111",
+        "customField": "Custom Test",
+        "ApptTime": "Any Time",
+
         "newCustomerManual": "New Customer",
         "newPickup": "PaddingtonNSW 2021, Australia",
         "newDropoff": "Surry HillsNSW, Australia",
         "newPhone": "+61444455566",
-        "newEmail": "newtest@gmail.com"
-    },
-    "updateShipmentLoad": {
-        "servicePackage1": "Service Package 1",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "sourceRef": "UPDATESHIPMENTLOAD",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1",
-        "quantity": "10",
-        "volume": "10",
-        "weight": "10",
-        "length": "10",
-        "width": "10",
-        "height": "10",
+        "newEmail": "newtest@gmail.com",
+
         "newQuantity": "50",
         "newVolume": "50",
         "newWeight": "50",
         "newLength": "50",
         "newWidth": "50",
-        "newHeight": "50"
-    },
-    "updateOtherDetails": {
-        "servicePackage1": "Service Package 1",
-        "sourceRef": "UPDATEOTHERDETAILS",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1",
-        "skill": "Skill 1",
-        "notes": "Notes Test",
-        "run": "1111",
-        "customField": "Custom Test",
+        "newHeight": "50",
+        
         "newSkill": "Skill 2",
         "newNotes": "Notes Test New",
         "newRun": "2222",
-        "newCustomField": "Custom Test New"
-    },
-    "shipmentAssignedToUnassigned": {
-        "sourceRef": "SHIPASSIGNEDUNASSIGNED",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1",
-        "newTeamMember": "Unassigned"
-    },
-    "shipmentAssignedToAnotherDriver": {
-        "sourceRef": "SHIPNEWDRIVER",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1",
-        "newTeamMember": "Automation Ship Another"
-    },
-    "shipmentTeamRegion": {
-        "sourceRef": "SHIPMENTTEAMREGION",
-        "teamRegion": "TR Auto 1",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1",
+        "newCustomField": "Custom Test New",
+
         "newTeamMember": "Automation Ship Another",
-        "newteamRegion": "TR Auto 2"
-    },
-    "shipmentDropoffApptTime": {
-        "sourceRef": "SHIPDROPTIMEUPDATE",
-        "teamRegion": "TR Auto 1",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1",
-        "ApptTime": "Any Time",
+        "newteamRegion": "TR Auto 2",
         "newApptTime": "Morning"
-    },
-    "shipmentPickupApptTime": {
-        "sourceRef": "SHIPPPICKUPTIMEUPDATE",
-        "teamRegion": "TR Auto 1",
-        "pickup": "Surry HillsNSW 2010, Australia",
-        "dropOff": "PaddingtonNSW 2021, Australia",
-        "teamMember": "Automation Shipment Member",
-        "customerAuto": "Customer Auto 1",
-        "ApptTime": "Any Time",
-        "newApptTime": "Morning"
-    },
-    "shipmentCreate": {
-        "sourceRef": "SHIPMENTCREATE"
     }
 }
