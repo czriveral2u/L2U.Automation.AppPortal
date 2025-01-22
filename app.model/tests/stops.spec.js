@@ -310,7 +310,7 @@ test.describe("Stops Tests", () => {
       await action.cleanUpData();
     });
 
-    test.only('Updating of Stop from future to current', async ({ page }) => {
+    test('Updating of Stop from future to current', async ({ page }) => {
       const stop = new StopPage(page);
       const action = new CommonAction(page); 
   
