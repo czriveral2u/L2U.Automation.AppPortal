@@ -45,5 +45,16 @@
         "newTeamMember": "Automation Extra Member",
         "newTeamRegion": "TR Auto 3",
         "newAppntTime": "Morning"
+    },
+
+    "stopDetailsPage": {
+        "chargeDescription": "Charge 1",
+        "chargeAmount": "1000",
+        "costDescription": "Cost 1",
+        "costAmount": "1000",
+
+        "newChargeAmount": "2000",
+        "newCostDescription": "Cost 2",
+        "newCostAmount": "2000"
     }
 }

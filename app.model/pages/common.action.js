@@ -33,8 +33,18 @@ class CommonAction {
         await expect(this.page.getByRole('heading', { name: value, exact: true }), value + ' should be displayed').toBeVisible();
     }
 
+    // Method to check row value
+    async checkRowValue(value) {
+        await expect(this.page.getByRole('rowgroup'), value + ' should be displayed').toContainText(value);
+    }
+
+    // Method to check row value
+    async checkRowValueNotVisible(value) {
+        await expect(this.page.getByRole('rowgroup'), value + ' should not be displayed').toBeHidden(value);
+    }
+
     // Method to interact with fixed menu bar
-    async fixedMenuBar(value) {
+    async fixedMenuBar() {
         await this.menuBarButton.click();
     }
 

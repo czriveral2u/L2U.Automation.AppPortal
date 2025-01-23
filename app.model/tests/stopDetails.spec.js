@@ -1,0 +1,121 @@
+const { test, expect } = require('@playwright/test');
+const CommonAction = require('../pages/common.action.js'); 
+const LoginPage = require('../pages/login.page.js'); 
+const ProfilePage = require('../pages/profile.page.js');
+const StopPage = require('../pages/stops.page.js');
+const StopDetailsPage = require('../pages/stopDetails.page.js');
+
+const data  = require('../data/test-data.json');
+const stopData  = require('../data/stops-data.json');
+
+test.describe("Stop Details Tests", () => {
+  test.beforeEach(async ({ page }) => {
+    const loginPage = new LoginPage(page); 
+    const action = new CommonAction(page); 
+
+    await action.navigateToApp(); //Open App Portal
+    await loginPage.login(data.teamOwner.email, data.teamOwner.password); //Login to App portal
+    await action.fixedMenuBar();
+  });
+        test('Adding, Updating and Deleting of Charge', async ({ page }) => {
+            const stop = new StopPage(page);
+            const action = new CommonAction(page);
+
+            await stop.goToStopPage();
+            await stop.creationOfStopAssigned(
+                stopData.stopDetails.sourceRef
+            );
+
+            await stop.selectSourceReferenceView();  // Switch to the source reference view
+            const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+            await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+            const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+      
+            // Verify that the new tab is the correct page
+            console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+            await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+
+            //Initialize newpage
+            const stopDetails = await action.waitForNewTabAndCreatePage(page2, StopDetailsPage, 60000);
+            const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+            //ADD charge value
+            await stopDetails.clickAddCharge();
+            await stopDetails.fillUpChargeValue(
+                stopData.stopDetailsPage.chargeDescription,
+                stopData.stopDetailsPage.chargeAmount
+            );
+            await action2.verifySuccessMessage('Charged added!')
+            await action2.checkRowValue(stopData.stopDetailsPage.chargeDescription);
+            await action2.checkRowValue(stopData.stopDetailsPage.chargeAmount);
+
+            //EDIT Charge value
+            await stopDetails.clickEditCharge();
+            await stopDetails.editChargeValue(
+                stopData.stopDetailsPage.newChargeAmount
+            );
+            await action2.verifySuccessMessage('Charged added!')
+            await action2.checkRowValue(stopData.stopDetailsPage.newChargeAmount);
+            
+            //DELETE Charge value
+            await stopDetails.clickDeleteCharge();
+            await action2.verifySuccessMessage('Charge was deleted!')
+            await action2.checkRowValueNotVisible(stopData.stopDetailsPage.newChargeAmount);
+
+            //cleanUp
+            await action.switchBackTab(page);
+            await stop.selectAll();
+            await stop.bulkDelete();
+        });
+
+        test('Adding, Updating and Deleting of Cost', async ({ page }) => {
+            const stop = new StopPage(page);
+            const action = new CommonAction(page);
+
+            await stop.goToStopPage();
+            await stop.creationOfStopAssigned(
+                stopData.stopDetails.sourceRef
+            );
+
+            await stop.selectSourceReferenceView();  // Switch to the source reference view
+            const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+            await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+            const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+      
+            // Verify that the new tab is the correct page
+            console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+            await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+
+            //Initialize newpage
+            const stopDetails = await action.waitForNewTabAndCreatePage(page2, StopDetailsPage, 60000);
+            const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+            //ADD Cost value
+            await stopDetails.clickAddCost();
+            await stopDetails.fillUpCostValue(
+                stopData.stopDetailsPage.costDescription,
+                stopData.stopDetailsPage.costAmount
+            );
+            await action2.verifySuccessMessage('Cost added!')
+            await action2.checkRowValue(stopData.stopDetailsPage.costDescription);
+            await action2.checkRowValue(stopData.stopDetailsPage.costAmount);
+
+            //EDIT Cost value
+            await stopDetails.clickEditCost();
+            await stopDetails.editCostValue(
+                stopData.stopDetailsPage.newCostAmount
+            );
+            await action2.verifySuccessMessage('Cost added!')
+            await action2.checkRowValue(stopData.stopDetailsPage.newCostAmount);
+            
+            //DELETE Cost value
+            await stopDetails.clickDeleteCost();
+            await action2.verifySuccessMessage('Cost was deleted!')
+            await action2.checkRowValueNotVisible(stopData.stopDetailsPage.newCostAmount);
+
+            //cleanUp
+            await action.switchBackTab(page);
+            await stop.selectAll();
+            await stop.bulkDelete();
+        });
+});

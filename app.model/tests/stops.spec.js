@@ -2,8 +2,6 @@ const { test, expect } = require('@playwright/test');
 const CommonAction = require('../pages/common.action.js'); 
 const LoginPage = require('../pages/login.page.js');
 const StopPage = require('../pages/stops.page.js');
-const StopDetailsPage = require('../pages/stopDetails.page.js');
-const TripPage = require('../pages/trips.page.js');
 
 const data  = require('../data/test-data.json');
 const stopData  = require('../data/stops-data.json');
@@ -16,8 +14,6 @@ test.describe("Stops Tests", () => {
     await action.navigateToApp(); //Open App Portal
     await loginPage.login(data.teamOwner.email, data.teamOwner.password); //Login to App portal
     await action.fixedMenuBar();
-
-
   });
 
     test('Create Assigned Current dated Stop', async ({ page }) => {
@@ -703,7 +699,6 @@ test.describe("Stops Tests", () => {
       await stop.tickSelectDate(); //tick select date  
       await stop.createStop();
 
-      // Selecting the future date
       await stop.selectSourceReferenceView();  // Switch to the source reference view
       const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
       await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
@@ -738,7 +733,6 @@ test.describe("Stops Tests", () => {
       ); //input customer details
       await stop.createStop();
 
-      // Selecting the future date
       await stop.selectSourceReferenceView();  // Switch to the source reference view
       const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
       await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
