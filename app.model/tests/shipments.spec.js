@@ -39,8 +39,8 @@ test.describe("Shipment Tests", () => {
         );
 
         await shipment.createShipment();
-        await action.verifySuccessMessage('Successfully created a shipment');      
-      
+        await action.verifySuccessMessage('Successfully created a shipment');
+
         //delete
         await shipment.selectAll();
         await shipment.bulkDelete();
@@ -70,8 +70,8 @@ test.describe("Shipment Tests", () => {
         );
         await shipment.tickSelectDate();
         await shipment.createShipment();
-        await action.verifySuccessMessage('Successfully created a shipment');      
-      
+        await action.verifySuccessMessage('Successfully created a shipment');
+
         //delete
         await shipment.selectAll();
         await shipment.bulkDelete();
@@ -99,8 +99,8 @@ test.describe("Shipment Tests", () => {
         );
         await shipment.tickSelectDate();
         await shipment.createShipment();
-        await action.verifySuccessMessage('Successfully created a shipment');      
-      
+        await action.verifySuccessMessage('Successfully created a shipment');
+
         //delete
         await shipment.selectAll();
         await shipment.bulkDelete();
@@ -129,8 +129,8 @@ test.describe("Shipment Tests", () => {
             shipmentData.shipmentDetails.height
         );
         await shipment.createShipment();
-        await action.verifySuccessMessage('Successfully created a shipment');      
-      
+        await action.verifySuccessMessage('Successfully created a shipment');
+
         //delete
         await shipment.selectAll();
         await shipment.bulkDelete();
@@ -162,8 +162,8 @@ test.describe("Shipment Tests", () => {
         let futureDate = await action.getFutureDate(); // Get future date
         await shipment.selectDate(futureDate.toString()); // Select date  
         await shipment.createShipment(); // Click create button
-        await action.verifySuccessMessage('Successfully created a shipment');      
-      
+        await action.verifySuccessMessage('Successfully created a shipment');
+
         //delete
         await shipment.selectAll();
         await shipment.bulkDelete();
@@ -195,8 +195,8 @@ test.describe("Shipment Tests", () => {
         let futureDate = await action.getFutureDate(); // Get future date
         await shipment.selectDate(futureDate.toString()); // Select date  
         await shipment.createShipment(); // Click create button
-        await action.verifySuccessMessage('Successfully created a shipment');      
-      
+        await action.verifySuccessMessage('Successfully created a shipment');
+
         //delete
         await shipment.selectAll();
         await shipment.bulkDelete();
@@ -223,8 +223,8 @@ test.describe("Shipment Tests", () => {
         let futureDate = await action.getFutureDate(); //get future date
         await shipment.selectDate(futureDate.toString()); //select date
         await shipment.updateShipment(); //click update button    
-        await action.verifySuccessMessage('Shipment updated');         
-      
+        await action.verifySuccessMessage('Shipment updated');
+
         //delete
         await shipment.selectAll();
         await shipment.bulkDelete();
@@ -252,11 +252,11 @@ test.describe("Shipment Tests", () => {
         let currentDate = await action.getCurrentDate(); //get future date
         await shipment.selectDate(currentDate.toString());
         await shipment.updateShipment(); //click update button  
-        await action.verifySuccessMessage('Shipment updated');      
-      
+        await action.verifySuccessMessage('Shipment updated');
+
         //delete
         await shipment.selectAll();
-        await shipment.bulkDelete();  
+        await shipment.bulkDelete();
     });
 
 
@@ -285,9 +285,9 @@ test.describe("Shipment Tests", () => {
         await shipment.selectDropoffOptions();
         let futureDate = await action.getFutureDate(); //get future date
         await shipment.selectDate(futureDate.toString()); //select date
-        await shipment.createShipment();        
-        await action.verifySuccessMessage('Successfully created a shipment');      
-      
+        await shipment.createShipment();
+        await action.verifySuccessMessage('Successfully created a shipment');
+
         //delete
         await shipment.selectAll();
         await shipment.bulkDelete();
@@ -331,7 +331,7 @@ test.describe("Shipment Tests", () => {
         const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
         await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab      
-        
+
         //delete
         await action.switchBackTab(page);
         await shipment.selectAll();
@@ -376,7 +376,7 @@ test.describe("Shipment Tests", () => {
         const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
         await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab      
-        
+
         //delete
         await action.switchBackTab(page);
         await shipment.selectAll();
@@ -419,7 +419,7 @@ test.describe("Shipment Tests", () => {
         const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
         await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab      
-        
+
         //delete
         await action.switchBackTab(page);
         await shipment.selectAll();
@@ -462,7 +462,7 @@ test.describe("Shipment Tests", () => {
         const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
         await newShipment.createTrackingLink();
         await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab      
-        
+
         //delete
         await action.switchBackTab(page);
         await shipment.selectAll();
@@ -496,12 +496,12 @@ test.describe("Shipment Tests", () => {
             shipmentData.shipmentDetails.newPhone,
             shipmentData.shipmentDetails.newEmail
         );
-        await shipment.updateShipment();  
-        await action.verifySuccessMessage('Shipment updated');      
-      
+        await shipment.updateShipment();
+        await action.verifySuccessMessage('Shipment updated');
+
         //delete
         await shipment.selectAll();
-        await shipment.bulkDelete();  
+        await shipment.bulkDelete();
     });
 
     test('Update Shipment Load', async ({ page }) => {
@@ -540,12 +540,12 @@ test.describe("Shipment Tests", () => {
             shipmentData.shipmentDetails.newWidth,
             shipmentData.shipmentDetails.newHeight
         );
-        await shipment.updateShipment();  
-        await action.verifySuccessMessage('Shipment updated');      
-      
+        await shipment.updateShipment();
+        await action.verifySuccessMessage('Shipment updated');
+
         //delete
         await shipment.selectAll();
-        await shipment.bulkDelete();  
+        await shipment.bulkDelete();
     });
 
     test('Update Shipment Skills,Notes,Run and Custom Field', async ({ page }) => {
@@ -595,12 +595,12 @@ test.describe("Shipment Tests", () => {
             shipmentData.shipmentDetails.newRun
         );
 
-        await shipment.updateShipment();  
-        await action.verifySuccessMessage('Shipment updated');      
-      
+        await shipment.updateShipment();
+        await action.verifySuccessMessage('Shipment updated');
+
         //delete
         await shipment.selectAll();
-        await shipment.bulkDelete(); 
+        await shipment.bulkDelete();
     });
 
 
@@ -626,12 +626,12 @@ test.describe("Shipment Tests", () => {
             shipmentData.shipmentDetails.teamMemberUnassigned
         );
 
-        await shipment.updateShipment();  
-        await action.verifySuccessMessage('Shipment updated');      
-      
+        await shipment.updateShipment();
+        await action.verifySuccessMessage('Shipment updated');
+
         //delete
         await shipment.selectAll();
-        await shipment.bulkDelete(); 
+        await shipment.bulkDelete();
     });
 
     test('Updating Team Member for Shipment Assigned to Another Driver', async ({ page }) => {
@@ -656,12 +656,12 @@ test.describe("Shipment Tests", () => {
             shipmentData.shipmentDetails.newTeamMember
         );
 
-        await shipment.updateShipment();  
-        await action.verifySuccessMessage('Shipment updated');      
-      
+        await shipment.updateShipment();
+        await action.verifySuccessMessage('Shipment updated');
+
         //delete
         await shipment.selectAll();
-        await shipment.bulkDelete(); 
+        await shipment.bulkDelete();
     });
 
     test('Updating Shipment Team Region', async ({ page }) => {
@@ -686,11 +686,11 @@ test.describe("Shipment Tests", () => {
         await shipment.selectTeamRegion(shipmentData.shipmentDetails.newteamRegion); // Select a new TR
 
         await shipment.updateShipment();
-        await action.verifySuccessMessage('Shipment updated');      
-      
+        await action.verifySuccessMessage('Shipment updated');
+
         //delete
         await shipment.selectAll();
-        await shipment.bulkDelete(); 
+        await shipment.bulkDelete();
     });
 
 
@@ -718,11 +718,11 @@ test.describe("Shipment Tests", () => {
         await shipment.updateTime(shipmentData.shipmentDetails.newApptTime);  //Update Shipment DropOff Appointment time
 
         await shipment.updateShipment();
-        await action.verifySuccessMessage('Shipment updated');      
-      
+        await action.verifySuccessMessage('Shipment updated');
+
         //delete
         await shipment.selectAll();
-        await shipment.bulkDelete(); 
+        await shipment.bulkDelete();
     });
 
 
@@ -750,11 +750,11 @@ test.describe("Shipment Tests", () => {
         await shipment.updateTime(shipmentData.shipmentDetails.newApptTime);
 
         await shipment.updateShipment();
-        await action.verifySuccessMessage('Shipment updated');      
-      
+        await action.verifySuccessMessage('Shipment updated');
+
         //delete
         await shipment.selectAll();
-        await shipment.bulkDelete(); 
+        await shipment.bulkDelete();
     });
 
     test('Single deletion of Shipment', async ({ page }) => {
@@ -793,4 +793,51 @@ test.describe("Shipment Tests", () => {
         await shipment.bulkDelete();
         await action.verifySuccessMessage('shipments have been deleted!');
     });
+
+    test('Single reassigning of Shipments', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.goToShipmentPage();
+
+        //Creation of Shipment
+        await shipment.creationOfShipment(
+            shipmentData.shipmentDetails.sourceRef
+        );
+
+        //ReAssigned
+        await shipment.selectSourceReferenceView();
+        await shipment.reassignedShipment(
+            shipmentData.shipmentDetails.sourceRef
+        );
+        await action.verifySuccessMessage('Shipment was assigned to');
+
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
+
+    test('Bulk reassigning of Shipments', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.goToShipmentPage();
+
+        //Creation of Shipments
+        await shipment.creationOfShipment(
+            shipmentData.shipmentDetails.sourceRef
+        );
+
+        await shipment.creationOfShipment(
+            shipmentData.shipmentDetails.sourceRef
+        );
+        await shipment.selectAll();
+        await shipment.bulkAssign();
+        await action.verifySuccessMessage('have been assigned to');
+
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
+
 });

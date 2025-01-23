@@ -41,6 +41,8 @@ class ShipmentsPage {
         this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
         this.timeField = page.locator('.main-time-picker-container')
         this.selectAllCheckbox = page.locator('.md-table-head-label > .md-checkbox > .md-checkbox-container');
+        this.assignButton = page.locator('.modal-footer > button').first();
+        this.bulkAssignButton = page.locator('.bulk-section > div:nth-child(2) > button').first();
 
         // getByText
         this.trackingLink = page.getByText('add_location_alt Create');
@@ -230,6 +232,19 @@ class ShipmentsPage {
         await this.confirmButton.click();
     }
 
+    async reassignedShipment(value) {
+        await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'Assign' }).last().click();
+        await this.teamMemberField.click();
+        await this.page.getByRole('option', { name: "Automation Ship Another" }).click();
+        await this.assignButton.click();
+    }
+
+    async bulkAssign() {
+        await this.bulkAssignButton.click();
+        await this.teamMemberField.click();
+        await this.page.getByRole('option', { name: "Automation Ship Another" }).click();
+        await this.assignButton.click();
+    }
 
 
 
