@@ -840,4 +840,54 @@ test.describe("Shipment Tests", () => {
         await shipment.bulkDelete();
     });
 
+
+    test('Single Changing of Shipment status', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.goToShipmentPage();
+
+        //Creation of Shipments
+        await shipment.creationOfAssignedShipment(
+            shipmentData.shipmentDetails.sourceRef
+        );
+
+        //Change Status
+        await shipment.selectSourceReferenceView();
+        await shipment.changeStatusShipment(
+            shipmentData.shipmentDetails.sourceRef
+        );
+        await action.verifySuccessMessage('Shipment status was changed to');
+
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
+
+
+    test('Bulk Changing of Shipment status', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.goToShipmentPage();
+
+        //Creation of Shipments
+        await shipment.creationOfAssignedShipment(
+            shipmentData.shipmentDetails.sourceRef
+        );
+
+        await shipment.creationOfAssignedShipment(
+            shipmentData.shipmentDetails.sourceRef
+        );
+
+        await shipment.selectAll();
+        await shipment.bulkChangeStatus();
+        await action.verifySuccessMessage('had their status changed to');
+
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
+
+
 });

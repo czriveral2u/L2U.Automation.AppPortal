@@ -43,6 +43,7 @@ class ShipmentsPage {
         this.selectAllCheckbox = page.locator('.md-table-head-label > .md-checkbox > .md-checkbox-container');
         this.assignButton = page.locator('.modal-footer > button').first();
         this.bulkAssignButton = page.locator('.bulk-section > div:nth-child(2) > button').first();
+        this.bulkChangeStatusButton = page.getByText('Change Status');
 
         // getByText
         this.trackingLink = page.getByText('add_location_alt Create');
@@ -214,6 +215,30 @@ class ShipmentsPage {
         await this.page.waitForTimeout(2000);
     }
 
+
+    async creationOfAssignedShipment(source, pickup, dropOff) {
+        await this.addShipmentButton.click();
+        //Assign Team Member
+        await this.teamMemberField.click();
+        await this.page.getByRole('option', { name: "Automation Shipment Member" }).click();
+        //sourceRef
+        await this.sourceReference.fill(source);
+        //Customer
+        await this.pickup.click();
+        await this.pickup.fill("Surry HillsNSW 2010, Australia");
+        await this.page.getByText("Surry HillsNSW 2010, Australia").click();
+        await this.dropOff.click();
+        await this.dropOff.fill("PaddingtonNSW 2021, Australia");
+        await this.page.getByText("PaddingtonNSW 2021, Australia").click();
+        await this.customerName.click();
+        await this.customerName.fill("Customer Auto 1");
+        await this.page.locator('#autocomplete-results').getByText("Customer Auto 1").click();
+        await this.page.waitForTimeout(500);
+        await this.createShipmentButton.click();
+        await this.page.waitForTimeout(2000);
+    }
+
+
     async goToShipmentPage() {
         await this.shipmentPageButton.click();
     }
@@ -244,6 +269,17 @@ class ShipmentsPage {
         await this.teamMemberField.click();
         await this.page.getByRole('option', { name: "Automation Ship Another" }).click();
         await this.assignButton.click();
+    }
+
+    async changeStatusShipment(value) {
+        await this.page.getByRole('cell', { name: 'Pending Pending Enroute to' }).locator('span').click();
+        await this.page.getByText('Picked Up').first().click();
+    }
+
+    async bulkChangeStatus() {
+        await this.bulkChangeStatusButton.click();
+        await this.page.getByText('Picked Up').first().click();
+        await this.confirmButton.click();
     }
 
 
