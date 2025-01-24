@@ -11,9 +11,12 @@ class ShipmentDetailsPage {
         //getByLabel
         this.descriptionField = page.getByLabel('Description');
         this.amountField = page.getByLabel('Amount');
+        this.noteField = page.getByLabel('', { exact: true }).click();
+
         //getByRole
         this.addChargeButton = page.getByRole('button', { name: 'Add Charge' });
         this.addCostButton = page.getByRole('button', { name: 'Add Cost' });
+        this.addNoteButton = page.getByRole('button', { name: 'Add note' }).click();
         this.saveButton = page.getByRole('button', { name: 'Save' });
         this.editButton = page.getByRole('button', { name: 'edit', exact: true })
         this.deleteButton = page.getByRole('button', { name: 'delete' });
@@ -61,6 +64,16 @@ class ShipmentDetailsPage {
         await this.amountField.fill(amount);
         await this.saveButton.click();
     }
+
+    async clickAddNote() {
+        await this.addNoteButton.click();
+    }
+
+    async fillUpNote(note) {
+        await this.noteField.fill(note);
+        await this.saveButton.click();
+    }
+
 
     async editCostValue(amount) {
         await expect(this.descriptionField).toBeDisabled();

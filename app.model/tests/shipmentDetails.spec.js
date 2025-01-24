@@ -121,5 +121,42 @@ test.describe("Shipment Details Tests", () => {
         await shipment.bulkDelete(); // Bulk delete the shipments for cleanup
     });
 
+    test('Add Shipment Note', async ({ page }) => {
+        const shipment = new ShipmentsPage(page); // Use ShipmentsPage
+        const action = new CommonAction(page);
+
+        // Navigate to the shipment page and create a new assigned shipment
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            shipmentData.shipmentDetails.sourceRef
+        );
+
+        await shipment.selectSourceReferenceView(); // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/'); // Update to the correct URL for shipment details
+
+        // Initialize new page
+        const shipmentDetails = await action.waitForNewTabAndCreatePage(page2, ShipmentDetailsPage, 60000); // Use ShipmentDetailsPage
+        const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+        // ADD Shipment Note value
+        await shipmentDetails.clickAddNote();
+        await shipmentDetails.fillUpNote(
+            shipmentData.shipmentDetailsPage.notes
+        );
+        await action2.verifySuccessMessage('Successfully added note.');
+        await action2.checkRowValue(shipmentData.shipmentDetailsPage.notes);
+
+        // Clean-up
+        await action.switchBackTab(page); // Switch back to the original tab
+        await shipment.selectAll(); // Select all shipments
+        await shipment.bulkDelete(); // Bulk delete the shipments for cleanup
+    });
+
 
 });
