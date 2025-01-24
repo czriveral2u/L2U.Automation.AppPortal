@@ -22,27 +22,32 @@
         "run": "1111",
         "customField": "Custom Test",
         "ApptTime": "Any Time",
-
         "newCustomerManual": "New Customer",
         "newPickup": "PaddingtonNSW 2021, Australia",
         "newDropoff": "Surry HillsNSW, Australia",
         "newPhone": "+61444455566",
         "newEmail": "newtest@gmail.com",
-
         "newQuantity": "50",
         "newVolume": "50",
         "newWeight": "50",
         "newLength": "50",
         "newWidth": "50",
         "newHeight": "50",
-        
         "newSkill": "Skill 2",
         "newNotes": "Notes Test New",
         "newRun": "2222",
         "newCustomField": "Custom Test New",
-
         "newTeamMember": "Automation Ship Another",
         "newteamRegion": "TR Auto 2",
         "newApptTime": "Morning"
+    },
+    "shipmentDetailsPage": {
+        "chargeDescription": "Charge 1",
+        "chargeAmount": "1000",
+        "costDescription": "Cost 1",
+        "costAmount": "1000",
+        "newChargeAmount": "2000",
+        "newCostDescription": "Cost 2",
+        "newCostAmount": "2000"
     }
 }
