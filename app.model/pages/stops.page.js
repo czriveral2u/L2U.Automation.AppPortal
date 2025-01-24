@@ -165,6 +165,10 @@ class StopsPage {
         await this.page.getByRole('row', { name: value +' avatar' }).getByRole('button', { name: 'Edit' }).first().click();
     }
 
+    async editStopUnassigned(value) {  
+        await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'Edit' }).first().click();
+    }
+
     async exportStops(value) {       
         const downloadPromise = this.page.waitForEvent('download');
         await this.exportStopsButton.click(); // Click export button

@@ -48,6 +48,16 @@ class CommonAction {
         await this.menuBarButton.click();
     }
 
+    // Method to get the past day's date in YYYY-MM-DD format
+    async getPastDate() {
+        const today = new Date();
+        const pastDate = new Date(today);
+        pastDate.setDate(pastDate.getDate() - 1);
+
+        let formattedDate = await this.formatDate(pastDate); // Format the future date
+        return formattedDate;
+    }
+
     // Method to get the next day's date in YYYY-MM-DD format
     async getFutureDate() {
         const today = new Date();

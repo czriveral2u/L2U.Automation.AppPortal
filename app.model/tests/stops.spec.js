@@ -285,6 +285,40 @@ test.describe("Stops Tests", () => {
       await stop.bulkDelete();
     });
 
+    test('Updating of Stop from past to current', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page); 
+  
+      //precondition
+      await stop.openAddStop(); //Open stop form
+      await stop.selectTeamMember(
+        stopData.stopDetails.teamMemberUnassigned
+      );
+      await stop.fillUpSourceReference(
+        stopData.stopDetails.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopDetails.customerAuto
+      ); //input customer details
+      await stop.tickSelectDate(); //tick select date  
+      let pastDate = await action.getPastDate(); //get past date
+      await stop.selectDate(pastDate.toString()); //select date  
+      await stop.createStop(); //click create button
+
+
+      //Update Stop Details
+      await stop.selectSourceReferenceView();
+      await stop.editStopUnassigned(stopData.stopDetails.sourceRef);
+      let currentDate = await action.getCurrentDate(); //get future date
+      await stop.selectDate(currentDate.toString()); //select date
+      await stop.updateStop(); //click update button    
+      await action.verifySuccessMessage('Successfully updated a stop');      
+      
+      //delete
+      await stop.selectAll();
+      await stop.bulkDelete();
+    });
+
     test('Updating of Stop from current to future', async ({ page }) => {
       const stop = new StopPage(page);
       const action = new CommonAction(page); 
