@@ -77,6 +77,71 @@ test.describe("Shipment Tests", () => {
         await shipment.bulkDelete();
     });
 
+
+    test('Create Assigned Past Dated Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
+        await shipment.fillUpCustomerDetails( // Fill up customer details
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerManual,
+            shipmentData.shipmentDetails.phone,
+            shipmentData.shipmentDetails.email
+        );
+        await shipment.fillUpLoadDetails( // Fill up load details
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
+        );
+
+        await shipment.tickSelectDate();
+        //bypass the calendar pickup to input past date
+        await shipment.inputPastDate();
+        await shipment.createShipment();
+        await action.verifySuccessMessage('cannot be set in the past date time.');
+
+    });
+
+    test('Create Unassigned Past Dated Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
+        await shipment.fillUpCustomerDetails( // Fill up customer details
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerManual,
+            shipmentData.shipmentDetails.phone,
+            shipmentData.shipmentDetails.email
+        );
+        await shipment.fillUpLoadDetails( // Fill up load details
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
+        );
+
+        await shipment.tickSelectDate();
+        //bypass the calendar pickup to input past date
+        await shipment.inputPastDate();
+        await shipment.createShipment();
+        await action.verifySuccessMessage('cannot be set in the past date time.');
+
+    });
+
+
+
     test('Create Shipment with autofill customer contact', async ({ page }) => {
         const shipment = new ShipmentsPage(page);
         const action = new CommonAction(page);
@@ -888,6 +953,39 @@ test.describe("Shipment Tests", () => {
         await shipment.selectAll();
         await shipment.bulkDelete();
     });
+
+
+    test('Export Shipments', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+        const filePath = data.downloadStopsPath;
+
+        await shipment.goToShipmentPage();
+
+        //Creation of Shipments
+        await shipment.creationOfAssignedShipment(
+            shipmentData.shipmentDetails.sourceRef
+        );
+
+        await shipment.creationOfAssignedShipment(
+            shipmentData.shipmentDetails.sourceRef
+        );
+
+        await action.reloadPage();//reload page
+
+        await shipment.exportShipments(filePath); // Call the method
+
+        // Verify the file exists after export
+        await action.fileExists(filePath);
+
+        // Clean up by deleting the file after verification
+        await action.deleteFile(filePath);
+
+        //delete
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
+
 
 
 });

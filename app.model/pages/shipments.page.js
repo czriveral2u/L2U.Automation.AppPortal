@@ -36,6 +36,7 @@ class ShipmentsPage {
         this.sourceReferenceOption = page.getByRole('link', { name: 'Source Reference' });
         this.shipmentPageButton = page.getByRole('link', { name: 'directions_car Shipments' });
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
+        this.exportShipmentsButton = page.getByRole('button', { name: 'get_app' });
 
         // getByLocator
         this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
@@ -107,6 +108,12 @@ class ShipmentsPage {
 
     async tickSelectDate() {
         await this.tripDateCheckBox.click();
+    }
+
+    async inputPastDate() {
+        await this.page.getByLabel('Trip Date', { exact: true }).click();
+        await this.page.getByLabel('Trip Date', { exact: true }).fill('2025-01-01');
+        await this.page.getByRole('button', { name: 'Cancel' }).nth(1).click();
     }
 
     async selectTime(value) {
@@ -282,6 +289,12 @@ class ShipmentsPage {
         await this.confirmButton.click();
     }
 
+    async exportShipments(value) {
+        const downloadPromise = this.page.waitForEvent('download');
+        await this.exportShipmentsButton.click(); // Click export button
+        const download = await downloadPromise;
+        await download.saveAs(value);
+    }
 
 
 
