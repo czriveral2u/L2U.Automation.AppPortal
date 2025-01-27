@@ -785,6 +785,45 @@ test.describe("Stops Tests", () => {
       await stop.bulkDelete();
     });
 
+    test(' Create Tracking Link for Past-Dated Unassigned Stop', async ({ page }) => {
+      const stop = new StopPage(page);
+      const action = new CommonAction(page); 
+  
+      //precondition
+      await stop.openAddStop(); //Open stop form
+      await stop.selectTeamMember(
+        stopData.stopDetails.teamMemberUnassigned
+      );
+      await stop.fillUpSourceReference(
+        stopData.stopDetails.sourceRef
+      ); // input source ref
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopDetails.customerAuto
+      ); //input customer details
+      await stop.tickSelectDate(); //tick select date  
+      let pastDate = await action.getPastDate(); //get past date
+      await stop.selectDate(pastDate.toString()); //select date  
+      await stop.createStop(); //click create button
+
+
+      await stop.selectSourceReferenceView();  // Switch to the source reference view
+      const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+      await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+      const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+      // Verify that the new tab is the correct page
+      console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+      await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+      const newStop = await action.waitForNewTabAndCreatePage(page2, StopPage, 60000);
+      await newStop.createTrackingLink();
+      await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab
+      
+      //delete
+      await action.switchBackTab(page);
+      await stop.selectAll();
+      await stop.bulkDelete();
+    });
+
     test('Export Stops', async ({ page }) => {
       const stop = new StopPage(page);
       const action = new CommonAction(page);
