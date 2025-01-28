@@ -118,4 +118,137 @@ test.describe("Stop Details Tests", () => {
             await stop.selectAll();
             await stop.bulkDelete();
         });
+
+        test('Add Stop Notes', async ({ page }) => {
+            const stop = new StopPage(page);
+            const action = new CommonAction(page);
+
+            await stop.goToStopPage();
+            await stop.creationOfStopAssigned(
+                stopData.stopDetails.sourceRef
+            );
+
+            await stop.selectSourceReferenceView();  // Switch to the source reference view
+            const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+            await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+            const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+      
+            // Verify that the new tab is the correct page
+            console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+            await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+
+            //Initialize newpage
+            const stopDetails = await action.waitForNewTabAndCreatePage(page2, StopDetailsPage, 60000);
+            const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+            //ADD Cost value
+            await stopDetails.clickAddNote();
+            await stopDetails.fillUpNote(
+                stopData.stopDetailsPage.notes
+            );
+            await action2.verifySuccessMessage('Successfully added note.');
+            await action2.checkBodyValue(stopData.stopDetailsPage.notes);
+
+            //cleanUp
+            await action.switchBackTab(page);
+            await stop.selectAll();
+            await stop.bulkDelete();
+        });
+
+        test('Adding, Updating and Deleting of Item', async ({ page }) => {
+            const stop = new StopPage(page);
+            const action = new CommonAction(page);
+
+            await stop.goToStopPage();
+            await stop.creationOfStopAssigned(
+                stopData.stopDetails.sourceRef
+            );
+
+            await stop.selectSourceReferenceView();  // Switch to the source reference view
+            const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+            await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+            const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+      
+            // Verify that the new tab is the correct page
+            console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+            await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+
+            //Initialize newpage
+            const stopDetails = await action.waitForNewTabAndCreatePage(page2, StopDetailsPage, 60000);
+            const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+            //ADD Item value
+            await stopDetails.clickAddItem();
+            await stopDetails.fillUpItemValue(
+                stopData.stopDetailsPage.itemBarcode,
+                stopData.stopDetailsPage.itemDescription
+            );
+            await action2.verifySuccessMessage('Item added!')
+            await action2.checkRowValue(stopData.stopDetailsPage.itemBarcode);
+            await action2.checkRowValue(stopData.stopDetailsPage.itemDescription);
+
+            //EDIT Item value
+            await stopDetails.clickEditItem();
+            await stopDetails.editItemValue(
+                stopData.stopDetailsPage.newItemBarcode,
+                stopData.stopDetailsPage.newItemDescription,
+            );
+            await action2.verifySuccessMessage('Item updated!')
+            await action2.checkRowValue(stopData.stopDetailsPage.newItemBarcode);
+            await action2.checkRowValue(stopData.stopDetailsPage.newItemDescription);
+            
+            //DELETE Item value
+            await stopDetails.clickDeleteItem();
+            await action2.verifySuccessMessage('Item deleted!')
+            await action2.checkRowValueNotVisible(stopData.stopDetailsPage.newItemBarcode);
+
+            //cleanUp
+            await action.switchBackTab(page);
+            await stop.selectAll();
+            await stop.bulkDelete();
+        });
+
+        test('Adding and Deleting of Service', async ({ page }) => {
+            const stop = new StopPage(page);
+            const action = new CommonAction(page);
+
+            await stop.goToStopPage();
+            await stop.creationOfStopAssigned(
+                stopData.stopDetails.sourceRef
+            );
+
+            await stop.selectSourceReferenceView();  // Switch to the source reference view
+            const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+            await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+            const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+      
+            // Verify that the new tab is the correct page
+            console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+            await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+
+            //Initialize newpage
+            const stopDetails = await action.waitForNewTabAndCreatePage(page2, StopDetailsPage, 60000);
+            const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+            //ADD Service value
+            await stopDetails.clickAddService();
+            await stopDetails.fillUpServiceValue(
+                stopData.stopDetailsPage.servicePackage,
+                stopData.stopDetailsPage.serviceDescription,
+                stopData.stopDetailsPage.serviceQuantity
+            );
+            await action2.verifySuccessMessage('Line added!')
+            await action2.checkRowValue(stopData.stopDetailsPage.serviceDescription);
+            await action2.checkRowValue(stopData.stopDetailsPage.serviceQuantity);
+
+            //DELETE Service value
+            await stopDetails.clickDeleteService();
+            await action2.verifySuccessMessage('Line deleted!')
+            await action2.checkRowValueNotVisible(stopData.stopDetailsPage.serviceDescription);
+
+            //cleanUp
+            await action.switchBackTab(page);
+            await stop.selectAll();
+            await stop.bulkDelete();
+        });
 });

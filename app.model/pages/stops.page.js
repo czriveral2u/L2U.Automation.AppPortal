@@ -94,7 +94,6 @@ class StopsPage {
         await this.customerName.click();
         await this.customerName.fill(name);
         await this.page.locator('#autocomplete-results').getByText(name).click();
-
     }
 
     async fillUpLoadDetails(quantity, volume, weight, length, width, height) {
