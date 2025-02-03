@@ -12,8 +12,8 @@ class StopsPage {
         this.assignButton = page.locator('.modal-footer > button').first();
         //getByLabel
         this.sourceReference = page.getByLabel('Source Reference');
-        this.customerName = page.getByLabel('Name');
-        this.destination = page.getByLabel('Destination');
+        this.customerName = page.getByLabel('Customer');
+        //this.destination = page.getByLabel('Destination');
         this.customerPhone = page.getByLabel('Phone');
         this.customerEmail = page.getByLabel('Email');
         this.loadQuantity = page.getByLabel('Quantity');
@@ -45,6 +45,7 @@ class StopsPage {
         this.skillsField = page.getByTestId('skills-option');
         this.timeField = page.getByTestId('time').nth(1);
         this.tripDateCheckBox = page.getByTestId('trip-date-checkbox');
+        this.destination = page.getByTestId('address-autocomplete');
 
         this.trackingLink = page.getByText('add_location_alt Create');
         this.bulkChangeStatusButton = page.getByText('Change Status Pending Enroute');
@@ -81,10 +82,11 @@ class StopsPage {
         await this.sourceReference.fill(value);
     }
 
-    async fillUpCustomerDetails(name, address, phone, email) {
+    async fillUpCustomerDetails(name, address, phone, email, label) {
         await this.customerName.fill(name);
         await this.destination.click();
         await this.destination.fill(address);
+        await this.page.waitForTimeout(500);
         await this.page.getByText(address).click();
         await this.customerPhone.fill(phone);
         await this.customerEmail.fill(email);

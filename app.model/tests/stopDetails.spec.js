@@ -141,7 +141,7 @@ test.describe("Stop Details Tests", () => {
             const stopDetails = await action.waitForNewTabAndCreatePage(page2, StopDetailsPage, 60000);
             const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
 
-            //ADD Cost value
+            //ADD Notes value
             await stopDetails.clickAddNote();
             await stopDetails.fillUpNote(
                 stopData.stopDetailsPage.notes
@@ -251,4 +251,89 @@ test.describe("Stop Details Tests", () => {
             await stop.selectAll();
             await stop.bulkDelete();
         });
+
+        test('Viewing in Stops details', async ({ page }) => {
+            const stop = new StopPage(page);
+            const action = new CommonAction(page);
+      
+            await stop.openAddStop(); //Open stop form
+            await stop.selectTeamRegion(
+              stopData.stopDetails.teamRegion
+            );
+            await stop.selectTeamMember(
+              stopData.stopDetails.teamMemberAssigned
+            ); //select a driver
+            await stop.fillUpSourceReference(
+              stopData.stopDetails.sourceRef
+            ); // input source ref
+            await stop.fillUpCustomerDetails(
+              stopData.stopDetails.customerManual, 
+              stopData.stopDetails.destination, 
+              stopData.stopDetails.phone, 
+              stopData.stopDetails.email
+            ); //input customer details
+            await stop.fillUpLoadDetails(
+              stopData.stopDetails.quantity, 
+              stopData.stopDetails.volume, 
+              stopData.stopDetails.weight, 
+              stopData.stopDetails.length, 
+              stopData.stopDetails.width, 
+              stopData.stopDetails.height
+            ); // fill up load details
+            await stop.selectSkill(
+              stopData.stopDetails.skill
+            );
+            await stop.fillUpNotes(
+              stopData.stopDetails.notes
+            );
+            await stop.fillUpCustomField(
+              stopData.stopDetails.customField
+            );
+            await stop.fillUpRun(
+              stopData.stopDetails.run
+            );
+            await stop.selectTime(
+                stopData.stopDetails.appntTime
+            ); //select a driver
+            await stop.createStop(); //click create button  
+            
+            await stop.selectSourceReferenceView();  // Switch to the source reference view
+            const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+            await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+            const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+      
+            // Verify that the new tab is the correct page
+            console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+            await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+
+            //Initialize newpage
+            const stopDetails = await action.waitForNewTabAndCreatePage(page2, StopDetailsPage, 60000);
+            const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+            
+            await action2.checkBodyValue(stopData.stopDetails.teamRegion); //Verify Team Region
+            await action2.checkBodyValue(stopData.stopDetails.teamMemberAssigned); //Verify Team Member
+            await action2.checkBodyValue(stopData.stopDetails.customerManual); //Verify Customer Name
+            await action2.checkBodyValue(stopData.stopDetails.destinationDisplay); //Verify Destination
+            await action2.checkBodyValue(stopData.stopDetails.phone); //Verify Phone
+            await action2.checkBodyValue(stopData.stopDetails.email); //Verify Email
+
+            await action2.checkBodyValue(stopData.stopDetails.quantity + ' pcs'); //Verify Quantity
+            await action2.checkBodyValue(stopData.stopDetails.volume + ' l'); //Verify Volume
+            await action2.checkBodyValue(stopData.stopDetails.weight + ' kg'); //Verify Weight
+            await action2.checkBodyValue(stopData.stopDetails.length + ' cm'); //Verify Length
+            await action2.checkBodyValue(stopData.stopDetails.width + ' cm'); //Verify Width
+            await action2.checkBodyValue(stopData.stopDetails.height + ' cm'); //Verify Height
+
+            
+            await action2.checkBodyValue(stopData.stopDetails.skill); //Verify Skill
+            await action2.checkBodyValue(stopData.stopDetails.notes); //Verify Notes
+            await action2.checkBodyValue(stopData.stopDetails.customField); //Verify Custom Field
+            //await action2.checkBodyValue(stopData.stopDetails.appntTime); //Verify Appoint Time
+
+            //cleanUp
+            await action.switchBackTab(page);
+            await stop.selectAll();
+            await stop.bulkDelete();
+          });
 });
