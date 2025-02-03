@@ -10,9 +10,7 @@ class ShipmentsPage {
         // getByLabel
         this.teamMemberField = page.getByTestId('member-carrier-id');
         this.sourceReference = page.getByLabel('Source Reference');
-        this.pickup = page.getByLabel('Pickup');
-        this.dropOff = page.getByLabel('Drop off');
-        this.customerName = page.getByLabel('Name');
+        this.customerName = page.getByLabel('Customer');
         this.customerPhone = page.getByLabel('Phone');
         this.customerEmail = page.getByLabel('Email');
         this.notesField = page.getByLabel('Notes');
@@ -55,6 +53,8 @@ class ShipmentsPage {
         this.clearTimeButton = page.getByTestId('time').getByLabel('Clear Selected');
         this.timeUpdateField = page.getByTestId('time').locator('svg').nth(1);
         this.teamRegionField = page.getByTestId('team-region').first();
+        this.pickup = page.getByTestId('pickup-address-form-field');
+        this.dropOff = page.getByTestId('dropoff-address-form-field');
 
     }
 
@@ -72,28 +72,34 @@ class ShipmentsPage {
         await this.sourceReference.fill(value);
     }
 
-    async fillUpCustomerDetails(pickup, dropOff, name, phone, email) {
+    async fillUpCustomerDetails(pickup, dropOff, customerManual, phone, email) {
+
         await this.pickup.click();
         await this.pickup.fill(pickup);
         await this.page.getByText(pickup).click();
+
         await this.dropOff.click();
         await this.dropOff.fill(dropOff);
         await this.page.getByText(dropOff).click();
-        await this.customerName.fill(name);
+
+        await this.customerName.fill(customerManual);
+
         await this.customerPhone.fill(phone);
         await this.customerEmail.fill(email);
     }
 
-    async fillUpAutoCustomerDetails(pickup, dropOff, name) {
+    async fillUpAutoCustomerDetails(pickup, dropOff, customerAuto) {
         await this.pickup.click();
         await this.pickup.fill(pickup);
         await this.page.getByText(pickup).click();
+
         await this.dropOff.click();
         await this.dropOff.fill(dropOff);
         await this.page.getByText(dropOff).click();
-        await this.customerName.click();
-        await this.customerName.fill(name);
-        await this.page.locator('#autocomplete-results').getByText(name).click();
+
+        await this.customerName.click;
+        await this.customerName.fill(customerAuto);
+        await this.page.getByText(customerAuto).click();
 
     }
 
@@ -203,27 +209,29 @@ class ShipmentsPage {
         }
     }
 
-    async creationOfShipment(source, pickup, dropOff) {
+    async creationOfShipment(source, pickup, dropOff, customerAuto) {
         await this.addShipmentButton.click();
         //sourceRef
         await this.sourceReference.fill(source);
         //Customer
         await this.pickup.click();
-        await this.pickup.fill("Surry HillsNSW 2010, Australia");
-        await this.page.getByText("Surry HillsNSW 2010, Australia").click();
+        await this.pickup.fill(pickup);
+        await this.page.getByText(pickup).click();
+
         await this.dropOff.click();
-        await this.dropOff.fill("PaddingtonNSW 2021, Australia");
-        await this.page.getByText("PaddingtonNSW 2021, Australia").click();
-        await this.customerName.click();
-        await this.customerName.fill("Customer Auto 1");
-        await this.page.locator('#autocomplete-results').getByText("Customer Auto 1").click();
-        await this.page.waitForTimeout(500);
+        await this.dropOff.fill(dropOff);
+        await this.page.getByText(dropOff).click();
+
+        await this.customerName.click;
+        await this.customerName.fill(customerAuto);
+        await this.page.getByText(customerAuto).click();
+
         await this.createShipmentButton.click();
         await this.page.waitForTimeout(2000);
     }
 
 
-    async creationOfAssignedShipment(source, pickup, dropOff) {
+    async creationOfAssignedShipment(source, pickup, dropOff, customerAuto) {
         await this.addShipmentButton.click();
         //Assign Team Member
         await this.teamMemberField.click();
@@ -232,14 +240,17 @@ class ShipmentsPage {
         await this.sourceReference.fill(source);
         //Customer
         await this.pickup.click();
-        await this.pickup.fill("Surry HillsNSW 2010, Australia");
-        await this.page.getByText("Surry HillsNSW 2010, Australia").click();
+        await this.pickup.fill(pickup);
+        await this.page.getByText(pickup).click();
+
         await this.dropOff.click();
-        await this.dropOff.fill("PaddingtonNSW 2021, Australia");
-        await this.page.getByText("PaddingtonNSW 2021, Australia").click();
-        await this.customerName.click();
-        await this.customerName.fill("Customer Auto 1");
-        await this.page.locator('#autocomplete-results').getByText("Customer Auto 1").click();
+        await this.dropOff.fill(dropOff);
+        await this.page.getByText(dropOff).click();
+
+        await this.customerName.click;
+        await this.customerName.fill(customerAuto);
+        await this.page.getByText(customerAuto).click();
+
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
         await this.page.waitForTimeout(2000);

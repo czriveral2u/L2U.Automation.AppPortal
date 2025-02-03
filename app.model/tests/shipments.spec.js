@@ -828,7 +828,10 @@ test.describe("Shipment Tests", () => {
 
         await shipment.goToShipmentPage();
         await shipment.creationOfShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         //Delete
@@ -847,7 +850,10 @@ test.describe("Shipment Tests", () => {
 
         //1st shipment creation
         await shipment.creationOfShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         //2nd shipment creation
@@ -867,7 +873,10 @@ test.describe("Shipment Tests", () => {
 
         //Creation of Shipment
         await shipment.creationOfShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         //ReAssigned
@@ -890,7 +899,10 @@ test.describe("Shipment Tests", () => {
 
         //Creation of Shipments
         await shipment.creationOfShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await shipment.creationOfShipment(
@@ -914,7 +926,10 @@ test.describe("Shipment Tests", () => {
 
         //Creation of Shipments
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         //Change Status
@@ -938,7 +953,10 @@ test.describe("Shipment Tests", () => {
 
         //Creation of Shipments
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await shipment.creationOfAssignedShipment(
@@ -964,11 +982,17 @@ test.describe("Shipment Tests", () => {
 
         //Creation of Shipments
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await action.reloadPage();//reload page
