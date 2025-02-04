@@ -5,12 +5,7 @@
         "sourceRef": "STOPAUTOMATION",
         "teamMemberAssigned": "Automation Stop Member",
         "teamMemberUnassigned": "Unassigned",
-        "customerManual": "Manual Customer",
         "customerAuto": "Customer Auto 1",
-        "destination": "Surry Hills Library , Crown",
-        "destinationDisplay": "405 Crown St, Surry Hills NSW 2010, Australia",
-        "phone": "+61423456789",
-        "email": "test@gmail.com",
         "quantity": "10",
         "volume": "20",
         "weight": "30",
@@ -26,10 +21,8 @@
         "stopTypePickUp": "Pick Up",
         "stopTypeDrop": "Drop",
 
-        "newCustomerManual": "New Customer",
-        "newDestination": "Double Bay Beach , Beach",
-        "newPhone": "+61444455566",
-        "newEmail": "newtest@gmail.com",
+        
+        "newCustomerAuto": "Customer Auto 2",
 
         "newQuantity": "100",
         "newVolume": "100",

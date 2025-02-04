@@ -7,6 +7,7 @@ class CommonAction {
         this.page = page;
         this.menuBarButton = page.getByRole('button', { name: 'view_list' });
         this.closeButton = page.getByRole('button', { name: 'close' });
+        this.downloadButton = page.locator('xpath=//*[@class=\"elementor-button-text\"]');
     }
 
     // Method to navigate to App Portal
@@ -94,16 +95,22 @@ class CommonAction {
     }
 
     // Method to verify the URL of the new tab
-    async verifyNewTabURL(page2, expectedURLPart) {
-        const newTabURL = await page2.url();
+    async verifyNewTabURL(page, expectedURLPart) {
+        const newTabURL = await page.url();
         console.log('New tab URL:', newTabURL);
         expect(newTabURL).toContain(expectedURLPart);
     }
 
     // Method to wait for a popup (new tab)
     async waitForPopup(timeout = 60000) {
-        const page2Promise = this.page.waitForEvent('popup', { timeout });
-        return page2Promise;
+        const pagePromise = this.page.waitForEvent('popup', { timeout });
+        return pagePromise;
+    }
+
+      // Method to wait for a popup (new tab)
+      async waitForPopupAnother(page, timeout = 60000) {
+        const pagePromise = page.waitForEvent('popup', { timeout });
+        return pagePromise;
     }
 
     // Method to get the new tab reference after waiting for a popup
@@ -167,6 +174,13 @@ class CommonAction {
     // Method to delete a file
     async deleteFile(filePath) {
         fs.unlinkSync(filePath);
+    }
+
+    async downloadPDF(value) {       
+        const downloadPromise = this.page.waitForEvent('download');
+        await this.downloadButton.click(); // Click export button
+        const download = await downloadPromise;
+        await download.saveAs(value);
     }
 }
 

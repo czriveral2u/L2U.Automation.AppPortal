@@ -27,11 +27,8 @@ test.describe("Stops Tests", () => {
       await stop.fillUpSourceReference(
         stopData.stopDetails.sourceRef
       ); // input source ref
-      await stop.fillUpCustomerDetails(
-        stopData.stopDetails.customerManual, 
-        stopData.stopDetails.destination, 
-        stopData.stopDetails.phone, 
-        stopData.stopDetails.email
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.fillUpLoadDetails(
         stopData.stopDetails.quantity, 
@@ -60,11 +57,8 @@ test.describe("Stops Tests", () => {
       await stop.fillUpSourceReference(
         stopData.stopDetails.sourceRef
       ); // input source ref
-      await stop.fillUpCustomerDetails(
-        stopData.stopDetails.customerManual, 
-        stopData.stopDetails.destination, 
-        stopData.stopDetails.phone, 
-        stopData.stopDetails.email
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.fillUpLoadDetails(
         stopData.stopDetails.quantity, 
@@ -95,11 +89,8 @@ test.describe("Stops Tests", () => {
       await stop.fillUpSourceReference(
         stopData.stopDetails.sourceRef
       ); // input source ref
-      await stop.fillUpCustomerDetails(
-        stopData.stopDetails.customerManual, 
-        stopData.stopDetails.destination, 
-        stopData.stopDetails.phone, 
-        stopData.stopDetails.email
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.fillUpLoadDetails(
         stopData.stopDetails.quantity, 
@@ -129,11 +120,8 @@ test.describe("Stops Tests", () => {
       await stop.fillUpSourceReference(
         stopData.stopDetails.sourceRef
       ); // input source ref
-      await stop.fillUpCustomerDetails(
-        stopData.stopDetails.customerManual, 
-        stopData.stopDetails.destination, 
-        stopData.stopDetails.phone, 
-        stopData.stopDetails.email
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.fillUpLoadDetails(
         stopData.stopDetails.quantity, 
@@ -164,11 +152,8 @@ test.describe("Stops Tests", () => {
       await stop.fillUpSourceReference(
         stopData.stopDetails.sourceRef
       ); // input source ref
-      await stop.fillUpCustomerDetails(
-        stopData.stopDetails.customerManual, 
-        stopData.stopDetails.destination, 
-        stopData.stopDetails.phone, 
-        stopData.stopDetails.email
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.fillUpLoadDetails(
         stopData.stopDetails.quantity, 
@@ -394,22 +379,16 @@ test.describe("Stops Tests", () => {
       await stop.fillUpSourceReference(
         stopData.stopDetails.sourceRef
       ); // input source ref
-      await stop.fillUpCustomerDetails(
-        stopData.stopDetails.customerManual, 
-        stopData.stopDetails.destination, 
-        stopData.stopDetails.phone, 
-        stopData.stopDetails.email
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopDetails.customerAuto
       ); //input customer details
       await stop.createStop(); //click create button
 
       //Update Stop Details
       await stop.selectSourceReferenceView();
       await stop.editStop(stopData.stopDetails.sourceRef);
-      await stop.fillUpCustomerDetails(
-        stopData.stopDetails.newCustomerManual, 
-        stopData.stopDetails.newDestination, 
-        stopData.stopDetails.newPhone, 
-        stopData.stopDetails.newEmail
+      await stop.fillUpAutoCustomerDetails(
+        stopData.stopDetails.newCustomerAuto
       ); //input customer details
       await stop.updateStop(); //click update button      
       await action.verifySuccessMessage('Successfully updated a stop');      

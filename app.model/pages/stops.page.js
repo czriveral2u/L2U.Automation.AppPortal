@@ -226,7 +226,7 @@ class StopsPage {
 
     async changeStatusStop(value) { 
         await this.page.getByRole('row', { name: value +' avatar' }).getByRole('cell', { name: 'Pending Pending Enroute' }).locator('span').last().click();
-        await this.page.getByText('Enroute').first().click();
+        await this.page.getByText('Complete').first().click();
     }
 
     async creationOfStop(source) {

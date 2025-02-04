@@ -266,11 +266,8 @@ test.describe("Stop Details Tests", () => {
             await stop.fillUpSourceReference(
               stopData.stopDetails.sourceRef
             ); // input source ref
-            await stop.fillUpCustomerDetails(
-              stopData.stopDetails.customerManual, 
-              stopData.stopDetails.destination, 
-              stopData.stopDetails.phone, 
-              stopData.stopDetails.email
+            await stop.fillUpAutoCustomerDetails(
+              stopData.stopDetails.customerAuto
             ); //input customer details
             await stop.fillUpLoadDetails(
               stopData.stopDetails.quantity, 
@@ -313,10 +310,7 @@ test.describe("Stop Details Tests", () => {
             
             await action2.checkBodyValue(stopData.stopDetails.teamRegion); //Verify Team Region
             await action2.checkBodyValue(stopData.stopDetails.teamMemberAssigned); //Verify Team Member
-            await action2.checkBodyValue(stopData.stopDetails.customerManual); //Verify Customer Name
-            await action2.checkBodyValue(stopData.stopDetails.destinationDisplay); //Verify Destination
-            await action2.checkBodyValue(stopData.stopDetails.phone); //Verify Phone
-            await action2.checkBodyValue(stopData.stopDetails.email); //Verify Email
+            await action2.checkBodyValue(stopData.stopDetails.customerAuto); //Verify Customer Name
 
             await action2.checkBodyValue(stopData.stopDetails.quantity + ' pcs'); //Verify Quantity
             await action2.checkBodyValue(stopData.stopDetails.volume + ' l'); //Verify Volume
@@ -336,4 +330,84 @@ test.describe("Stop Details Tests", () => {
             await stop.selectAll();
             await stop.bulkDelete();
           });
+
+          test('Downloading of Labels', async ({ page }) => {
+            const stop = new StopPage(page);
+            const action = new CommonAction(page);
+
+            await stop.goToStopPage();
+            await stop.creationOfStopAssigned(
+                stopData.stopDetails.sourceRef
+            );
+
+            await stop.selectSourceReferenceView();  // Switch to the source reference view
+            const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+            await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+            const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+      
+            // Verify that the new tab is the correct page
+            console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+            await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+
+            //Initialize newpage
+            const stopDetails = await action.waitForNewTabAndCreatePage(page2, StopDetailsPage, 60000);
+            const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+            //Download labesl
+            const page3Promise = action.waitForPopupAnother(page2); // Set up the listener for the popup event
+            await stopDetails.clickDownloadLabels(); // Trigger the popup (new tab)
+            const page3 = await action.getNewTabReference(page3Promise);
+
+            // Verify that the new tab is the correct page
+            console.log("Popup opened:", page3.url()); // Optional log for the new tab URL
+            await action.verifyNewTabURL(page3, 'blob:https://app-test.locate2u.com/');  // Verify correct URL in the new tab
+
+            //cleanUp
+            await action.switchBackTab(page);
+            await stop.selectAll();
+            await stop.bulkDelete();
+        });
+
+        test('Downloading of Proof of Collection PDF', async ({ page }) => {
+            const stop = new StopPage(page);
+            const action = new CommonAction(page);
+            const filePath = data.downloadStopsPath;
+
+            await stop.goToStopPage();
+            await stop.creationOfStopAssigned(
+                stopData.stopDetails.sourceRef
+            );
+
+            await stop.selectSourceReferenceView();  // Switch to the source reference view
+            await stop.changeStatusStop(
+                stopData.stopDetails.sourceRef
+              );
+            const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+            await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+            const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+      
+            // Verify that the new tab is the correct page
+            console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+            await action.verifyNewTabURL(page2, '/stops/details/');  // Verify correct URL in the new tab
+
+            //Initialize newpage
+            const stopDetails = await action.waitForNewTabAndCreatePage(page2, StopDetailsPage, 60000);
+            const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+            //Download labesl
+            const page3Promise = action.waitForPopupAnother(page2); // Set up the listener for the popup event
+            await stopDetails.clickDownloadPOD(); // Trigger the popup (new tab)
+            const page3 = await action.getNewTabReference(page3Promise);
+
+            // Verify that the new tab is the correct page
+            console.log("Popup opened:", page3.url()); // Optional log for the new tab URL
+            await action.verifyNewTabURL(page3, 'blob:https://app-test.locate2u.com/');  // Verify correct URL in the new tab
+
+            //await action2.downloadPDF(filePath);
+
+            //cleanUp
+            await action.switchBackTab(page);
+            await stop.selectAll();
+            await stop.bulkDelete();
+        });
 });

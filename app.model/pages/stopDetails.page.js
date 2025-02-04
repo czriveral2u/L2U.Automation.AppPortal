@@ -28,7 +28,8 @@ class StopsDetailsPage {
         this.editButton = page.getByRole('button', { name: 'edit', exact: true });
         this.deleteButton = page.getByRole('button', { name: 'delete' });
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
-        
+        this.downloadLabelsButton = page.getByRole('button', { name: 'Download Labels' })
+        this.downloadPODButton = page.getByRole('button', { name: 'Download Proof Of Delivery PDF' })
         //getByText
     }
 
@@ -131,6 +132,14 @@ class StopsDetailsPage {
     async clickDeleteService() {
         await this.deleteButton.click();
         await this.confirmButton.click();
+    }
+
+    async clickDownloadLabels() {
+        await this.downloadLabelsButton.click();
+    }
+
+    async clickDownloadPOD() {
+        await this.downloadPODButton.click();
     }
 
 }
