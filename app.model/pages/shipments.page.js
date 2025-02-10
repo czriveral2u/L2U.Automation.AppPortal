@@ -88,7 +88,14 @@ class ShipmentsPage {
         await this.customerEmail.fill(email);
     }
 
-    async fillUpAutoCustomerDetails(pickup, dropOff, customerAuto) {
+    async fillUpAutoCustomerDetails(name) {
+        await this.customerName.click();
+        await this.customerName.fill(name);
+        await this.page.locator('#autocomplete-results').getByText(name).click();
+
+    }
+
+    async fillUpAddress(pickup, dropOff) {
         await this.pickup.click();
         await this.pickup.fill(pickup);
         await this.page.getByText(pickup).click();
@@ -96,12 +103,8 @@ class ShipmentsPage {
         await this.dropOff.click();
         await this.dropOff.fill(dropOff);
         await this.page.getByText(dropOff).click();
-
-        await this.customerName.click;
-        await this.customerName.fill(customerAuto);
-        await this.page.getByText(customerAuto).click();
-
     }
+
 
     async fillUpLoadDetails(quantity, volume, weight, length, width, height) {
         await this.loadQuantity.fill(quantity);
@@ -209,7 +212,7 @@ class ShipmentsPage {
         }
     }
 
-    async creationOfShipment(source, pickup, dropOff, customerAuto) {
+    async creationOfShipment(source, pickup, dropOff) {
         await this.addShipmentButton.click();
         //sourceRef
         await this.sourceReference.fill(source);
@@ -222,23 +225,26 @@ class ShipmentsPage {
         await this.dropOff.fill(dropOff);
         await this.page.getByText(dropOff).click();
 
-        await this.customerName.click;
-        await this.customerName.fill(customerAuto);
-        await this.page.getByText(customerAuto).click();
+        await this.customerName.click();
+        await this.customerName.fill("Customer Auto 1");
+        await this.page.locator('#autocomplete-results').getByText("Customer Auto 1").click();
 
+        await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
         await this.page.waitForTimeout(2000);
     }
 
 
-    async creationOfAssignedShipment(source, pickup, dropOff, customerAuto) {
+    async creationOfAssignedShipment(source, pickup, dropOff) {
+
         await this.addShipmentButton.click();
-        //Assign Team Member
-        await this.teamMemberField.click();
-        await this.page.getByRole('option', { name: "Automation Shipment Member" }).click();
         //sourceRef
         await this.sourceReference.fill(source);
+        //TeamMember
+        await this.teamMemberField.click();
+        await this.page.getByRole('option', { name: "Automation Shipment Member" }).click();
         //Customer
+
         await this.pickup.click();
         await this.pickup.fill(pickup);
         await this.page.getByText(pickup).click();
@@ -247,13 +253,14 @@ class ShipmentsPage {
         await this.dropOff.fill(dropOff);
         await this.page.getByText(dropOff).click();
 
-        await this.customerName.click;
-        await this.customerName.fill(customerAuto);
-        await this.page.getByText(customerAuto).click();
+        await this.customerName.click();
+        await this.customerName.fill("Customer Auto 1");
+        await this.page.locator('#autocomplete-results').getByText("Customer Auto 1").click();
 
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
         await this.page.waitForTimeout(2000);
+
     }
 
 
