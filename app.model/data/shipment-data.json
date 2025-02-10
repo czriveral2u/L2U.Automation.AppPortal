@@ -46,8 +46,16 @@
         "chargeAmount": "1000",
         "costDescription": "Cost 1",
         "costAmount": "1000",
+        "itemBarcode": "12345",
+        "itemDescription": "Item 1",
+        "servicePackage": "Cleaning",
+        "serviceDescription": "Service 1",
+        "serviceQuantity": "10",
+        "newItemBarcode": "56789",
+        "newItemDescription": "New Item 1",
         "newChargeAmount": "2000",
         "newCostDescription": "Cost 2",
-        "newCostAmount": "2000"
+        "newCostAmount": "2000",
+        "notes": "Shipped from L2U Company. Stop ID:123AUTO"
     }
 }

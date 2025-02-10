@@ -125,5 +125,190 @@ test.describe("Shipment Details Tests", () => {
         await shipment.bulkDelete(); // Bulk delete the shipments for cleanup
     });
 
+    test('Add Shipment Notes', async ({ page }) => {
+        const shipment = new ShipmentsPage(page); // Use ShipmentsPage
+        const action = new CommonAction(page);
+
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.selectSourceReferenceView();  // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
+
+        //Initialize newpage
+        const shipmentDetails = await action.waitForNewTabAndCreatePage(page2, ShipmentDetailsPage, 60000);
+        const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+        //ADD Notes value
+        await shipmentDetails.clickAddNote();
+        await shipmentDetails.fillUpNote(
+            shipmentData.shipmentDetailsPage.notes
+        );
+        await action2.verifySuccessMessage('Successfully added note.');
+        await action2.checkBodyValue(shipmentData.shipmentDetailsPage.notes);
+
+        //cleanUp
+        await action.switchBackTab(page);
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
+
+    test('Adding, Updating and Deleting of Item', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.selectSourceReferenceView();  // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
+
+        //Initialize newpage
+        const shipmentDetails = await action.waitForNewTabAndCreatePage(page2, ShipmentDetailsPage, 60000);
+        const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+        //ADD Item value
+        await shipmentDetails.clickAddItem();
+        await shipmentDetails.fillUpItemValue(
+            shipmentData.shipmentDetailsPage.itemBarcode,
+            shipmentData.shipmentDetailsPage.itemDescription
+        );
+        await action2.verifySuccessMessage('Item added!')
+        await action2.checkRowValue(shipmentData.shipmentDetailsPage.itemBarcode);
+        await action2.checkRowValue(shipmentData.shipmentDetailsPage.itemDescription);
+
+        //EDIT Item value
+        await shipmentDetails.clickEditItem();
+        await shipmentDetails.editItemValue(
+            shipmentData.shipmentDetailsPage.newItemBarcode,
+            shipmentData.shipmentDetailsPage.newItemDescription,
+        );
+        await action2.verifySuccessMessage('Item updated!')
+        await action2.checkRowValue(shipmentData.shipmentDetailsPage.newItemBarcode);
+        await action2.checkRowValue(shipmentData.shipmentDetailsPage.newItemDescription);
+
+        //DELETE Item value
+        await shipmentDetails.clickDeleteItem();
+        await action2.verifySuccessMessage('Item is deleted!')
+        await action2.checkRowValueNotVisible(shipmentData.shipmentDetailsPage.newItemBarcode);
+
+        //cleanUp
+        await action.switchBackTab(page);
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
+
+    test('Downloading of Labels', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.selectSourceReferenceView();  // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
+
+        //Initialize newpage
+        const shipmentDetails = await action.waitForNewTabAndCreatePage(page2, ShipmentDetailsPage, 60000);
+        const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+        //Download label
+        const page3Promise = action.waitForPopupAnother(page2); // Set up the listener for the popup event
+        await shipmentDetails.clickDownloadLabels(); // Trigger the popup (new tab)
+        const page3 = await action.getNewTabReference(page3Promise);
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page3.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page3, 'blob:https://app-test.locate2u.com/');  // Verify correct URL in the new tab
+
+        //cleanUp
+        await action.switchBackTab(page);
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
+
+    test('Downloading of Proof of Collection PDF', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.selectSourceReferenceView();  // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
+
+        //Initialize newpage
+        const shipmentDetails = await action.waitForNewTabAndCreatePage(page2, ShipmentDetailsPage, 60000);
+        const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+        //ADD Notes value
+        await shipmentDetails.clickAddNote();
+        await shipmentDetails.fillUpNote(
+            shipmentData.shipmentDetailsPage.notes
+        );
+        await action2.verifySuccessMessage('Successfully added note.');
+        await action2.checkBodyValue(stopData.stopDetailsPage.notes);
+
+        //Update status to Complete
+        await shipment.changeStatusShipment(
+        );
+
+        //Download POD
+        const page3Promise = action.waitForPopupAnother(page2); // Set up the listener for the popup event
+        await shipmentDetails.clickDownloadPOD(); // Trigger the popup (new tab)
+        const page3 = await action.getNewTabReference(page3Promise);
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page3.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page3, 'blob:https://app-test.locate2u.com/');  // Verify correct URL in the new tab
+
+        //await action2.downloadPDF(filePath);
+
+        //cleanUp
+        await action.switchBackTab(page);
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
+
 
 });

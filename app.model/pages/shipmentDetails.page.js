@@ -11,6 +11,12 @@ class ShipmentDetailsPage {
         //getByLabel
         this.descriptionField = page.getByLabel('Description');
         this.amountField = page.getByLabel('Amount');
+        this.noteField = page.getByLabel('', { exact: true });
+        this.barcodeField = page.getByLabel('Barcode');
+        this.serviceField = page.getByLabel('Service');
+        this.installationTimeField = page.getByLabel('Installation Time In Minutes');
+        this.serviceDescriptionField = page.getByLabel('Alternative Description /');
+        this.quantityField = page.getByLabel('Quantity');
         //getByRole
         this.addChargeButton = page.getByRole('button', { name: 'Add Charge' });
         this.addCostButton = page.getByRole('button', { name: 'Add Cost' });
@@ -18,6 +24,10 @@ class ShipmentDetailsPage {
         this.editButton = page.getByRole('button', { name: 'edit', exact: true })
         this.deleteButton = page.getByRole('button', { name: 'delete' });
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
+        this.addNoteButton = page.getByRole('button', { name: 'Add note' });
+        this.addItemButton = page.getByRole('button', { name: 'Add Item' });
+        this.downloadLabelsButton = page.getByRole('button', { name: 'Download Labels' })
+        this.downloadPODButton = page.getByRole('button', { name: 'Download Proof Of Delivery PDF' })
 
         //getByText
     }
@@ -56,6 +66,40 @@ class ShipmentDetailsPage {
         await this.addCostButton.click();
     }
 
+    async clickAddNote() {
+        await this.addNoteButton.click();
+    }
+
+    async clickAddItem() {
+        await this.addItemButton.click();
+    }
+
+    async fillUpNote(note) {
+        await this.noteField.fill(note);
+        await this.saveButton.click();
+    }
+
+    async fillUpItemValue(barcode, description) {
+        await this.barcodeField.fill(barcode);
+        await this.descriptionField.fill(description);
+        await this.saveButton.click();
+    }
+
+    async editItemValue(barcode, description) {
+        await this.barcodeField.fill(barcode);
+        await this.descriptionField.fill(description);
+        await this.saveButton.click();
+    }
+
+    async clickEditItem() {
+        await this.editButton.click();
+    }
+
+    async clickDeleteItem() {
+        await this.deleteButton.click();
+        await this.confirmButton.click();
+    }
+
     async fillUpCostValue(description, amount) {
         await this.descriptionField.fill(description);
         await this.amountField.fill(amount);
@@ -81,6 +125,15 @@ class ShipmentDetailsPage {
         await this.deleteButton.click();
         await this.confirmButton.click();
     }
+
+    async clickDownloadLabels() {
+        await this.downloadLabelsButton.click();
+    }
+
+    async clickDownloadPOD() {
+        await this.downloadPODButton.click();
+    }
+
 }
 
 module.exports = ShipmentDetailsPage;  // Use `module.exports` for CommonJS  
