@@ -82,7 +82,7 @@ class StopsPage {
         await this.sourceReference.fill(value);
     }
 
-    async fillUpCustomerDetails(name, address, phone, email, label) {
+    async fillUpCustomerDetails(name, address, phone, email) {
         await this.customerName.fill(name);
         await this.destination.click();
         await this.destination.fill(address);

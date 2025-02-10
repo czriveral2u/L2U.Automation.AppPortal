@@ -176,12 +176,17 @@ class CommonAction {
         fs.unlinkSync(filePath);
     }
 
+    async getRandomEmail() {
+        return Math.random().toString(36).substring(2,10) + '@gmail.com';
+    }
+
     async downloadPDF(value) {       
         const downloadPromise = this.page.waitForEvent('download');
         await this.downloadButton.click(); // Click export button
         const download = await downloadPromise;
         await download.saveAs(value);
     }
+    
 }
 
 module.exports = CommonAction;  // Use `module.exports` for CommonJS

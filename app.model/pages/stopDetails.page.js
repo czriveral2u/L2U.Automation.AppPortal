@@ -142,6 +142,9 @@ class StopsDetailsPage {
         await this.downloadPODButton.click();
     }
 
+    async verifyETA() {
+        await expect(this.page.getByTestId('stop-original-eta')).toBeVisible();
+    }
 }
 
 module.exports = StopsDetailsPage;  // Use `module.exports` for CommonJS  

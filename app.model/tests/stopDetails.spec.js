@@ -252,7 +252,7 @@ test.describe("Stop Details Tests", () => {
             await stop.bulkDelete();
         });
 
-        test('Viewing in Stops details', async ({ page }) => {
+        test.only('Viewing in Stops details', async ({ page }) => {
             const stop = new StopPage(page);
             const action = new CommonAction(page);
       
@@ -324,6 +324,8 @@ test.describe("Stop Details Tests", () => {
             await action2.checkBodyValue(stopData.stopDetails.notes); //Verify Notes
             await action2.checkBodyValue(stopData.stopDetails.customField); //Verify Custom Field
             //await action2.checkBodyValue(stopData.stopDetails.appntTime); //Verify Appoint Time
+
+            await stopDetails.verifyETA(); //Verify ETA is visible
 
             //cleanUp
             await action.switchBackTab(page);

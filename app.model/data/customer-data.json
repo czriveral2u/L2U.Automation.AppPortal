@@ -1,0 +1,12 @@
+{
+    "customer": {
+        "firstname": "Automation",
+        "lastname": "Customer",
+        "company": "Automation Company",
+        "abn": "ABN Company",
+        "address": "Surry HillsNSW, Australia",
+        "email": "automationcustomer@gmail.com",
+        "phone": "02123456789",
+        "password": "P@ssw0rd123"
+    }
+}

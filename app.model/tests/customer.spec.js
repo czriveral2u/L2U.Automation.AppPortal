@@ -1,0 +1,70 @@
+const { test, expect } = require('@playwright/test');
+const CommonAction = require('../pages/common.action.js'); 
+const LoginPage = require('../pages/login.page.js');
+const CustomerPage = require('../pages/customer.page.js'); 
+
+const data  = require('../data/test-data.json');
+const customerData  = require('../data/customer-data.json');
+
+test.describe("Customer Tests", () => {
+  test.beforeEach(async ({ page }) => {
+    const loginPage = new LoginPage(page); 
+    const action = new CommonAction(page); 
+
+    await action.navigateToApp(); //Open App Portal
+    await loginPage.login(data.teamOwner.email, data.teamOwner.password); //Login to App portal
+    await action.fixedMenuBar();
+  });
+        test('Creation of Customer profile', async ({ page }) => {
+            const customer = new CustomerPage(page);
+            const action = new CommonAction(page);
+      
+            await customer.openAddCustomer();
+            await customer.inputCustomerDetails(
+                customerData.customer.firstname,
+                customerData.customer.lastname,
+                customerData.customer.company,
+                customerData.customer.abn,
+                customerData.customer.address,
+                customerData.customer.email,
+                customerData.customer.phone,
+            );
+            await customer.clickCreateCustomer(); //click create button
+            await action.verifySuccessMessage('Successfully created customer.');    
+
+            //cleanUp
+            await customer.deleteCustomer(
+              customerData.customer.firstname
+            );
+        });
+
+        test('Creation of Customer profile with login account', async ({ page }) => {
+          const customer = new CustomerPage(page);
+          const action = new CommonAction(page);
+    
+          let randomEmail = await action.getRandomEmail();
+          
+          await customer.openAddCustomer();
+          await customer.inputCustomerDetails(
+              customerData.customer.firstname,
+              customerData.customer.lastname,
+              customerData.customer.company,
+              customerData.customer.abn,
+              customerData.customer.address,
+              randomEmail.toString(),
+              customerData.customer.phone,
+          );
+          await customer.selectCreateWithAccount();
+          await customer.inputPassword(
+            customerData.customer.password,
+          );
+          await customer.clickCreateCustomer(); //click create button
+          await customer.clickConfirmButton(); //click create button
+          await action.verifySuccessMessage('Successfully created customer.');    
+
+          //cleanUp
+          await customer.deleteCustomer(
+            customerData.customer.firstname
+          );
+      });
+});
