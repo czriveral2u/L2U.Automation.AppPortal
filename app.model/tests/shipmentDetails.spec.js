@@ -24,7 +24,9 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.goToShipmentPage();
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
         );
 
         await shipment.selectSourceReferenceView(); // Switch to the source reference view
@@ -76,7 +78,9 @@ test.describe("Shipment Details Tests", () => {
         // Navigate to the shipment page and create a new assigned shipment
         await shipment.goToShipmentPage();
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
         );
 
         await shipment.selectSourceReferenceView(); // Switch to the source reference view

@@ -22,12 +22,13 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerManual,
-            shipmentData.shipmentDetails.phone,
-            shipmentData.shipmentDetails.email
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails( // Fill up load details
             shipmentData.shipmentDetails.quantity,
@@ -53,12 +54,13 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerManual,
-            shipmentData.shipmentDetails.phone,
-            shipmentData.shipmentDetails.email
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails( // Fill up load details
             shipmentData.shipmentDetails.quantity,
@@ -85,12 +87,13 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerManual,
-            shipmentData.shipmentDetails.phone,
-            shipmentData.shipmentDetails.email
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails( // Fill up load details
             shipmentData.shipmentDetails.quantity,
@@ -116,12 +119,13 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerManual,
-            shipmentData.shipmentDetails.phone,
-            shipmentData.shipmentDetails.email
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails( // Fill up load details
             shipmentData.shipmentDetails.quantity,
@@ -149,9 +153,12 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
             shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails( // Fill up load details
@@ -178,12 +185,13 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerManual,
-            shipmentData.shipmentDetails.phone,
-            shipmentData.shipmentDetails.email
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails( // Fill up load details
             shipmentData.shipmentDetails.quantity,
@@ -208,12 +216,13 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerManual,
-            shipmentData.shipmentDetails.phone,
-            shipmentData.shipmentDetails.email
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails( // Fill up load details
             shipmentData.shipmentDetails.quantity,
@@ -241,12 +250,13 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerManual,
-            shipmentData.shipmentDetails.phone,
-            shipmentData.shipmentDetails.email
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails( // Fill up load details
             shipmentData.shipmentDetails.quantity,
@@ -274,9 +284,12 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // input source ref
-        await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
             shipmentData.shipmentDetails.customerAuto
         );
         await shipment.tickSelectDate();
@@ -302,9 +315,12 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // input source ref
-        await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
             shipmentData.shipmentDetails.customerAuto
         );
         let futureDate = await action.getFutureDate(); //get future date
@@ -332,9 +348,12 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails( // Input auto fill customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
             shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails( // Fill up load details
@@ -366,11 +385,15 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails(
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
             shipmentData.shipmentDetails.customerAuto
         );
+
         await shipment.fillUpLoadDetails(
             shipmentData.shipmentDetails.quantity,
             shipmentData.shipmentDetails.volume,
@@ -411,9 +434,12 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails(
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
             shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails(
@@ -456,9 +482,12 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails(
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
             shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails(
@@ -499,9 +528,12 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails(
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
             shipmentData.shipmentDetails.customerAuto
         );
         await shipment.fillUpLoadDetails(
@@ -541,12 +573,13 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerManual,
-            shipmentData.shipmentDetails.phone,
-            shipmentData.shipmentDetails.email
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await shipment.createShipment();
@@ -554,13 +587,11 @@ test.describe("Shipment Tests", () => {
         //Update Shipment Contact Details
         await shipment.selectSourceReferenceView();
         await shipment.editShipment(shipmentData.shipmentDetails.sourceRef);
-        await shipment.fillUpCustomerDetails(
-            shipmentData.shipmentDetails.newPickup,
-            shipmentData.shipmentDetails.newDropoff,
-            shipmentData.shipmentDetails.newCustomerManual,
-            shipmentData.shipmentDetails.newPhone,
-            shipmentData.shipmentDetails.newEmail
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.newCustomer
         );
+
         await shipment.updateShipment();
         await action.verifySuccessMessage('Shipment updated');
 
@@ -576,10 +607,13 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await shipment.fillUpLoadDetails( // Fill up load details
@@ -620,10 +654,13 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await shipment.fillUpNotes(
@@ -676,10 +713,13 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await shipment.createShipment();
@@ -706,12 +746,14 @@ test.describe("Shipment Tests", () => {
         await shipment.openAddShipments(); // Open Shipments page
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto,
+            shipmentData.shipmentDetails.dropOff
         );
 
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
+        );
         await shipment.createShipment();
 
         //Update Shipment Assignee
@@ -737,10 +779,13 @@ test.describe("Shipment Tests", () => {
         await shipment.selectTeamRegion(shipmentData.shipmentDetails.teamRegion); // Select a driver
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); //Select TR
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await shipment.createShipment();
@@ -767,10 +812,13 @@ test.describe("Shipment Tests", () => {
         await shipment.selectTeamRegion(shipmentData.shipmentDetails.teamRegion); // Select a driver
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); //Select TR
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.selectDropoffOptions();
         await shipment.selectTime(shipmentData.shipmentDetails.ApptTime);
@@ -799,10 +847,13 @@ test.describe("Shipment Tests", () => {
         await shipment.selectTeamRegion(shipmentData.shipmentDetails.teamRegion); // Select a driver
         await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); //Select TR
         await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
-        await shipment.fillUpAutoCustomerDetails( // Fill up customer details
+        await shipment.fillUpAddress(
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
         );
         await shipment.selectPickupOptions();
         await shipment.selectTime(shipmentData.shipmentDetails.ApptTime);
@@ -830,8 +881,7 @@ test.describe("Shipment Tests", () => {
         await shipment.creationOfShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto
+            shipmentData.shipmentDetails.dropOff
         );
 
         //Delete
@@ -852,13 +902,14 @@ test.describe("Shipment Tests", () => {
         await shipment.creationOfShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto
+            shipmentData.shipmentDetails.dropOff
         );
 
         //2nd shipment creation
         await shipment.creationOfShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
         );
         await shipment.selectAll();
         await shipment.bulkDelete();
@@ -875,8 +926,7 @@ test.describe("Shipment Tests", () => {
         await shipment.creationOfShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto
+            shipmentData.shipmentDetails.dropOff
         );
 
         //ReAssigned
@@ -901,13 +951,15 @@ test.describe("Shipment Tests", () => {
         await shipment.creationOfShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto
+            shipmentData.shipmentDetails.dropOff
         );
 
         await shipment.creationOfShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
         );
+
         await shipment.selectAll();
         await shipment.bulkAssign();
         await action.verifySuccessMessage('have been assigned to');
@@ -928,8 +980,7 @@ test.describe("Shipment Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto
+            shipmentData.shipmentDetails.dropOff
         );
 
         //Change Status
@@ -955,12 +1006,13 @@ test.describe("Shipment Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto
+            shipmentData.shipmentDetails.dropOff
         );
 
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
         );
 
         await shipment.selectAll();
@@ -984,15 +1036,13 @@ test.describe("Shipment Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto
+            shipmentData.shipmentDetails.dropOff
         );
 
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.customerAuto
+            shipmentData.shipmentDetails.dropOff
         );
 
         await action.reloadPage();//reload page
