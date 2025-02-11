@@ -310,5 +310,88 @@ test.describe("Shipment Details Tests", () => {
         await shipment.bulkDelete();
     });
 
+    test.only('Viewing in Shipment details', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        await shipment.openAddShipments(); //Open Shipment form
+        await shipment.selectTeamRegion(
+            shipmentData.shipmentDetails.teamRegion
+        );
+        await shipment.selectTeamMember( //Select a driver
+            shipmentData.shipmentDetails.teamMemberAssigned
+        );
+        await shipment.fillUpSourceReference( //Input source ref
+            shipmentData.shipmentDetails.sourceRef
+        );
+        await shipment.fillUpAddress( //Input PU and DO address
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
+        )
+        await shipment.fillUpAutoCustomerDetails(//Input customer details
+            shipmentData.shipmentDetails.customerAuto
+        );
+        await shipment.fillUpLoadDetails( // Fill up load details
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
+        );
+        await shipment.selectSkill(
+            shipmentData.shipmentDetails.skill
+        );
+        await shipment.fillUpNotes(
+            shipmentData.shipmentDetails.notes
+        );
+        await shipment.fillUpCustomField(
+            shipmentData.shipmentDetails.customField
+        );
+        await shipment.fillUpRun(
+            shipmentData.shipmentDetails.run
+        );
+        // await shipment.selectTime(
+        //     shipmentData.shipmentDetails.ApptTime
+        // ); 
+        await shipment.createShipment();
+
+        await shipment.selectSourceReferenceView();  // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
+
+        //Initialize newpage
+        const shipmentDetails = await action.waitForNewTabAndCreatePage(page2, ShipmentDetailsPage, 60000);
+        const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+
+        await page.waitForTimeout(2000);
+        await action2.checkBodyValue(shipmentData.shipmentDetails.teamRegion); //Verify Team Region
+        await action2.checkBodyValue(shipmentData.shipmentDetails.teamMemberAssigned); //Verify Team Member
+        await action2.checkBodyValue(shipmentData.shipmentDetails.pickup); //Verify PU
+        await action2.checkBodyValue(shipmentData.shipmentDetails.dropOff); //Verify DO
+        await action2.checkBodyValue(shipmentData.shipmentDetails.customerAuto); //Verify Customer Name
+
+        await action2.checkBodyValue(shipmentData.shipmentDetails.quantity + ' pcs'); //Verify Quantity
+        await action2.checkBodyValue(shipmentData.shipmentDetails.volume + ' l'); //Verify Volume
+        await action2.checkBodyValue(shipmentData.shipmentDetails.weight + ' kg'); //Verify Weight
+        await action2.checkBodyValue(shipmentData.shipmentDetails.length + ' cm'); //Verify Length
+        await action2.checkBodyValue(shipmentData.shipmentDetails.width + ' cm'); //Verify Width
+        await action2.checkBodyValue(shipmentData.shipmentDetails.height + ' cm'); //Verify Height
+
+
+        await action2.checkBodyValue(shipmentData.shipmentDetails.skill); //Verify Skill
+        await action2.checkBodyValue(shipmentData.shipmentDetails.notes); //Verify Notes
+        await action2.checkBodyValue(shipmentData.shipmentDetails.customField); //Verify Custom Field
+
+        //cleanUp
+        await action.switchBackTab(page);
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
 
 });
