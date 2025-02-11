@@ -67,4 +67,42 @@ test.describe("Customer Tests", () => {
             customerData.customer.firstname
           );
       });
+
+      test.only('Updating of Customer profile details', async ({ page }) => {
+        const customer = new CustomerPage(page);
+        const action = new CommonAction(page);
+  
+        await customer.openAddCustomer();
+        await customer.inputCustomerDetails(
+            customerData.customer.firstname,
+            customerData.customer.lastname,
+            customerData.customer.company,
+            customerData.customer.abn,
+            customerData.customer.address,
+            customerData.customer.email,
+            customerData.customer.phone,
+        );
+        await customer.clickCreateCustomer(); //click create button
+
+        //EDIT
+        await customer.editCustomer(
+          customerData.customer.firstname
+        );
+        await customer.inputCustomerDetails(
+          customerData.customer.newFirstname,
+          customerData.customer.newLastname,
+          customerData.customer.newCompany,
+          customerData.customer.newAbn,
+          customerData.customer.newAddress,
+          customerData.customer.newEmail,
+          customerData.customer.newPhone,
+        );
+        await customer.clickUpdateCustomer();
+        await action.verifySuccessMessage('Successfully updated customer.');    
+
+        //cleanUp
+        await customer.deleteCustomer(
+          customerData.customer.firstname
+        );
+    });
 });

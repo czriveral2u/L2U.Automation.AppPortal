@@ -7,6 +7,14 @@
         "address": "Surry HillsNSW, Australia",
         "email": "automationcustomer@gmail.com",
         "phone": "02123456789",
-        "password": "P@ssw0rd123"
+        "password": "P@ssw0rd123",
+
+        "newFirstname": "New Automation",
+        "newLastname": "New Customer",
+        "newCompany": "New Automation Company",
+        "newAbn": "New ABN Company",
+        "newAddress": "Double BayNSW, Australia",
+        "newEmail": "newautomationcustomer@gmail.com",
+        "newPhone": "04234565559"
     }
 }

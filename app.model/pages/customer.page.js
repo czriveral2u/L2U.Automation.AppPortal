@@ -9,6 +9,7 @@ class CustomerPage {
         this.customerPageButton = page.getByRole('link', { name: 'contact_page Customers' });
         this.addCustomerButton = page.getByRole('button', { name: 'add' });
         this.createButton = page.getByRole('button', { name: 'Create' });
+        this.updateButton = page.getByRole('button', { name: 'Update' });
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
 
         this.addressField = page.getByLabel('Default Stop Address');
@@ -66,6 +67,16 @@ class CustomerPage {
     async deleteCustomer(value) {  
         await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'delete' }).last().click();
         await this.confirmButton.click();
+    }
+
+    async editCustomer(value) {  
+        await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'Edit' }).last().click();
+    }
+
+    async clickUpdateCustomer() {
+        await this.page.waitForTimeout(500);
+        await this.updateButton.click();
+        await this.page.waitForTimeout(2000);
     }
 }
 
