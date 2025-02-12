@@ -43,5 +43,8 @@
         "name": "Automation Standalone"
     },
     
-    "downloadStopsPath": "downloads/exported_stops.xlsx"
+    "downloadStopsPath": "downloads/exported_stops.xlsx",
+    "downloadShipmentsPath": "downloads/exported_shipments.xlsx",
+    "downloadCustomerPath": "downloads/exported_customer.xlsx",
+    "downloadCustomerTemplatePath": "downloads/exported_customer-template.xlsx"
 }

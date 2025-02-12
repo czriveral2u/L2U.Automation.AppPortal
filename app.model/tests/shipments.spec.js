@@ -1028,7 +1028,7 @@ test.describe("Shipment Tests", () => {
     test('Export Shipments', async ({ page }) => {
         const shipment = new ShipmentsPage(page);
         const action = new CommonAction(page);
-        const filePath = data.downloadStopsPath;
+        const filePath = data.downloadShipmentsPath;
 
         await shipment.goToShipmentPage();
 

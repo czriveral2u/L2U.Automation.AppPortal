@@ -11,6 +11,9 @@ class CustomerPage {
         this.createButton = page.getByRole('button', { name: 'Create' });
         this.updateButton = page.getByRole('button', { name: 'Update' });
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
+        this.exportCustomerButton = page.getByRole('button', { name: 'get_app' });
+
+        this.downloadTemplateButton = page.getByText('Download Template');
 
         this.addressField = page.getByLabel('Default Stop Address');
 
@@ -77,6 +80,24 @@ class CustomerPage {
         await this.page.waitForTimeout(500);
         await this.updateButton.click();
         await this.page.waitForTimeout(2000);
+    }
+
+    async goToCustomerPage() {
+        await this.customerPageButton.click();
+    }
+
+    async exportCustomer(value) {
+        const downloadPromise = this.page.waitForEvent('download');
+        await this.exportCustomerButton.click(); // Click export button
+        const download = await downloadPromise;
+        await download.saveAs(value);
+    }
+
+    async downloadCustomerTemplate(value) {
+        const downloadPromise = this.page.waitForEvent('download');
+        await this.downloadTemplateButton.click(); // Click export button
+        const download = await downloadPromise;
+        await download.saveAs(value);
     }
 }
 

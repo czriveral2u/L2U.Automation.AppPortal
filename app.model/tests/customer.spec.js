@@ -68,7 +68,7 @@ test.describe("Customer Tests", () => {
           );
       });
 
-      test.only('Updating of Customer profile details', async ({ page }) => {
+      test('Updating of Customer profile details', async ({ page }) => {
         const customer = new CustomerPage(page);
         const action = new CommonAction(page);
   
@@ -104,5 +104,37 @@ test.describe("Customer Tests", () => {
         await customer.deleteCustomer(
           customerData.customer.firstname
         );
+    });
+
+    test('Exporting of Customer', async ({ page }) => {
+      const customer = new CustomerPage(page);
+      const action = new CommonAction(page);
+      const filePath = data.downloadCustomerPath;
+
+      await customer.goToCustomerPage();
+
+      await customer.exportCustomer(filePath); // Call the method
+      
+      // Verify the file exists after export
+      await action.fileExists(filePath);
+  
+      // Clean up by deleting the file after verification
+      await action.deleteFile(filePath);
+    });
+
+    test('Downloading of Customer Template', async ({ page }) => {
+      const customer = new CustomerPage(page);
+      const action = new CommonAction(page);
+      const filePath = data.downloadCustomerTemplatePath;
+
+      await customer.goToCustomerPage();
+
+      await customer.downloadCustomerTemplate(filePath); // Call the method
+      
+      // Verify the file exists after export
+      await action.fileExists(filePath);
+  
+      // Clean up by deleting the file after verification
+      await action.deleteFile(filePath);
     });
 });
