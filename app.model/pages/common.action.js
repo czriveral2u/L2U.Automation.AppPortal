@@ -49,6 +49,14 @@ class CommonAction {
         await expect(this.page.locator('body'), value + ' should be displayed').toContainText(value);
     }
 
+    async checkTextVisible(value) {
+        await expect(this.page.getByText(value), value + ' should be displayed').toBeVisible();
+    }
+
+    async checkTextNotVisible(value) {
+        await expect(this.page.getByText(value), value + ' should not be displayed').toBeHidden();
+    }
+
     // Method to interact with fixed menu bar
     async fixedMenuBar() {
         await this.menuBarButton.click();

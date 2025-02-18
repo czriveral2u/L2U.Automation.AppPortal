@@ -137,4 +137,70 @@ test.describe("Customer Tests", () => {
       // Clean up by deleting the file after verification
       await action.deleteFile(filePath);
     });
+
+    test('Select a Team Region', async ({ page }) => {
+      const customer = new CustomerPage(page);
+      const action = new CommonAction(page);
+
+      await customer.openAddCustomer();
+      await customer.selectTeamRegion(
+        customerData.customer.teamRegion
+      );
+      await customer.inputCustomerDetails(
+          customerData.customer.firstname,
+          customerData.customer.lastname,
+          customerData.customer.company,
+          customerData.customer.abn,
+          customerData.customer.address,
+          customerData.customer.email,
+          customerData.customer.phone,
+      );
+      await customer.clickCreateCustomer();
+      
+      await customer.searchTeamRegion(
+        customerData.customer.teamRegion
+      );
+
+      await action.checkTextVisible(customerData.customer.company);
+      await action.checkTextNotVisible(customerData.customerList.customer1);
+      await action.checkTextNotVisible(customerData.customerList.customer2);
+
+      //cleanUp
+      await customer.deleteCustomer(
+        customerData.customer.firstname
+      );
+    });
+
+    test('Search for a Customer', async ({ page }) => {
+      const customer = new CustomerPage(page);
+      const action = new CommonAction(page);
+
+      await customer.openAddCustomer();
+      await customer.selectTeamRegion(
+        customerData.customer.teamRegion
+      );
+      await customer.inputCustomerDetails(
+          customerData.customer.firstname,
+          customerData.customer.lastname,
+          customerData.customer.company,
+          customerData.customer.abn,
+          customerData.customer.address,
+          customerData.customer.email,
+          customerData.customer.phone,
+      );
+      await customer.clickCreateCustomer();
+      
+      await customer.searchCustomer(
+        customerData.customer.company
+      );
+
+      await action.checkTextVisible(customerData.customer.company);
+      await action.checkTextNotVisible(customerData.customerList.customer1);
+      await action.checkTextNotVisible(customerData.customerList.customer2);
+
+      //cleanUp
+      await customer.deleteCustomer(
+        customerData.customer.firstname
+      );
+    });
 });

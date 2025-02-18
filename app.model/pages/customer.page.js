@@ -16,7 +16,11 @@ class CustomerPage {
         this.downloadTemplateButton = page.getByText('Download Template');
 
         this.addressField = page.getByLabel('Default Stop Address');
+        this.teamRegionSearch = page.getByLabel('Search for option').locator('span').first();
+        this.searchButton = page.getByRole('button', { name: 'search' });
 
+        this.searchField = page.getByPlaceholder('Search');
+      
         this.createAccountCheckbox = page.getByTestId('create-user-account');
         this.setPasswordCheckbox = page.getByTestId('set-password');
         this.firstnameField = page.getByTestId('firstname');
@@ -26,6 +30,7 @@ class CustomerPage {
         this.emailField = page.getByTestId('email');
         this.phoneField = page.getByTestId('phone');
         this.passwordField = page.getByTestId('password');
+        this.teamRegionField = page.getByTestId('team-region').nth(1);
         
     }
 
@@ -46,6 +51,11 @@ class CustomerPage {
         await this.page.getByText(address).click();
         await this.emailField.fill(email);
         await this.phoneField.fill(phone);
+    }
+
+    async selectTeamRegion(value) {
+        await this.teamRegionField.click();
+        await this.page.getByRole('button', { name: value }).click();
     }
 
     async selectCreateWithAccount() {
@@ -99,6 +109,18 @@ class CustomerPage {
         const download = await downloadPromise;
         await download.saveAs(value);
     }
+
+    async searchTeamRegion(value) {
+        await this.teamRegionSearch.click();
+        await this.page.getByText(value).click();
+    }
+
+    async searchCustomer(value) {
+        await this.searchField.click();  
+        await this.searchField.fill(value);
+        await this.searchButton.click();
+    }
+
 }
 
 module.exports = CustomerPage;  // Use `module.exports` for CommonJS  

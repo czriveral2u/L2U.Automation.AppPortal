@@ -15,6 +15,13 @@
         "newAbn": "New ABN Company",
         "newAddress": "Double BayNSW, Australia",
         "newEmail": "newautomationcustomer@gmail.com",
-        "newPhone": "04234565559"
+        "newPhone": "04234565559",
+        
+        "teamRegion": "TR Auto 2"
+    },
+
+    "customerList": {
+        "customer1": "Customer Auto 1",
+        "customer2": "Customer Auto 2"
     }
 }
