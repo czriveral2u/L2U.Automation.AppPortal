@@ -237,12 +237,14 @@ class ShipmentsPage {
 
     async creationOfAssignedShipment(source, pickup, dropOff) {
 
+
         await this.addShipmentButton.click();
         //sourceRef
         await this.sourceReference.fill(source);
         //TeamMember
         await this.teamMemberField.click();
-        await this.page.getByRole('option', { name: "Automation Shipment Member" }).click();
+        await this.page.getByRole('option', { name: "Automation Stop Member" }).click();
+        //await this.page.getByRole('option', { name: teamMemberAssigned }).click();
         //Customer
 
         await this.pickup.click();
