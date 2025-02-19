@@ -15,60 +15,7 @@ test.describe("Customer Tests", () => {
     await loginPage.login(data.teamOwner.email, data.teamOwner.password); //Login to App portal
     await action.fixedMenuBar();
   });
-        test('Creation of Customer profile', async ({ page }) => {
-            const customer = new CustomerPage(page);
-            const action = new CommonAction(page);
-      
-            await customer.openAddCustomer();
-            await customer.inputCustomerDetails(
-                customerData.customer.firstname,
-                customerData.customer.lastname,
-                customerData.customer.company,
-                customerData.customer.abn,
-                customerData.customer.address,
-                customerData.customer.email,
-                customerData.customer.phone,
-            );
-            await customer.clickCreateCustomer(); //click create button
-            await action.verifySuccessMessage('Successfully created customer.');    
-
-            //cleanUp
-            await customer.deleteCustomer(
-              customerData.customer.firstname
-            );
-        });
-
-        test('Creation of Customer profile with login account', async ({ page }) => {
-          const customer = new CustomerPage(page);
-          const action = new CommonAction(page);
-    
-          let randomEmail = await action.getRandomEmail();
-          
-          await customer.openAddCustomer();
-          await customer.inputCustomerDetails(
-              customerData.customer.firstname,
-              customerData.customer.lastname,
-              customerData.customer.company,
-              customerData.customer.abn,
-              customerData.customer.address,
-              randomEmail.toString(),
-              customerData.customer.phone,
-          );
-          await customer.selectCreateWithAccount();
-          await customer.inputPassword(
-            customerData.customer.password,
-          );
-          await customer.clickCreateCustomer(); //click create button
-          await customer.clickConfirmButton(); //click create button
-          await action.verifySuccessMessage('Successfully created customer.');    
-
-          //cleanUp
-          await customer.deleteCustomer(
-            customerData.customer.firstname
-          );
-      });
-
-      test('Updating of Customer profile details', async ({ page }) => {
+      test('Creation of Customer profile', async ({ page }) => {
         const customer = new CustomerPage(page);
         const action = new CommonAction(page);
   
@@ -83,27 +30,97 @@ test.describe("Customer Tests", () => {
             customerData.customer.phone,
         );
         await customer.clickCreateCustomer(); //click create button
-
-        //EDIT
-        await customer.editCustomer(
-          customerData.customer.firstname
-        );
-        await customer.inputCustomerDetails(
-          customerData.customer.newFirstname,
-          customerData.customer.newLastname,
-          customerData.customer.newCompany,
-          customerData.customer.newAbn,
-          customerData.customer.newAddress,
-          customerData.customer.newEmail,
-          customerData.customer.newPhone,
-        );
-        await customer.clickUpdateCustomer();
-        await action.verifySuccessMessage('Successfully updated customer.');    
+        await action.verifySuccessMessage('Successfully created customer.');    
 
         //cleanUp
         await customer.deleteCustomer(
           customerData.customer.firstname
         );
+      });
+
+      test('Creation of Customer profile with login account', async ({ page }) => {
+        const customer = new CustomerPage(page);
+        const action = new CommonAction(page);
+  
+        let randomEmail = await action.getRandomEmail();
+        
+        await customer.openAddCustomer();
+        await customer.inputCustomerDetails(
+            customerData.customer.firstname,
+            customerData.customer.lastname,
+            customerData.customer.company,
+            customerData.customer.abn,
+            customerData.customer.address,
+            randomEmail.toString(),
+            customerData.customer.phone,
+        );
+        await customer.selectCreateWithAccount();
+        await customer.inputPassword(
+          customerData.customer.password,
+        );
+        await customer.clickCreateCustomer(); //click create button
+        await customer.clickConfirmButton(); //click create button
+        await action.verifySuccessMessage('Successfully created customer.');    
+
+        //cleanUp
+        await customer.deleteCustomer(
+          customerData.customer.firstname
+        );
+    });
+
+    test('Updating of Customer profile details', async ({ page }) => {
+      const customer = new CustomerPage(page);
+      const action = new CommonAction(page);
+
+      await customer.openAddCustomer();
+      await customer.inputCustomerDetails(
+          customerData.customer.firstname,
+          customerData.customer.lastname,
+          customerData.customer.company,
+          customerData.customer.abn,
+          customerData.customer.address,
+          customerData.customer.email,
+          customerData.customer.phone,
+      );
+      await customer.clickCreateCustomer(); //click create button
+
+      //EDIT
+      await customer.editCustomer(
+        customerData.customer.firstname
+      );
+      await customer.inputCustomerDetails(
+        customerData.customer.newFirstname,
+        customerData.customer.newLastname,
+        customerData.customer.newCompany,
+        customerData.customer.newAbn,
+        customerData.customer.newAddress,
+        customerData.customer.newEmail,
+        customerData.customer.newPhone,
+      );
+      await customer.clickUpdateCustomer();
+      await action.verifySuccessMessage('Successfully updated customer.');    
+
+      //cleanUp
+      await customer.deleteCustomer(
+        customerData.customer.firstname
+      );
+    });
+
+    test('Importing of Customer', async ({ page }) => {
+      const customer = new CustomerPage(page);
+      const action = new CommonAction(page);
+      const filePath = data.uploadCustomerPath;
+
+      await customer.goToCustomerPage();
+
+      await customer.importCustomer(filePath); // Call the method
+      await action.verifySuccessMessage('The customers have been successfully uploaded');    
+      await action.checkTextVisible(customerData.customer.company);
+
+      //cleanUp
+      await customer.deleteCustomer(
+        customerData.customer.firstname
+      );
     });
 
     test('Exporting of Customer', async ({ page }) => {

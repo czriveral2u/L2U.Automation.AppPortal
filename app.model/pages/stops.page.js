@@ -197,11 +197,13 @@ class StopsPage {
     async bulkDelete() {
         await this.bulkDeleteButton.click();
         await this.confirmButton.click();
+        await this.page.waitForTimeout(500);
     }
 
     async deleteStop(value) {  
         await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'delete' }).last().click();
         await this.confirmButton.click();
+        await this.page.waitForTimeout(500);
     }
 
     async bulkAssign() {

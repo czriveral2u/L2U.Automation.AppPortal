@@ -12,6 +12,7 @@ class CustomerPage {
         this.updateButton = page.getByRole('button', { name: 'Update' });
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
         this.exportCustomerButton = page.getByRole('button', { name: 'get_app' });
+        this.importCustomerButton = page.getByRole('button', { name: 'publish' });
 
         this.downloadTemplateButton = page.getByText('Download Template');
 
@@ -31,6 +32,7 @@ class CustomerPage {
         this.phoneField = page.getByTestId('phone');
         this.passwordField = page.getByTestId('password');
         this.teamRegionField = page.getByTestId('team-region').nth(1);
+        this.uploadButton = page.getByTestId('upload-file');
         
     }
 
@@ -80,6 +82,7 @@ class CustomerPage {
     async deleteCustomer(value) {  
         await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'delete' }).last().click();
         await this.confirmButton.click();
+        await this.page.waitForTimeout(500);
     }
 
     async editCustomer(value) {  
@@ -119,6 +122,11 @@ class CustomerPage {
         await this.searchField.click();  
         await this.searchField.fill(value);
         await this.searchButton.click();
+    }
+
+    async importCustomer(value) {
+        await this.uploadButton.setInputFiles(value);
+        await this.page.waitForTimeout(500);
     }
 
 }

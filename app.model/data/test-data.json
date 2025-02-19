@@ -46,5 +46,7 @@
     "downloadStopsPath": "downloads/exported_stops.xlsx",
     "downloadShipmentsPath": "downloads/exported_shipments.xlsx",
     "downloadCustomerPath": "downloads/exported_customer.xlsx",
-    "downloadCustomerTemplatePath": "downloads/exported_customer-template.xlsx"
+    "downloadCustomerTemplatePath": "downloads/exported_customer-template.xlsx",
+
+    "uploadCustomerPath": "uploads/customer_import.xlsx"
 }
