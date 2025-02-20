@@ -46,6 +46,7 @@ class StopsPage {
         this.timeField = page.getByTestId('time').nth(1);
         this.tripDateCheckBox = page.getByTestId('trip-date-checkbox');
         this.destination = page.getByTestId('address-autocomplete');
+        this.statusFilter = page.getByTestId('stop-status');
 
         this.trackingLink = page.getByText('add_location_alt Create');
         this.bulkChangeStatusButton = page.getByText('Change Status Pending Enroute');
@@ -229,6 +230,11 @@ class StopsPage {
     async changeStatusStop(value) { 
         await this.page.getByRole('row', { name: value +' avatar' }).getByRole('cell', { name: 'Pending Pending Enroute' }).locator('span').last().click();
         await this.page.getByText('Complete').first().click();
+    }
+
+    async filterStatus(value) { 
+        await this.statusFilter.click();
+        await this.page.getByRole('option', { name: value }).click();
     }
 
     async creationOfStop(source) {
