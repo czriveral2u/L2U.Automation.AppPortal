@@ -235,18 +235,15 @@ class ShipmentsPage {
     }
 
 
-    async creationOfAssignedShipment(source, pickup, dropOff) {
-
+    async creationOfAssignedShipment(source, pickup, dropOff, value) {
 
         await this.addShipmentButton.click();
         //sourceRef
         await this.sourceReference.fill(source);
         //TeamMember
         await this.teamMemberField.click();
-        await this.page.getByRole('option', { name: "Automation Stop Member" }).click();
-        //await this.page.getByRole('option', { name: teamMemberAssigned }).click();
-        //Customer
-
+        await this.page.getByRole('option', { name: value }).click();
+        
         await this.pickup.click();
         await this.pickup.fill(pickup);
         await this.page.getByText(pickup).click();

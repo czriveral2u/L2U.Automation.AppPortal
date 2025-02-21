@@ -980,7 +980,8 @@ test.describe("Shipment Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.teamMemberAssigned
         );
 
         //Change Status
@@ -990,9 +991,6 @@ test.describe("Shipment Tests", () => {
         );
         await action.verifySuccessMessage('Shipment status was changed to');
 
-        //delete
-        await shipment.selectAll();
-        await shipment.bulkDelete();
     });
 
 
@@ -1006,13 +1004,15 @@ test.describe("Shipment Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.teamMemberAssigned
         );
 
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.teamMemberAssigned
         );
 
         await shipment.selectAll();
@@ -1036,13 +1036,15 @@ test.describe("Shipment Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.teamMemberAssigned
         );
 
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.teamMemberAssigned
         );
 
         await action.reloadPage();//reload page

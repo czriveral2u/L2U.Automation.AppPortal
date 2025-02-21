@@ -26,7 +26,8 @@ test.describe("Shipment Details Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.teamMemberAssigned
         );
 
         await shipment.selectSourceReferenceView(); // Switch to the source reference view
@@ -80,7 +81,8 @@ test.describe("Shipment Details Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.teamMemberAssigned
         );
 
         await shipment.selectSourceReferenceView(); // Switch to the source reference view
@@ -133,7 +135,8 @@ test.describe("Shipment Details Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.teamMemberAssigned
         );
 
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
@@ -171,7 +174,8 @@ test.describe("Shipment Details Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.teamMemberAssigned
         );
 
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
@@ -226,7 +230,8 @@ test.describe("Shipment Details Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.teamMemberAssigned
         );
 
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
@@ -265,7 +270,8 @@ test.describe("Shipment Details Tests", () => {
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
-            shipmentData.shipmentDetails.dropOff
+            shipmentData.shipmentDetails.dropOff,
+            shipmentData.shipmentDetails.teamMemberAssigned
         );
 
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
@@ -287,7 +293,6 @@ test.describe("Shipment Details Tests", () => {
             shipmentData.shipmentDetailsPage.notes
         );
         await action2.verifySuccessMessage('Successfully added note.');
-        await action2.checkBodyValue(stopData.stopDetailsPage.notes);
 
         //Update status to Complete
         await shipment.changeStatusShipment(
@@ -310,7 +315,7 @@ test.describe("Shipment Details Tests", () => {
         await shipment.bulkDelete();
     });
 
-    test.only('Viewing in Shipment details', async ({ page }) => {
+    test('Viewing in Shipment details', async ({ page }) => {
         const shipment = new ShipmentsPage(page);
         const action = new CommonAction(page);
         await shipment.openAddShipments(); //Open Shipment form

@@ -1,12 +1,16 @@
 {
     "stopDetails": {
         "sourceRef": "STOPTRIP123",
-        "teamMemberAssigned": "Trip Automation"
+        "stopMember": "Automation Team Member"
     },
     "shipmentDetails": {
         "sourceRef": "SHIPTRIP123",
         "pickup": "Surry Hills Library",
         "dropOff": "Paddington Markets",
-        "teamMemberAssigned": "Trip Automation"
+        "shipmentMember": "Automation Team Member"
+    },
+    "tripDetails": {
+        "teamMemberAssigned": "Trip Automation",
+        "teamMemberUnassigned": "Unassigned"
     }
 }

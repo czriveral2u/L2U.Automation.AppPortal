@@ -1,7 +1,7 @@
 //Stop Page = Page Object for Stops Page
 const { expect } = require("@playwright/test");
 
-const data  = require('../data/test-data.json');
+const data = require('../data/test-data.json');
 
 class StopsPage {
     constructor(page) {
@@ -37,7 +37,7 @@ class StopsPage {
         this.referenceNumberView = page.getByRole('link', { name: 'Reference Number keyboard_arrow_down' });
         this.sourceReferenceView = page.getByRole('link', { name: 'Source Reference keyboard_arrow_down' });
         this.sourceReferenceOption = page.getByRole('link', { name: 'Source Reference' });
-        this.exportStopsButton = page.getByRole('button', { name: 'get_app' });       
+        this.exportStopsButton = page.getByRole('button', { name: 'get_app' });
         //getByTestId
         this.teamMemberField = page.getByTestId('member-carrier-id');
         this.stopTypeField = page.getByTestId('stop-type');
@@ -162,16 +162,16 @@ class StopsPage {
         await this.page.getByRole('cell', { name: value }).locator('div').last().click();
         await this.page.waitForTimeout(500);
     }
-    
-    async editStop(value) {  
-        await this.page.getByRole('row', { name: value +' avatar' }).getByRole('button', { name: 'Edit' }).first().click();
+
+    async editStop(value) {
+        await this.page.getByRole('row', { name: value + ' avatar' }).getByRole('button', { name: 'Edit' }).first().click();
     }
 
-    async editStopUnassigned(value) {  
+    async editStopUnassigned(value) {
         await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'Edit' }).first().click();
     }
 
-    async exportStops(value) {       
+    async exportStops(value) {
         const downloadPromise = this.page.waitForEvent('download');
         await this.exportStopsButton.click(); // Click export button
         const download = await downloadPromise;
@@ -201,7 +201,7 @@ class StopsPage {
         await this.page.waitForTimeout(500);
     }
 
-    async deleteStop(value) {  
+    async deleteStop(value) {
         await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'delete' }).last().click();
         await this.confirmButton.click();
         await this.page.waitForTimeout(500);
@@ -214,7 +214,7 @@ class StopsPage {
         await this.assignButton.click();
     }
 
-    async reassignedStop(value) {  
+    async reassignedStop(value) {
         await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'Assign' }).last().click();
         await this.teamMemberField.click();
         await this.page.getByRole('option', { name: "Automation Stop Member" }).click();
@@ -227,8 +227,8 @@ class StopsPage {
         await this.confirmButton.click();
     }
 
-    async changeStatusStop(value) { 
-        await this.page.getByRole('row', { name: value +' avatar' }).getByRole('cell', { name: 'Pending Pending Enroute' }).locator('span').last().click();
+    async changeStatusStop(value) {
+        await this.page.getByRole('row', { name: value + ' avatar' }).getByRole('cell', { name: 'Pending Pending Enroute' }).locator('span').last().click();
         await this.page.getByText('Complete').first().click();
     }
 
@@ -251,13 +251,14 @@ class StopsPage {
         await this.page.waitForTimeout(2000);
     }
 
-    async creationOfStopAssigned(source) {
+    async creationOfStopAssigned(source, value) {
         await this.addStopButton.click();
         //sourceRef
         await this.sourceReference.fill(source);
-        //teammeber
+        //team member
         await this.teamMemberField.click();
-        await this.page.getByRole('option', { name: "Automation Stop Member" }).click();
+        await this.page.getByRole('option', { name: value }).click();
+
         //Customer
         await this.customerName.click();
         await this.customerName.fill("Customer Auto 1");

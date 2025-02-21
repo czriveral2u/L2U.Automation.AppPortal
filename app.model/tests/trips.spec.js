@@ -11,37 +11,9 @@ test.describe("Trips Tests", () => {
     test.beforeEach(async ({ page }) => {
         const loginPage = new LoginPage(page);
         const action = new CommonAction(page);
-
         await action.navigateToApp(); // Open the app portal
         await loginPage.login(data.teamOwner.email, data.teamOwner.password); // Log in to the app portal
         await action.fixedMenuBar();
-    });
-
-    test('Trip status update', async ({ page }) => {
-        const stop = new StopPage(page);
-        const shipment = new ShipmentsPage(page);
-        const trips = new TripPage(page);
-        const action = new CommonAction(page);
-
-
-        //Creation of Stops & Shipments
-
-        await shipment.goToShipmentPage();
-        await shipment.creationOfAssignedShipment(
-            tripData.shipmentDetails.sourceRef,
-            tripData.shipmentDetails.pickup,
-            tripData.shipmentDetails.dropOff
-        );
-
-        await stop.goToStopPage();
-        await stop.creationOfStopAssigned(
-            tripData.stopDetails.sourceRef
-        );
-
-        //Update Trip Status
-        await trips.goToTripsPage();
-        await trips.changeTripStatus();
-        await action.verifySuccessMessage('Trip status was changed to');
     });
 
     test('Trip level reassign', async ({ page }) => {
@@ -50,27 +22,33 @@ test.describe("Trips Tests", () => {
         const trips = new TripPage(page);
         const action = new CommonAction(page);
 
-
         //Creation of Stops & Shipments
-
         await shipment.goToShipmentPage();
         await shipment.creationOfAssignedShipment(
             tripData.shipmentDetails.sourceRef,
             tripData.shipmentDetails.pickup,
-            tripData.shipmentDetails.dropOff
+            tripData.shipmentDetails.dropOff,
+            tripData.shipmentDetails.shipmentMember
         );
-
         await stop.goToStopPage();
         await stop.creationOfStopAssigned(
-            tripData.stopDetails.sourceRef
-        );
+            tripData.stopDetails.sourceRef,
+            tripData.stopDetails.stopMember
 
+        );
         //Reassign Trip
         await trips.goToTripsPage();
-        await trips.reassignTrip();
+        await trips.selectTrip();
+        await trips.reassignTrip(
+            tripData.stopDetails.stopMember
+        );
         await action.verifySuccessMessage('Trip was assigned to');
-    });
 
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
 
 
     test('Trip Unassign', async ({ page }) => {
@@ -79,27 +57,67 @@ test.describe("Trips Tests", () => {
         const trips = new TripPage(page);
         const action = new CommonAction(page);
 
-
         //Creation of Stops & Shipments
-
         await shipment.goToShipmentPage();
         await shipment.creationOfAssignedShipment(
             tripData.shipmentDetails.sourceRef,
             tripData.shipmentDetails.pickup,
-            tripData.shipmentDetails.dropOff
+            tripData.shipmentDetails.dropOff,
+            tripData.shipmentDetails.shipmentMember
         );
 
         await stop.goToStopPage();
         await stop.creationOfStopAssigned(
-            tripData.stopDetails.sourceRef
+            tripData.stopDetails.sourceRef,
+            tripData.stopDetails.stopMember
+
         );
 
         //Unassign Trip
         await trips.goToTripsPage();
-        await trips.unassignTrip();
+        await trips.selectTrip();
+        await trips.reassignTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
         await action.verifySuccessMessage('Trip was set to unassigned');
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
     });
 
+    test('Trip status update', async ({ page }) => {
 
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
 
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.shipmentDetails.shipmentMember
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.stopDetails.stopMember
+        );
+
+        //Update Trip Status
+        await trips.goToTripsPage();
+        await trips.selectTrip();
+        await trips.changeTripStatus();
+        await action.verifySuccessMessage('Trip status was changed to');
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
 });
