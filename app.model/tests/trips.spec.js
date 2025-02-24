@@ -28,19 +28,23 @@ test.describe("Trips Tests", () => {
             tripData.shipmentDetails.sourceRef,
             tripData.shipmentDetails.pickup,
             tripData.shipmentDetails.dropOff,
-            tripData.shipmentDetails.shipmentMember
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+
         );
         await stop.goToStopPage();
         await stop.creationOfStopAssigned(
             tripData.stopDetails.sourceRef,
-            tripData.stopDetails.stopMember
+            tripData.tripDetails.teamMemberAssigned
 
         );
         //Reassign Trip
         await trips.goToTripsPage();
-        await trips.selectTrip();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
         await trips.reassignTrip(
-            tripData.stopDetails.stopMember
+            tripData.tripDetails.teamMemberRessigned
         );
         await action.verifySuccessMessage('Trip was assigned to');
 
@@ -63,21 +67,24 @@ test.describe("Trips Tests", () => {
             tripData.shipmentDetails.sourceRef,
             tripData.shipmentDetails.pickup,
             tripData.shipmentDetails.dropOff,
-            tripData.shipmentDetails.shipmentMember
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
         );
 
         await stop.goToStopPage();
         await stop.creationOfStopAssigned(
             tripData.stopDetails.sourceRef,
-            tripData.stopDetails.stopMember
+            tripData.tripDetails.teamMemberAssigned
 
         );
 
         //Unassign Trip
         await trips.goToTripsPage();
-        await trips.selectTrip();
-        await trips.reassignTrip(
+        await trips.selectTrip(
             tripData.tripDetails.teamMemberAssigned
+        );
+        await trips.reassignTrip(
+            tripData.tripDetails.teamMemberUnassigned
         );
         await action.verifySuccessMessage('Trip was set to unassigned');
 
@@ -100,19 +107,24 @@ test.describe("Trips Tests", () => {
             tripData.shipmentDetails.sourceRef,
             tripData.shipmentDetails.pickup,
             tripData.shipmentDetails.dropOff,
-            tripData.shipmentDetails.shipmentMember
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
         );
 
         await stop.goToStopPage();
         await stop.creationOfStopAssigned(
             tripData.stopDetails.sourceRef,
-            tripData.stopDetails.stopMember
+            tripData.tripDetails.teamMemberAssigned
         );
 
         //Update Trip Status
         await trips.goToTripsPage();
-        await trips.selectTrip();
-        await trips.changeTripStatus();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+        await trips.changeTripStatus(
+            tripData.tripDetails.tripStatus
+        );
         await action.verifySuccessMessage('Trip status was changed to');
 
         //Clean up Stops & Shipments

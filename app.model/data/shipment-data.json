@@ -56,6 +56,7 @@
         "newChargeAmount": "2000",
         "newCostDescription": "Cost 2",
         "newCostAmount": "2000",
-        "notes": "Shipped from L2U Company. Stop ID:123AUTO"
+        "notes": "Shipped from L2U Company. Stop ID:123AUTO",
+        "newShipmentStatus" : "Complete"
     }
 }

@@ -119,10 +119,9 @@ class ShipmentsPage {
         await this.tripDateCheckBox.click();
     }
 
-    async inputPastDate() {
-        await this.page.getByLabel('Trip Date', { exact: true }).click();
-        await this.page.getByLabel('Trip Date', { exact: true }).fill('2025-01-01');
-        await this.page.getByRole('button', { name: 'Cancel' }).nth(1).click();
+    async selectDate(value) {
+        await this.tripDateField.fill(value);
+        await this.dateCancelButton.click();//to close the datepicker
     }
 
     async selectTime(value) {
@@ -235,7 +234,7 @@ class ShipmentsPage {
     }
 
 
-    async creationOfAssignedShipment(source, pickup, dropOff, value) {
+    async creationOfAssignedShipment(source, pickup, dropOff, value, customer) {
 
         await this.addShipmentButton.click();
         //sourceRef
@@ -243,7 +242,7 @@ class ShipmentsPage {
         //TeamMember
         await this.teamMemberField.click();
         await this.page.getByRole('option', { name: value }).click();
-        
+
         await this.pickup.click();
         await this.pickup.fill(pickup);
         await this.page.getByText(pickup).click();
@@ -253,8 +252,8 @@ class ShipmentsPage {
         await this.page.getByText(dropOff).click();
 
         await this.customerName.click();
-        await this.customerName.fill("Customer Auto 1");
-        await this.page.locator('#autocomplete-results').getByText("Customer Auto 1").click();
+        await this.customerName.fill(customer);
+        await this.page.locator('#autocomplete-results').getByText(customer).click();
 
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
@@ -296,7 +295,6 @@ class ShipmentsPage {
     }
 
     async changeStatusShipment(value) {
-        //await this.page.getByRole('cell', { name: 'Pending Pending Enroute to' }).locator('span').click();
         await this.page.getByRole('row', { name: value + ' avatar' }).getByRole('cell', { name: 'Pending Pending Enroute' }).locator('span').last().click();
         await this.page.getByText('Complete').first().click();
     }

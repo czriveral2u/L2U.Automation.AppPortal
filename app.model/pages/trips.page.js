@@ -35,13 +35,13 @@ class TripPage {
     async goToTripsPage() {
         await this.tripPageButton.click();
     }
-    async selectTrip() {
-        await this.page.getByText('Automation Stop Member').first().click();
+    async selectTrip(value) {
+        await this.page.getByText(value).first().click();
     }
     async changeTripStatus(value) {
         await this.tripStatusButton.click();
         await this.changeStatus.click();
-        await this.page.getByRole('button', { name: 'On Hold' }).click();
+        await this.page.getByRole('button', { name: value }).click();
         await this.saveButton.click();
     }
     async reassignTrip(value) {

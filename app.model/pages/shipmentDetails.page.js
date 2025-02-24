@@ -30,6 +30,7 @@ class ShipmentDetailsPage {
         this.downloadPODButton = page.getByRole('button', { name: 'Download Proof Of Delivery PDF' })
 
         //getByText
+        this.statusButton = this.page.getByText('Pending');
     }
 
     async clickAddCharge() {
@@ -132,6 +133,11 @@ class ShipmentDetailsPage {
 
     async clickDownloadPOD() {
         await this.downloadPODButton.click();
+    }
+
+    async changeStatusShipment(value) {
+        await this.statusButton.first().click(),
+            await this.page.getByText(value).click();
     }
 
 }

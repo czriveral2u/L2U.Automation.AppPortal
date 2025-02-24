@@ -106,9 +106,10 @@ test.describe("Shipment Tests", () => {
 
         await shipment.tickSelectDate();
         //bypass the calendar pickup to input past date
-        await shipment.inputPastDate();
+        let pastDate = await action.getPastDate(); //get past date
+        await shipment.selectDate(pastDate.toString()); //select date  
         await shipment.createShipment();
-        await action.verifySuccessMessage('cannot be set in the past date time.');
+        await action.verifySuccessMessage('Successfully created a shipment');
 
     });
 
@@ -138,10 +139,10 @@ test.describe("Shipment Tests", () => {
 
         await shipment.tickSelectDate();
         //bypass the calendar pickup to input past date
-        await shipment.inputPastDate();
+        let pastDate = await action.getPastDate(); //get past date
+        await shipment.selectDate(pastDate.toString()); //select date  
         await shipment.createShipment();
-        await action.verifySuccessMessage('cannot be set in the past date time.');
-
+        await action.verifySuccessMessage('Successfully created a shipment');
     });
 
 
@@ -548,6 +549,107 @@ test.describe("Shipment Tests", () => {
         // Selecting the future date
         await shipment.tickSelectDate();
         await shipment.createShipment(); // Click create button
+        await shipment.selectSourceReferenceView();  // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
+        const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
+        await newShipment.createTrackingLink();
+        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab      
+
+        //delete
+        await action.switchBackTab(page);
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
+
+    test('Create Tracking Link for Past-Dated Unassigned Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        // Opening the Add Shipments page and filling in the form
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberUnassigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
+        await shipment.fillUpAddress(
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
+        );
+        await shipment.fillUpLoadDetails(
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
+        );
+
+        // Selecting the past date
+        await shipment.tickSelectDate();
+        //bypass the calendar pickup to input past date
+        let pastDate = await action.getPastDate(); //get past date
+        await shipment.selectDate(pastDate.toString()); //select date  
+        await shipment.createShipment();
+
+        await shipment.selectSourceReferenceView();  // Switch to the source reference view
+        const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/shipments/details/');  // Verify correct URL in the new tab
+        const newShipment = await action.waitForNewTabAndCreatePage(page2, ShipmentsPage, 60000);
+        await newShipment.createTrackingLink();
+        await action.verifySuccessMessageTrackingLink(page2);// Verify success message on the new tab      
+
+        //delete
+        await action.switchBackTab(page);
+        await shipment.selectAll();
+        await shipment.bulkDelete();
+    });
+
+
+    test('Create Tracking Link for Past-Dated Assigned Shipment', async ({ page }) => {
+        const shipment = new ShipmentsPage(page);
+        const action = new CommonAction(page);
+
+        // Opening the Add Shipments page and filling in the form
+        await shipment.openAddShipments(); // Open Shipments page
+        await shipment.selectTeamMember(shipmentData.shipmentDetails.teamMemberAssigned); // Select a driver
+        await shipment.fillUpSourceReference(shipmentData.shipmentDetails.sourceRef); // Input source reference
+        await shipment.fillUpAddress(
+            shipmentData.shipmentDetails.pickup,
+            shipmentData.shipmentDetails.dropOff
+        );
+
+        await shipment.fillUpAutoCustomerDetails(
+            shipmentData.shipmentDetails.customerAuto
+        );
+        await shipment.fillUpLoadDetails(
+            shipmentData.shipmentDetails.quantity,
+            shipmentData.shipmentDetails.volume,
+            shipmentData.shipmentDetails.weight,
+            shipmentData.shipmentDetails.length,
+            shipmentData.shipmentDetails.width,
+            shipmentData.shipmentDetails.height
+        );
+
+        // Selecting the past date
+        await shipment.tickSelectDate();
+        //bypass the calendar pickup to input past date
+        let pastDate = await action.getPastDate(); //get past date
+        await shipment.selectDate(pastDate.toString()); //select date  
+        await shipment.createShipment();
+
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
         await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
@@ -981,7 +1083,8 @@ test.describe("Shipment Tests", () => {
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
             shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.teamMemberAssigned
+            shipmentData.shipmentDetails.teamMemberAssigned,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         //Change Status
@@ -1005,14 +1108,16 @@ test.describe("Shipment Tests", () => {
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
             shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.teamMemberAssigned
+            shipmentData.shipmentDetails.teamMemberAssigned,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
             shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.teamMemberAssigned
+            shipmentData.shipmentDetails.teamMemberAssigned,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await shipment.selectAll();
@@ -1037,14 +1142,16 @@ test.describe("Shipment Tests", () => {
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
             shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.teamMemberAssigned
+            shipmentData.shipmentDetails.teamMemberAssigned,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await shipment.creationOfAssignedShipment(
             shipmentData.shipmentDetails.sourceRef,
             shipmentData.shipmentDetails.pickup,
             shipmentData.shipmentDetails.dropOff,
-            shipmentData.shipmentDetails.teamMemberAssigned
+            shipmentData.shipmentDetails.teamMemberAssigned,
+            shipmentData.shipmentDetails.customerAuto
         );
 
         await action.reloadPage();//reload page
