@@ -82,7 +82,7 @@ class CustomerPage {
     async deleteCustomer(value) {  
         await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'delete' }).last().click();
         await this.confirmButton.click();
-        await this.page.waitForTimeout(500);
+        await this.page.waitForTimeout(2000);
     }
 
     async editCustomer(value) {  

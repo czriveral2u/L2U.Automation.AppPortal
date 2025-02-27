@@ -1,0 +1,13 @@
+{
+    "member": {
+        "firstname": "Create",
+        "lastname": "Member",
+        "password": "P@ssw0rd123",
+
+        "newFirstname": "New Automation",
+        "newLastname": "New Member",
+        
+        "teamRegion": "TR Auto 2",
+        "teamRole": "Team Manager"
+    }
+}
