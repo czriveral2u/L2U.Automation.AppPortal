@@ -10,12 +10,18 @@ class TripPage {
         this.saveButton = page.getByRole('button', { name: 'Save' });
         this.changeStatus = page.getByRole('textbox', { name: 'Status' });
         this.assignButton = page.getByRole('button', { name: 'Assign' });
+        this.RScreateButton = page.getByRole('button', { name: 'Create' });
         //getByID
         this.teamMemberField = page.getByTestId('member-carrier-id');
         //getByLocator
-        this.tripStatusButton = page.locator('[data-testid^="trip-status-btn"]').filter({ hasText: 'Pending' }).first();
+        this.tripStatusButton = page.locator('[data-testid^="trip-status-btn"]').filter({ hasText: 'Pending' });
         this.reassignButton = page.locator('[data-testid^="reassign-trip"]').getByText('person');
         this.downloadLabelButton = page.locator('[data-testid^="generate-label-trip"]').getByText('barcode_reader');
+        //getByText
+        this.createRunSchedButton = page.getByText('more_time');
+        //getByLabel
+        this.RSnameField = page.getByLabel('Name');
+
     }
     async checkStopsInTrip(value) {
         await this.tripPageButton.click();
@@ -39,7 +45,7 @@ class TripPage {
         await this.page.getByText(value).first().click();
     }
     async changeTripStatus(value) {
-        await this.tripStatusButton.click();
+        await this.tripStatusButton.first().click();
         await this.changeStatus.click();
         await this.page.getByRole('button', { name: value }).click();
         await this.saveButton.click();
@@ -56,7 +62,14 @@ class TripPage {
     }
 
     async downloadLabel() {
-        await this.downloadLabelButton.click();
+        await this.downloadLabelButton.first().click();
     }
+
+    async createRunSched(rs) {
+        await this.createRunSchedButton.first().click();
+        await this.RSnameField.fill(rs);
+        await this.RScreateButton.click();
+    }
+
 }
 module.exports = TripPage;  // Use `module.exports` for CommonJS

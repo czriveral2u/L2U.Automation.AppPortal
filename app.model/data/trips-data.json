@@ -13,6 +13,7 @@
         "teamMemberAssigned": "Automation Team Member",
         "teamMemberRessigned": "Trip Automation",
         "teamMemberUnassigned": "Unassigned",
-        "tripStatus": "On Hold"
+        "tripStatus": "On Hold",
+        "runSched": "Run 1"
     }
 }

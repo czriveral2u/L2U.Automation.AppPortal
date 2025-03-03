@@ -132,4 +132,91 @@ test.describe("Trips Tests", () => {
         await stop.selectAll();
         await stop.bulkDelete();
     });
+
+    test('Trip download labels', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Select Trip
+        await trips.goToTripsPage();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Download Label
+        const page1Promise = action.waitForPopup(); // Set up the listener for the popup event
+        await trips.downloadLabel(); // Trigger the popup (new tab)
+        const page1 = await action.getNewTabReference(page1Promise); // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page1.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page1, 'blob:https://app-test.locate2u.com/');  // Verify correct URL in the new tab
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
+    test('Create Run Schedule', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Select Trip
+        await trips.goToTripsPage();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Create Run Sched
+        await trips.createRunSched(
+            tripData.tripDetails.runSched
+        );
+
+        await action.verifySuccessMessage('Successfully created a run');
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
 });
