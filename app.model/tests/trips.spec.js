@@ -219,4 +219,86 @@ test.describe("Trips Tests", () => {
         await stop.bulkDelete();
     });
 
+    test('Lock Trip', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Select Trip
+        await trips.goToTripsPage();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Lock Trip
+        await trips.lockTrip();
+        await action.verifySuccessMessage('Successfully locked trip.');
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
+    test.only('Unlock Trip', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Select Trip
+        await trips.goToTripsPage();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Lock Trip
+        await trips.lockTrip();
+        await action.verifySuccessMessage('Successfully locked trip.');
+
+        //Unlock Trip
+        await trips.unlockTrip();
+        await action.verifySuccessMessage('Successfully unlocked trip.');
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
 });
