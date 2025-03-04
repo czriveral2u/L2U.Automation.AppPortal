@@ -19,6 +19,7 @@ class TripPage {
         this.tripStatusButton = page.locator('[data-testid^="trip-status-btn"]').filter({ hasText: 'Pending' });
         this.reassignButton = page.locator('[data-testid^="reassign-trip"]').getByText('person');
         this.downloadLabelButton = page.locator('[data-testid^="generate-label-trip"]').getByText('barcode_reader');
+        this.viewMapButton = page.locator('[data-testid^="view-map-trip"]');
         //getByText
         this.createRunSchedButton = page.getByText('more_time');
         this.lockTripButton = page.getByText('lock_open');
@@ -101,6 +102,11 @@ class TripPage {
         const download = await downloadPromise;
         await download.saveAs(value);
     }
+
+    async viewStopsInMap() {
+        await this.viewMapButton.first().click();
+    }
+
 
 }
 module.exports = TripPage;  // Use `module.exports` for CommonJS

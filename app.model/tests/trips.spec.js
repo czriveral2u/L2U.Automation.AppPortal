@@ -388,4 +388,48 @@ test.describe("Trips Tests", () => {
         await stop.bulkDelete();
     });
 
+    test.only('Viewing of Stops in Map', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Select Trip
+        await trips.goToTripsPage();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //View Stops in Map
+        const page1Promise = trips.page.waitForEvent('popup');
+        await trips.viewStopsInMap();
+        const page1 = await action.getNewTabReference(page1Promise);
+
+        // Verify that the new tab is the correct page
+        console.log("Popup opened:", page1.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page1, 'https://app-test.locate2u.com/trips/routes/');  // Verify correct URL in the new tab
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
 });
