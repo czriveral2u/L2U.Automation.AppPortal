@@ -22,6 +22,7 @@ test.describe("Member Tests", () => {
 
         let randomEmail = await action.getRandomEmail();
         
+        await member.goToSettingsPage();
         await member.goToMemberPage();
         await member.openAddMember();
         await member.selectTeamRegion(
@@ -39,6 +40,85 @@ test.describe("Member Tests", () => {
         await member.clickConfirmButton(); //click create button
         //await action.verifySuccessMessage('Successfully created member.');    
 
+        await action.checkTextVisible(memberdata.member.firstname + " " + memberdata.member.lastname);
+        //cleanUp
+        await member.deleteMember(
+            memberdata.member.firstname
+        );
+    });
+
+    test('Editing of Members', async ({ page }) => {
+        const member = new MemberPage(page);
+        const action = new CommonAction(page);
+
+        let randomEmail = await action.getRandomEmail();
+        
+        await member.goToSettingsPage();
+        await member.goToMemberPage();
+        await member.openAddMember();
+        await member.selectTeamRegion(
+            memberdata.member.teamRegion,
+        );
+        await member.inputMemberDetails(
+            randomEmail.toString(),
+            memberdata.member.firstname,
+            memberdata.member.lastname
+        );
+        await member.inputPassword(
+            memberdata.member.password,
+        );
+        await member.clickCreateMember(); //click create button
+        await member.clickConfirmButton(); //click create button
+        //await action.verifySuccessMessage('Successfully created member.');    
+
+        await member.editMember(
+            memberdata.member.firstname
+        );
+        let newRandomEmail = await action.getRandomEmail();
+        await member.updateMemberDetails(
+            newRandomEmail.toString(),
+            memberdata.member.newFirstname,
+            memberdata.member.newLastname
+        );
+        await member.clickUpdateMember();
+        await action.verifySuccessMessage('Member profile successfully updated');   
+
+        //cleanUp
+        await member.goToMemberPage();
+        await member.deleteMember(
+            memberdata.member.firstname
+        );
+    });
+
+    test('Disabling of Members', async ({ page }) => {
+        const member = new MemberPage(page);
+        const action = new CommonAction(page);
+
+        let randomEmail = await action.getRandomEmail();
+        
+        await member.goToSettingsPage();
+        await member.goToMemberPage();
+        await member.openAddMember();
+        await member.selectTeamRegion(
+            memberdata.member.teamRegion,
+        );
+        await member.inputMemberDetails(
+            randomEmail.toString(),
+            memberdata.member.firstname,
+            memberdata.member.lastname
+        );
+        await member.inputPassword(
+            memberdata.member.password,
+        );
+        await member.clickCreateMember(); //click create button
+        await member.clickConfirmButton(); //click create button
+        //await action.verifySuccessMessage('Successfully created member.');    
+
+        await member.disableMember(
+            memberdata.member.firstname
+        );
+        await action.verifySuccessMessage('Member disabled!');
+        await member.toggleDisableFilter();
         await action.checkTextVisible(memberdata.member.firstname + " " + memberdata.member.lastname);
         //cleanUp
         await member.deleteMember(

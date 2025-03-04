@@ -20,10 +20,20 @@ class MemberPage {
         this.createButton = page.getByRole('button', { name: 'Create' });
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
         this.yesButton = page.getByRole('button', { name: 'Yes' });
+        this.updateButton = page.getByRole('button', { name: 'Update Profile' });
+
+        this.updateFirstnameField = page.getByLabel('First Name');
+        this.updateLastnameField = page.getByLabel('Last Name');
+        this.updateEmailField = page.getByLabel('Email Address', { exact: true });
+
+        this.disableToggle = page.getByText('Show disabled members');
+    }
+
+    async goToSettingsPage() {
+        await this.settingsPageButton.click();
     }
 
     async goToMemberPage() {
-        await this.settingsPageButton.click();
         await this.membersPageButton.click();
     }
 
@@ -47,6 +57,12 @@ class MemberPage {
         await this.lastnameField.fill(lname);
     }
 
+    async updateMemberDetails(email, fname, lname) {
+        await this.updateEmailField.fill(email);
+        await this.updateFirstnameField.fill(fname);
+        await this.updateLastnameField.fill(lname);
+    }
+
     async inputPassword(password) {
         await this.setPasswordCheckbox.click();
         await this.passwordField.fill(password);
@@ -66,6 +82,26 @@ class MemberPage {
         await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'delete' }).last().click();
         await this.yesButton.click();
         await this.page.waitForTimeout(2000);
+    }
+
+    async editMember(value) {  
+        await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'Edit' }).last().click();
+        await this.page.waitForTimeout(2000);
+    }
+
+    async clickUpdateMember() {
+        await this.page.waitForTimeout(500);
+        await this.updateButton.click();
+        await this.yesButton.click();
+        await this.page.waitForTimeout(2000);
+    }
+
+    async toggleDisableFilter() {
+        await this.disableToggle.click();
+    }
+
+    async disableMember(value) {  
+        await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'block' }).last().click();
     }
 
 }
