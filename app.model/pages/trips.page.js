@@ -12,6 +12,7 @@ class TripPage {
         this.assignButton = page.getByRole('button', { name: 'Assign' });
         this.RScreateButton = page.getByRole('button', { name: 'Create' });
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
+        this.bulkExportButton = page.getByRole('button', { name: 'get_app' });
         //getByID
         this.teamMemberField = page.getByTestId('member-carrier-id');
         //getByLocator
@@ -22,6 +23,8 @@ class TripPage {
         this.createRunSchedButton = page.getByText('more_time');
         this.lockTripButton = page.getByText('lock_open');
         this.unlockTripButton = page.getByText('lock');
+        this.singleExportButton = page.getByText('arrow_circle_down');
+
         //getByLabel
         this.RSnameField = page.getByLabel('Name');
 
@@ -83,6 +86,20 @@ class TripPage {
         await this.page.waitForTimeout(5000);
         await this.unlockTripButton.first().click();
         await this.confirmButton.click();
+    }
+
+    async singleTripExport(value) {
+        const downloadPromise = this.page.waitForEvent('download');
+        await this.singleExportButton.first().click();
+        const download = await downloadPromise;
+        await download.saveAs(value);
+    }
+
+    async bulkTripExport(value) {
+        const downloadPromise = this.page.waitForEvent('download');
+        await this.bulkExportButton.click();
+        const download = await downloadPromise;
+        await download.saveAs(value);
     }
 
 }

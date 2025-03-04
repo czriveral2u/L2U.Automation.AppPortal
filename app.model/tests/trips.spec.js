@@ -258,7 +258,7 @@ test.describe("Trips Tests", () => {
         await stop.bulkDelete();
     });
 
-    test.only('Unlock Trip', async ({ page }) => {
+    test('Unlock Trip', async ({ page }) => {
 
         const stop = new StopPage(page);
         const shipment = new ShipmentsPage(page);
@@ -294,6 +294,93 @@ test.describe("Trips Tests", () => {
         //Unlock Trip
         await trips.unlockTrip();
         await action.verifySuccessMessage('Successfully unlocked trip.');
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
+    test('Single Trip Export', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+        const filePath = data.downloadStopsPath;
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Select Trip
+        await trips.goToTripsPage();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Export Single Trip
+        await trips.singleTripExport(filePath);
+
+        // Verify the file exists after export
+        await action.fileExists(filePath);
+
+        // Clean up by deleting the file after verification
+        await action.deleteFile(filePath);
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
+    test('Bulk Trip Export', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+        const filePath = data.downloadStopsPath;
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Select Trip
+        await trips.goToTripsPage();
+
+        //Export Bulk Trip
+        await trips.bulkTripExport(filePath);
+
+        // Verify the file exists after export
+        await action.fileExists(filePath);
+
+        // Clean up by deleting the file after verification
+        await action.deleteFile(filePath);
 
         //Clean up Stops & Shipments
         await stop.stopPageButton.click();
