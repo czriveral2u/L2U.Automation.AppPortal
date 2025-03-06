@@ -388,7 +388,7 @@ test.describe("Trips Tests", () => {
         await stop.bulkDelete();
     });
 
-    test.only('Viewing of Stops in Map', async ({ page }) => {
+    test('Viewing of Stops in Map', async ({ page }) => {
 
         const stop = new StopPage(page);
         const shipment = new ShipmentsPage(page);

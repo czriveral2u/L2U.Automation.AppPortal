@@ -40,7 +40,7 @@ class StopsPage {
         this.exportStopsButton = page.getByRole('button', { name: 'get_app' });
         //getByTestId
         this.teamMemberField = page.getByTestId('member-carrier-id');
-        this.stopTypeField = page.getByTestId('stop-type');
+        this.stopTypeField = page.getByTestId('stop-type').locator('div').nth(1);
         this.teamRegionField = page.getByTestId('team-region').first();
         this.skillsField = page.getByTestId('skills-option');
         this.timeField = page.getByTestId('time').nth(1);
