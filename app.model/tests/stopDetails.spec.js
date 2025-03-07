@@ -242,13 +242,13 @@ test.describe("Stop Details Tests", () => {
       stopData.stopDetailsPage.serviceDescription,
       stopData.stopDetailsPage.serviceQuantity
     );
-    await action2.verifySuccessMessage('Line added!')
+    await action2.verifySuccessMessage('Service added!')
     await action2.checkRowValue(stopData.stopDetailsPage.serviceDescription);
     await action2.checkRowValue(stopData.stopDetailsPage.serviceQuantity);
 
     //DELETE Service value
     await stopDetails.clickDeleteService();
-    await action2.verifySuccessMessage('Line deleted!')
+    await action2.verifySuccessMessage('Service deleted!')
     await action2.checkRowValueNotVisible(stopData.stopDetailsPage.serviceDescription);
 
     //cleanUp

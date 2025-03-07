@@ -23,7 +23,7 @@ class StopsDetailsPage {
         this.addCostButton = page.getByRole('button', { name: 'Add Cost' });
         this.addNoteButton = page.getByRole('button', { name: 'Add note' });
         this.addItemButton = page.getByRole('button', { name: 'Add Item' });
-        this.addServiceButton = page.getByRole('button', { name: 'Add Line' });
+        this.addServiceButton = page.getByRole('button', { name: 'Add Service' });
         this.saveButton = page.getByRole('button', { name: 'Save' });
         this.editButton = page.getByRole('button', { name: 'edit', exact: true });
         this.deleteButton = page.getByRole('button', { name: 'delete' });
