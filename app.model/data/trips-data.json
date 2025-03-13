@@ -14,6 +14,13 @@
         "teamMemberRessigned": "Trip Automation",
         "teamMemberUnassigned": "Unassigned",
         "tripStatus": "On Hold",
-        "runSched": "Run 1"
+        "runSched": "Run 1",
+        "startAddress": "Surry Hills LibraryCrown",
+        "endAddress": "Double BayNSW, Australia",
+        "customerAuto": "Customer Auto 1",
+        "servicePackage": "Service Package 1",
+        "startTime": "5:00 AM",
+        "endTime": "11:30 PM",
+        "newStatus": "Failed"
     }
 }

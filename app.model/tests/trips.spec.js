@@ -388,7 +388,7 @@ test.describe("Trips Tests", () => {
         await stop.bulkDelete();
     });
 
-    test('Viewing of Stops in Map', async ({ page }) => {
+    test('Edit Trip', async ({ page }) => {
 
         const stop = new StopPage(page);
         const shipment = new ShipmentsPage(page);
@@ -411,20 +411,142 @@ test.describe("Trips Tests", () => {
             tripData.tripDetails.teamMemberAssigned
         );
 
-        //Select Trip
         await trips.goToTripsPage();
         await trips.selectTrip(
             tripData.tripDetails.teamMemberAssigned
         );
 
-        //View Stops in Map
-        const page1Promise = trips.page.waitForEvent('popup');
-        await trips.viewStopsInMap();
-        const page1 = await action.getNewTabReference(page1Promise);
+        await trips.editTrip(
+            tripData.tripDetails.startAddress,
+            tripData.tripDetails.endAddress,
+            tripData.tripDetails.customerAuto,
+            tripData.tripDetails.servicePackage,
+            tripData.tripDetails.startTime,
+            tripData.tripDetails.endTime,
+        )
 
-        // Verify that the new tab is the correct page
-        console.log("Popup opened:", page1.url()); // Optional log for the new tab URL
-        await action.verifyNewTabURL(page1, 'https://app-test.locate2u.com/trips/routes/');  // Verify correct URL in the new tab
+        await action.verifySuccessMessage('Successfully updated the trip.');
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
+    test('Refresh Trip List', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+
+        await trips.goToTripsPage();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+
+
+        //Refresh List
+        await trips.refreshList();
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
+    test('Removing Stop from a Trip', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+
+        await trips.goToTripsPage();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Remove a Stop from a trip
+        await trips.removeStopfromTrip();
+        await action.verifySuccessMessage('Stop has been removed from the trip');
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
+    test('Reassigning of Driver', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+
+        await trips.goToTripsPage();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Reassign Stop Driver
+        await trips.reassignDriver(
+            tripData.tripDetails.teamMemberRessigned
+        );
+
+        await action.verifySuccessMessage('Stop was assigned to');
 
         //Clean up Stops & Shipments
         await stop.stopPageButton.click();
