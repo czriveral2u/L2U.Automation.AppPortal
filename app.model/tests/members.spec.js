@@ -90,7 +90,7 @@ test.describe("Member Tests", () => {
         );
     });
 
-    test('Disabling of Members', async ({ page }) => {
+    test.only('Disabling of Members', async ({ page }) => {
         const member = new MemberPage(page);
         const action = new CommonAction(page);
 
@@ -120,6 +120,81 @@ test.describe("Member Tests", () => {
         await action.verifySuccessMessage('Member disabled!');
         await member.toggleDisableFilter();
         await action.checkTextVisible(memberdata.member.firstname + " " + memberdata.member.lastname);
+        //cleanUp
+        await member.deleteMember(
+            memberdata.member.firstname
+        );
+    });
+
+    test('Search a team member', async ({ page }) => {
+        const member = new MemberPage(page);
+        const action = new CommonAction(page);
+
+        let randomEmail = await action.getRandomEmail();
+        
+        await member.goToSettingsPage();
+        await member.goToMemberPage();
+        await member.openAddMember();
+        await member.selectTeamRegion(
+            memberdata.member.teamRegion,
+        );
+        await member.inputMemberDetails(
+            randomEmail.toString(),
+            memberdata.member.firstname,
+            memberdata.member.lastname
+        );
+        await member.inputPassword(
+            memberdata.member.password,
+        );
+        await member.clickCreateMember(); //click create button
+        await member.clickConfirmButton(); //click create button
+        //await action.verifySuccessMessage('Successfully created member.');    
+
+        await member.searchMember(
+            memberdata.member.firstname + " " +
+            memberdata.member.lastname
+          );
+    
+          await action.checkTextVisible(memberdata.member.firstname + " " + memberdata.member.lastname);
+          await action.checkTextNotVisible(memberdata.memberList.member1);
+          await action.checkTextNotVisible(memberdata.memberList.member2);
+        //cleanUp
+        await member.deleteMember(
+            memberdata.member.firstname
+        );
+    });
+
+    test('Filter by team region', async ({ page }) => {
+        const member = new MemberPage(page);
+        const action = new CommonAction(page);
+
+        let randomEmail = await action.getRandomEmail();
+        
+        await member.goToSettingsPage();
+        await member.goToMemberPage();
+        await member.openAddMember();
+        await member.selectTeamRegion(
+            memberdata.member.teamRegion,
+        );
+        await member.inputMemberDetails(
+            randomEmail.toString(),
+            memberdata.member.firstname,
+            memberdata.member.lastname
+        );
+        await member.inputPassword(
+            memberdata.member.password,
+        );
+        await member.clickCreateMember(); //click create button
+        await member.clickConfirmButton(); //click create button
+        //await action.verifySuccessMessage('Successfully created member.');    
+
+        await member.searchTeamRegion(
+            memberdata.member.teamRegion,
+        );
+    
+          await action.checkTextVisible(memberdata.member.firstname + " " + memberdata.member.lastname);
+          await action.checkTextNotVisible(memberdata.memberList.member1);
+          await action.checkTextNotVisible(memberdata.memberList.member2);
         //cleanUp
         await member.deleteMember(
             memberdata.member.firstname

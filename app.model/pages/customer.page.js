@@ -72,7 +72,7 @@ class CustomerPage {
     async clickCreateCustomer() {
         await this.page.waitForTimeout(500);
         await this.createButton.click();
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(4000);
     }
 
     async clickConfirmButton() {

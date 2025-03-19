@@ -9,5 +9,10 @@
         
         "teamRegion": "TR Auto 2",
         "teamRole": "Team Manager"
+    },
+
+    "memberList": {
+        "member1": "Automation Extra Member",
+        "member2": "Automation Office Staff"
     }
 }

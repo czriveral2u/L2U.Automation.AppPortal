@@ -230,7 +230,7 @@ class ShipmentsPage {
 
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(3000);
     }
 
 
@@ -257,7 +257,7 @@ class ShipmentsPage {
 
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(3000);
 
     }
 

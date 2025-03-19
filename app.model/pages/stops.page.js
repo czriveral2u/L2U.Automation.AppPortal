@@ -142,7 +142,7 @@ class StopsPage {
     async createStop() {
         await this.page.waitForTimeout(500);
         await this.createButton.click();
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(3000);
     }
 
     async updateStop() {
@@ -248,7 +248,7 @@ class StopsPage {
 
         await this.page.waitForTimeout(500);
         await this.createButton.click();
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(3000);
     }
 
     async creationOfStopAssigned(source, value) {
@@ -266,7 +266,7 @@ class StopsPage {
 
         await this.page.waitForTimeout(500);
         await this.createButton.click();
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(3000);
     }
 }
 

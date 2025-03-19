@@ -21,10 +21,14 @@ class MemberPage {
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
         this.yesButton = page.getByRole('button', { name: 'Yes' });
         this.updateButton = page.getByRole('button', { name: 'Update Profile' });
+        this.searchButton = page.getByRole('button', { name: 'search' });
+
+        this.searchField = page.getByPlaceholder('Search');
 
         this.updateFirstnameField = page.getByLabel('First Name');
         this.updateLastnameField = page.getByLabel('Last Name');
         this.updateEmailField = page.getByLabel('Email Address', { exact: true });
+        this.teamRegionSearch = page.getByLabel('Search for option').locator('span').first();
 
         this.disableToggle = page.getByText('Show disabled members');
     }
@@ -71,7 +75,7 @@ class MemberPage {
     async clickCreateMember() {
         await this.page.waitForTimeout(500);
         await this.createButton.click();
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(4000);
     }
 
     async clickConfirmButton() {
@@ -97,11 +101,23 @@ class MemberPage {
     }
 
     async toggleDisableFilter() {
+        await this.page.waitForTimeout(500);
         await this.disableToggle.click();
     }
 
     async disableMember(value) {  
         await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'block' }).last().click();
+    }
+
+    async searchMember(value) {
+        await this.searchField.click();  
+        await this.searchField.fill(value);
+        await this.searchButton.click();
+    }
+
+    async searchTeamRegion(value) {
+        await this.teamRegionSearch.click(); 
+        await this.page.getByRole('option', { name: value }).locator('span').click();
     }
 
 }

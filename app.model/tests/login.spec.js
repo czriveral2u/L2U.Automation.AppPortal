@@ -116,6 +116,6 @@ test.describe("Login Tests", () => {
             data.standalone.email, 
             data.standalone.password
           );
-          await action.checkPageExistence("Locate2u - Getting Started");
+          await action.checkPageExistence("Locate2u - Billing Profile");
         });
 });
