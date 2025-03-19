@@ -554,4 +554,86 @@ test.describe("Trips Tests", () => {
         await stop.bulkDelete();
     });
 
+    test('Update Stop Status', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        await trips.goToTripsPage();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Update Stop Status
+        await trips.updateStopStatus(
+            tripData.tripDetails.newStatus
+        );
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
+    test('Trip Level Rescheduling', async ({ page }) => {
+
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        //Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        await trips.goToTripsPage();
+        await trips.selectTrip(
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        //Reschedule Trip
+        await trips.rescheduleTrip();
+        let futureDate = await action.getFutureDate(); //get future date
+        await stop.selectDate(futureDate.toString()); //select date  
+        await trips.updateButton.click();
+
+        await action.verifySuccessMessage('Successfully updated trip');
+        //Currently displayed as "Cannot reassign trip with the same trip details." (existing bug to fix)
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
 });

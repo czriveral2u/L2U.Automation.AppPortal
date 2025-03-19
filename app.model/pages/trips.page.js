@@ -17,7 +17,7 @@ class TripPage {
         this.updateButton = page.getByRole('button', { name: 'Update' });
         this.removeStopButton = page.getByRole('button', { name: 'Remove stop from trip' });
         this.reassignStopDriverButton = page.getByRole('button', { name: 'person_pin' })
-
+        this.updateStopStatusButton = page.getByRole('cell', { name: 'Pending Pending Enroute' });
 
         //getByID
         this.tripCustomer = page.getByTestId('customer').nth(1);
@@ -31,8 +31,6 @@ class TripPage {
         this.editTripButton = page.locator('[data-testid^="edit-trip"]').getByText('edit');
         this.etaRows = page.locator("[data-testid^='stop-eta']"); // All ETA rows
         this.refreshListButton = page.locator("[data-testid^='refresh-trip']").getByText('refresh');
-        this.updateStopStatusButton = page.locator('span').filter({ hasText: 'Pending' })
-
 
         //getByText
         this.createRunSchedButton = page.getByText('more_time');
@@ -44,11 +42,11 @@ class TripPage {
         this.endTime = this.page.locator('[data-testid^="End Time"]')
         //.filter({ hasText: 'Loading...' });
 
-        //this.endTime = page.getByText('End Time Loading...');
         //getByLabel
         this.RSnameField = page.getByLabel('Name');
         this.tripStartAddress = page.getByLabel('Start Address');
         this.tripEndAddress = page.getByLabel('End Address');
+        this.tripDate = page.getByLabel('Trip Date');
 
     }
     async checkStopsInTrip(value) {
@@ -142,12 +140,6 @@ class TripPage {
         await this.tripServicePackage.click();
         await this.page.getByRole('option', { name: value1 }).first().click();
 
-        // await this.startTime.first().click();
-        // await this.page.getByRole('option', { name: value2 }).click();
-
-        // await this.endTime.first().click();
-        // await this.page.getByRole('option', { name: value3 }).click();
-
         await this.updateButton.click();
     }
 
@@ -168,9 +160,14 @@ class TripPage {
     }
 
     async updateStopStatus(status) {
-        await this.updateStopStatusButton.nth(2).click();
-        await this.page.getByText(status).nth(2).click();
+        await this.updateStopStatusButton.first().click();
+        await this.page.getByText(status).first().click();
 
+    }
+
+    async rescheduleTrip(status) {
+        await this.editTripButton.first().click();
+        await this.tripDate.click();
     }
 
 }
