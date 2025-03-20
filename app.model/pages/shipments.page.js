@@ -35,6 +35,7 @@ class ShipmentsPage {
         this.shipmentPageButton = page.getByRole('link', { name: 'directions_car Shipments' });
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
         this.exportShipmentsButton = page.getByRole('button', { name: 'get_app' });
+        this.statusFilter = page.getByTestId('shipment-status');
 
         // getByLocator
         this.tripDateCheckBox = page.locator('.tripdate > .md-checkbox > .md-checkbox-container');
@@ -163,7 +164,7 @@ class ShipmentsPage {
     async createShipment() {
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForTimeout(2000);
 
     }
 
@@ -230,7 +231,7 @@ class ShipmentsPage {
 
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForTimeout(2000);
     }
 
 
@@ -257,7 +258,7 @@ class ShipmentsPage {
 
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForTimeout(2000);
 
     }
 
@@ -278,6 +279,7 @@ class ShipmentsPage {
     async deleteShipment(value) {
         await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'delete' }).last().click();
         await this.confirmButton.click();
+        await this.page.waitForTimeout(500);
     }
 
     async reassignedShipment(value) {
@@ -296,7 +298,7 @@ class ShipmentsPage {
 
     async changeStatusShipment(value) {
         await this.page.getByRole('row', { name: value + ' avatar' }).getByRole('cell', { name: 'Pending Pending Enroute' }).locator('span').last().click();
-        await this.page.getByText('Complete').first().click();
+        await this.page.getByText('Complete').last().click();
     }
 
     async bulkChangeStatus() {
@@ -312,6 +314,10 @@ class ShipmentsPage {
         await download.saveAs(value);
     }
 
+    async filterStatus(value) { 
+        await this.statusFilter.click();
+        await this.page.getByRole('option', { name: value }).click();
+    }
 
 
 }

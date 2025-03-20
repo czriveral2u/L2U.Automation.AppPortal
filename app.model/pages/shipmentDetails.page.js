@@ -41,12 +41,14 @@ class ShipmentDetailsPage {
         await this.descriptionField.fill(description);
         await this.amountField.fill(amount);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async editChargeValue(amount) {
         await expect(this.descriptionField).toBeDisabled();
         await this.amountField.fill(amount);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async verifyChargeValue(description, amount) {
@@ -78,18 +80,21 @@ class ShipmentDetailsPage {
     async fillUpNote(note) {
         await this.noteField.fill(note);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async fillUpItemValue(barcode, description) {
         await this.barcodeField.fill(barcode);
         await this.descriptionField.fill(description);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async editItemValue(barcode, description) {
         await this.barcodeField.fill(barcode);
         await this.descriptionField.fill(description);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async clickEditItem() {
@@ -105,12 +110,14 @@ class ShipmentDetailsPage {
         await this.descriptionField.fill(description);
         await this.amountField.fill(amount);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async editCostValue(amount) {
         await expect(this.descriptionField).toBeDisabled();
         await this.amountField.fill(amount);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async verifyCostValue(description, amount) {
@@ -137,7 +144,7 @@ class ShipmentDetailsPage {
 
     async changeStatusShipment(value) {
         await this.statusButton.first().click(),
-            await this.page.getByText(value).click();
+        await this.page.getByText(value).click();
     }
 
 }

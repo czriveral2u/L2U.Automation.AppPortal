@@ -90,7 +90,7 @@ test.describe("Member Tests", () => {
         );
     });
 
-    test.only('Disabling of Members', async ({ page }) => {
+    test('Disabling of Members', async ({ page }) => {
         const member = new MemberPage(page);
         const action = new CommonAction(page);
 

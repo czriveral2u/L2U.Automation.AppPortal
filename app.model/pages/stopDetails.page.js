@@ -41,12 +41,14 @@ class StopsDetailsPage {
         await this.descriptionField.fill(description);
         await this.amountField.fill(amount);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async editChargeValue(amount) {
         await expect(this.descriptionField).toBeDisabled();
         await this.amountField.fill(amount);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async clickEditCharge() {
@@ -66,12 +68,14 @@ class StopsDetailsPage {
         await this.descriptionField.fill(description);
         await this.amountField.fill(amount);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async editCostValue(amount) {
         await expect(this.descriptionField).toBeDisabled();
         await this.amountField.fill(amount);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async clickEditCost() {
@@ -90,6 +94,7 @@ class StopsDetailsPage {
     async fillUpNote(note) {
         await this.noteField.fill(note);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async clickAddItem() {
@@ -100,12 +105,14 @@ class StopsDetailsPage {
         await this.barcodeField.fill(barcode);
         await this.descriptionField.fill(description);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async editItemValue(barcode, description) {
         await this.barcodeField.fill(barcode);
         await this.descriptionField.fill(description);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async clickEditItem() {
@@ -127,6 +134,7 @@ class StopsDetailsPage {
         await this.serviceDescriptionField.fill(description);
         await this.quantityField.fill(quantity);
         await this.saveButton.click();
+        await this.page.waitForTimeout(2000);
     }
 
     async clickDeleteService() {

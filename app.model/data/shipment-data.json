@@ -58,5 +58,52 @@
         "newCostAmount": "2000",
         "notes": "Shipped from L2U Company. Stop ID:123AUTO",
         "newShipmentStatus" : "Complete"
+    },
+
+    "shipmentSourceReference": {
+        "sourceRef1": "SHIPMENTAUTOMATION1",
+        "sourceRef2": "SHIPMENTAUTOMATION2",
+        "sourceRef3": "SHIPMENTAUTOMATION3",
+        "sourceRef4": "SHIPMENTAUTOMATION4",
+        "sourceRef5": "SHIPMENTAUTOMATION5",
+        "sourceRef6": "SHIPMENTAUTOMATION6",
+        "sourceRef7": "SHIPMENTAUTOMATION7",
+        "sourceRef8": "SHIPMENTAUTOMATION8",
+        "sourceRef9": "SHIPMENTAUTOMATION9",
+        "sourceRef10": "SHIPMENTAUTOMATION10",
+        "sourceRef11": "SHIPMENTAUTOMATION11",
+        "sourceRef12": "SHIPMENTAUTOMATION12",
+        "sourceRef13": "SHIPMENTAUTOMATION13",
+        "sourceRef14": "SHIPMENTAUTOMATION14",
+        "sourceRef15": "SHIPMENTAUTOMATION15",
+        "sourceRef16": "SHIPMENTAUTOMATION16",
+        "sourceRef17": "SHIPMENTAUTOMATION17",
+        "sourceRef18": "SHIPMENTAUTOMATION18",
+        "sourceRef19": "SHIPMENTAUTOMATION19",
+        "sourceRef20": "SHIPMENTAUTOMATION20",
+        "sourceRef21": "SHIPMENTAUTOMATION21",
+        "sourceRef22": "SHIPMENTAUTOMATION22",
+        "sourceRef23": "SHIPMENTAUTOMATION23",
+        "sourceRef24": "SHIPMENTAUTOMATION24",
+        "sourceRef25": "SHIPMENTAUTOMATION25",
+        "sourceRef26": "SHIPMENTAUTOMATION26",
+        "sourceRef27": "SHIPMENTAUTOMATION27",
+        "sourceRef28": "SHIPMENTAUTOMATION28",
+        "sourceRef29": "SHIPMENTAUTOMATION29",
+        "sourceRef30": "SHIPMENTAUTOMATION30",
+        "sourceRef31": "SHIPMENTAUTOMATION31",
+        "sourceRef32": "SHIPMENTAUTOMATION32",
+        "sourceRef33": "SHIPMENTAUTOMATION33"
+    },
+
+    "shipmentDetailsSourceReference": {
+        "sourceRef1": "SHIPMENTDETAUTOMATION1",
+        "sourceRef2": "SHIPMENTDETAUTOMATION2",
+        "sourceRef3": "SHIPMENTDETAUTOMATION3",
+        "sourceRef4": "SHIPMENTDETAUTOMATION4",
+        "sourceRef5": "SHIPMENTDETAUTOMATION5",
+        "sourceRef6": "SHIPMENTDETAUTOMATION6",
+        "sourceRef7": "SHIPMENTDETAUTOMATION7",
+        "sourceRef8": "SHIPMENTDETAUTOMATION8"
     }
 }

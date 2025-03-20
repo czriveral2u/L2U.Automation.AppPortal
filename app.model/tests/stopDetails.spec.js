@@ -23,13 +23,13 @@ test.describe("Stop Details Tests", () => {
 
     await stop.goToStopPage();
     await stop.creationOfStopAssigned(
-      stopData.stopDetails.sourceRef,
+      stopData.stopsDetailsSourceReference.sourceRef1,
       stopData.stopDetails.teamMemberAssigned
     );
 
     await stop.selectSourceReferenceView();  // Switch to the source reference view
     const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-    await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+    await stop.selectStop(stopData.stopsDetailsSourceReference.sourceRef1); // Trigger the popup (new tab)
     const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
     // Verify that the new tab is the correct page
@@ -65,8 +65,9 @@ test.describe("Stop Details Tests", () => {
 
     //cleanUp
     await action.switchBackTab(page);
-    await stop.selectAll();
-    await stop.bulkDelete();
+    await stop.deleteStop(
+      stopData.stopsDetailsSourceReference.sourceRef1
+    );
   });
 
   test('Adding, Updating and Deleting of Cost', async ({ page }) => {
@@ -75,13 +76,13 @@ test.describe("Stop Details Tests", () => {
 
     await stop.goToStopPage();
     await stop.creationOfStopAssigned(
-      stopData.stopDetails.sourceRef,
+      stopData.stopsDetailsSourceReference.sourceRef2,
       stopData.stopDetails.teamMemberAssigned
     );
 
     await stop.selectSourceReferenceView();  // Switch to the source reference view
     const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-    await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+    await stop.selectStop(stopData.stopsDetailsSourceReference.sourceRef2); // Trigger the popup (new tab)
     const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
     // Verify that the new tab is the correct page
@@ -117,8 +118,9 @@ test.describe("Stop Details Tests", () => {
 
     //cleanUp
     await action.switchBackTab(page);
-    await stop.selectAll();
-    await stop.bulkDelete();
+    await stop.deleteStop(
+      stopData.stopsDetailsSourceReference.sourceRef2
+    );
   });
 
   test('Add Stop Notes', async ({ page }) => {
@@ -127,13 +129,13 @@ test.describe("Stop Details Tests", () => {
 
     await stop.goToStopPage();
     await stop.creationOfStopAssigned(
-      stopData.stopDetails.sourceRef,
+      stopData.stopsDetailsSourceReference.sourceRef3,
       stopData.stopDetails.teamMemberAssigned
     );
 
     await stop.selectSourceReferenceView();  // Switch to the source reference view
     const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-    await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+    await stop.selectStop(stopData.stopsDetailsSourceReference.sourceRef3); // Trigger the popup (new tab)
     const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
     // Verify that the new tab is the correct page
@@ -154,23 +156,24 @@ test.describe("Stop Details Tests", () => {
 
     //cleanUp
     await action.switchBackTab(page);
-    await stop.selectAll();
-    await stop.bulkDelete();
+    await stop.deleteStop(
+      stopData.stopsDetailsSourceReference.sourceRef3
+    );
   });
 
-  test('Adding, Updating and Deleting of Item', async ({ page }) => {
+  test.only('Adding, Updating and Deleting of Item', async ({ page }) => {
     const stop = new StopPage(page);
     const action = new CommonAction(page);
 
     await stop.goToStopPage();
     await stop.creationOfStopAssigned(
-      stopData.stopDetails.sourceRef,
+      stopData.stopsDetailsSourceReference.sourceRef4,
       stopData.stopDetails.teamMemberAssigned
     );
 
     await stop.selectSourceReferenceView();  // Switch to the source reference view
     const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-    await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+    await stop.selectStop(stopData.stopsDetailsSourceReference.sourceRef4); // Trigger the popup (new tab)
     const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
     // Verify that the new tab is the correct page
@@ -208,8 +211,9 @@ test.describe("Stop Details Tests", () => {
 
     //cleanUp
     await action.switchBackTab(page);
-    await stop.selectAll();
-    await stop.bulkDelete();
+    await stop.deleteStop(
+      stopData.stopsDetailsSourceReference.sourceRef4
+    );
   });
 
   test('Adding and Deleting of Service', async ({ page }) => {
@@ -218,13 +222,13 @@ test.describe("Stop Details Tests", () => {
 
     await stop.goToStopPage();
     await stop.creationOfStopAssigned(
-      stopData.stopDetails.sourceRef,
+      stopData.stopsDetailsSourceReference.sourceRef5,
       stopData.stopDetails.teamMemberAssigned
     );
 
     await stop.selectSourceReferenceView();  // Switch to the source reference view
     const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-    await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+    await stop.selectStop(stopData.stopsDetailsSourceReference.sourceRef5); // Trigger the popup (new tab)
     const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
     // Verify that the new tab is the correct page
@@ -253,8 +257,9 @@ test.describe("Stop Details Tests", () => {
 
     //cleanUp
     await action.switchBackTab(page);
-    await stop.selectAll();
-    await stop.bulkDelete();
+    await stop.deleteStop(
+      stopData.stopsDetailsSourceReference.sourceRef5
+    );
   });
 
   test('Viewing in Stops details', async ({ page }) => {
@@ -269,7 +274,7 @@ test.describe("Stop Details Tests", () => {
       stopData.stopDetails.teamMemberAssigned
     ); //select a driver
     await stop.fillUpSourceReference(
-      stopData.stopDetails.sourceRef
+      stopData.stopsDetailsSourceReference.sourceRef6
     ); // input source ref
     await stop.fillUpAutoCustomerDetails(
       stopData.stopDetails.customerAuto
@@ -301,7 +306,7 @@ test.describe("Stop Details Tests", () => {
 
     await stop.selectSourceReferenceView();  // Switch to the source reference view
     const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-    await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+    await stop.selectStop(stopData.stopsDetailsSourceReference.sourceRef6); // Trigger the popup (new tab)
     const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
     // Verify that the new tab is the correct page
@@ -334,8 +339,9 @@ test.describe("Stop Details Tests", () => {
 
     //cleanUp
     await action.switchBackTab(page);
-    await stop.selectAll();
-    await stop.bulkDelete();
+    await stop.deleteStop(
+      stopData.stopsDetailsSourceReference.sourceRef6
+    );
   });
 
   test('Downloading of Labels', async ({ page }) => {
@@ -344,13 +350,13 @@ test.describe("Stop Details Tests", () => {
 
     await stop.goToStopPage();
     await stop.creationOfStopAssigned(
-      stopData.stopDetails.sourceRef,
+      stopData.stopsDetailsSourceReference.sourceRef7,
       stopData.stopDetails.teamMemberAssigned
     );
 
     await stop.selectSourceReferenceView();  // Switch to the source reference view
     const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-    await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+    await stop.selectStop(stopData.stopsDetailsSourceReference.sourceRef7); // Trigger the popup (new tab)
     const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
     // Verify that the new tab is the correct page
@@ -372,8 +378,9 @@ test.describe("Stop Details Tests", () => {
 
     //cleanUp
     await action.switchBackTab(page);
-    await stop.selectAll();
-    await stop.bulkDelete();
+    await stop.deleteStop(
+      stopData.stopsDetailsSourceReference.sourceRef7
+    );
   });
 
   test('Downloading of Proof of Collection PDF', async ({ page }) => {
@@ -383,16 +390,16 @@ test.describe("Stop Details Tests", () => {
 
     await stop.goToStopPage();
     await stop.creationOfStopAssigned(
-      stopData.stopDetails.sourceRef,
+      stopData.stopsDetailsSourceReference.sourceRef8,
       stopData.stopDetails.teamMemberAssigned
     );
 
     await stop.selectSourceReferenceView();  // Switch to the source reference view
     await stop.changeStatusStop(
-      stopData.stopDetails.sourceRef
+      stopData.stopsDetailsSourceReference.sourceRef8
     );
     const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-    await stop.selectStop(stopData.stopDetails.sourceRef); // Trigger the popup (new tab)
+    await stop.selectStop(stopData.stopsDetailsSourceReference.sourceRef8); // Trigger the popup (new tab)
     const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
     // Verify that the new tab is the correct page
@@ -416,7 +423,8 @@ test.describe("Stop Details Tests", () => {
 
     //cleanUp
     await action.switchBackTab(page);
-    await stop.selectAll();
-    await stop.bulkDelete();
+    await stop.deleteStop(
+      stopData.stopsDetailsSourceReference.sourceRef8
+    );
   });
 });

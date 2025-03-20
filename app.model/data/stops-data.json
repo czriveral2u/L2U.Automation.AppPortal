@@ -58,5 +58,52 @@
         "newItemBarcode": "56789",
         "newItemDescription": "New Item 1",
         "notes": "Shipped from L2U Company. Stop ID:123AUTO"
+    },
+
+    "stopsSourceReference": {
+        "sourceRef1": "STOPAUTOMATION1",
+        "sourceRef2": "STOPAUTOMATION2",
+        "sourceRef3": "STOPAUTOMATION3",
+        "sourceRef4": "STOPAUTOMATION4",
+        "sourceRef5": "STOPAUTOMATION5",
+        "sourceRef6": "STOPAUTOMATION6",
+        "sourceRef7": "STOPAUTOMATION7",
+        "sourceRef8": "STOPAUTOMATION8",
+        "sourceRef9": "STOPAUTOMATION9",
+        "sourceRef10": "STOPAUTOMATION10",
+        "sourceRef11": "STOPAUTOMATION11",
+        "sourceRef12": "STOPAUTOMATION12",
+        "sourceRef13": "STOPAUTOMATION13",
+        "sourceRef14": "STOPAUTOMATION14",
+        "sourceRef15": "STOPAUTOMATION15",
+        "sourceRef16": "STOPAUTOMATION16",
+        "sourceRef17": "STOPAUTOMATION17",
+        "sourceRef18": "STOPAUTOMATION18",
+        "sourceRef19": "STOPAUTOMATION19",
+        "sourceRef20": "STOPAUTOMATION20",
+        "sourceRef21": "STOPAUTOMATION21",
+        "sourceRef22": "STOPAUTOMATION22",
+        "sourceRef23": "STOPAUTOMATION23",
+        "sourceRef24": "STOPAUTOMATION24",
+        "sourceRef25": "STOPAUTOMATION25",
+        "sourceRef26": "STOPAUTOMATION26",
+        "sourceRef27": "STOPAUTOMATION27",
+        "sourceRef28": "STOPAUTOMATION28",
+        "sourceRef29": "STOPAUTOMATION29",
+        "sourceRef30": "STOPAUTOMATION30",
+        "sourceRef31": "STOPAUTOMATION31",
+        "sourceRef32": "STOPAUTOMATION32",
+        "sourceRef33": "STOPAUTOMATION33"
+    },
+
+    "stopsDetailsSourceReference": {
+        "sourceRef1": "STOPDETAUTOMATION1",
+        "sourceRef2": "STOPDETAUTOMATION2",
+        "sourceRef3": "STOPDETAUTOMATION3",
+        "sourceRef4": "STOPDETAUTOMATION4",
+        "sourceRef5": "STOPDETAUTOMATION5",
+        "sourceRef6": "STOPDETAUTOMATION6",
+        "sourceRef7": "STOPDETAUTOMATION7",
+        "sourceRef8": "STOPDETAUTOMATION8"
     }
 }

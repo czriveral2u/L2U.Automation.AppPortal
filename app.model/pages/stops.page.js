@@ -142,7 +142,7 @@ class StopsPage {
     async createStop() {
         await this.page.waitForTimeout(500);
         await this.createButton.click();
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForTimeout(2000);
     }
 
     async updateStop() {
@@ -229,7 +229,7 @@ class StopsPage {
 
     async changeStatusStop(value) {
         await this.page.getByRole('row', { name: value + ' avatar' }).getByRole('cell', { name: 'Pending Pending Enroute' }).locator('span').last().click();
-        await this.page.getByText('Complete').first().click();
+        await this.page.getByText('Complete').last().click();
     }
 
     async filterStatus(value) { 
@@ -248,7 +248,7 @@ class StopsPage {
 
         await this.page.waitForTimeout(500);
         await this.createButton.click();
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForTimeout(2000);
     }
 
     async creationOfStopAssigned(source, value) {
@@ -266,7 +266,7 @@ class StopsPage {
 
         await this.page.waitForTimeout(500);
         await this.createButton.click();
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForTimeout(2000);
     }
 }
 

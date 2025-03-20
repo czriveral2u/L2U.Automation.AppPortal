@@ -162,6 +162,7 @@ class CommonAction {
         const successMessage = await this.page.getByText(messageText);
         await successMessage.waitFor({ state: 'visible' }); // Wait for the success message to become visible
         expect(await successMessage.isVisible()).toBeTruthy(); // Verify that the success message is visible
+        await this.page.waitForTimeout(2000);
     }
 
     async switchBackTab(page) {

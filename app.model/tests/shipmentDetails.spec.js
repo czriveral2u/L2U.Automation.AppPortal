@@ -24,7 +24,7 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.goToShipmentPage();
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetailsSourceReference.sourceRef1,
             shipmentData.shipmentDetails.pickup,
             shipmentData.shipmentDetails.dropOff,
             shipmentData.shipmentDetails.teamMemberAssigned,
@@ -33,7 +33,7 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.selectSourceReferenceView(); // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        await shipment.selectShipment(shipmentData.shipmentDetailsSourceReference.sourceRef1); // Trigger the popup (new tab)
         const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
         // Verify that the new tab is the correct page
@@ -69,8 +69,9 @@ test.describe("Shipment Details Tests", () => {
 
         // Clean-up
         await action.switchBackTab(page);
-        await shipment.selectAll();
-        await shipment.bulkDelete();
+        await shipment.deleteShipment(
+            shipmentData.shipmentDetailsSourceReference.sourceRef1
+        );
     });
 
     test('Adding, Updating and Deleting of Cost', async ({ page }) => {
@@ -80,7 +81,7 @@ test.describe("Shipment Details Tests", () => {
         // Navigate to the shipment page and create a new assigned shipment
         await shipment.goToShipmentPage();
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetailsSourceReference.sourceRef2,
             shipmentData.shipmentDetails.pickup,
             shipmentData.shipmentDetails.dropOff,
             shipmentData.shipmentDetails.teamMemberAssigned,
@@ -89,7 +90,7 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.selectSourceReferenceView(); // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        await shipment.selectShipment(shipmentData.shipmentDetailsSourceReference.sourceRef2); // Trigger the popup (new tab)
         const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
         // Verify that the new tab is the correct page
@@ -125,8 +126,9 @@ test.describe("Shipment Details Tests", () => {
 
         // Clean-up
         await action.switchBackTab(page); // Switch back to the original tab
-        await shipment.selectAll(); // Select all shipments
-        await shipment.bulkDelete(); // Bulk delete the shipments for cleanup
+        await shipment.deleteShipment(
+            shipmentData.shipmentDetailsSourceReference.sourceRef2
+        );
     });
 
     test('Add Shipment Notes', async ({ page }) => {
@@ -135,7 +137,7 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.goToShipmentPage();
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetailsSourceReference.sourceRef3,
             shipmentData.shipmentDetails.pickup,
             shipmentData.shipmentDetails.dropOff,
             shipmentData.shipmentDetails.teamMemberAssigned,
@@ -144,7 +146,7 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        await shipment.selectShipment(shipmentData.shipmentDetailsSourceReference.sourceRef3); // Trigger the popup (new tab)
         const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
         // Verify that the new tab is the correct page
@@ -165,8 +167,9 @@ test.describe("Shipment Details Tests", () => {
 
         //cleanUp
         await action.switchBackTab(page);
-        await shipment.selectAll();
-        await shipment.bulkDelete();
+        await shipment.deleteShipment(
+            shipmentData.shipmentDetailsSourceReference.sourceRef3
+        );
     });
 
     test('Adding, Updating and Deleting of Item', async ({ page }) => {
@@ -175,7 +178,7 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.goToShipmentPage();
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetailsSourceReference.sourceRef4,
             shipmentData.shipmentDetails.pickup,
             shipmentData.shipmentDetails.dropOff,
             shipmentData.shipmentDetails.teamMemberAssigned,
@@ -184,7 +187,7 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        await shipment.selectShipment(shipmentData.shipmentDetailsSourceReference.sourceRef4); // Trigger the popup (new tab)
         const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
         // Verify that the new tab is the correct page
@@ -222,8 +225,9 @@ test.describe("Shipment Details Tests", () => {
 
         //cleanUp
         await action.switchBackTab(page);
-        await shipment.selectAll();
-        await shipment.bulkDelete();
+        await shipment.deleteShipment(
+            shipmentData.shipmentDetailsSourceReference.sourceRef4
+        );
     });
 
     test('Downloading of Labels', async ({ page }) => {
@@ -232,7 +236,7 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.goToShipmentPage();
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetailsSourceReference.sourceRef5,
             shipmentData.shipmentDetails.pickup,
             shipmentData.shipmentDetails.dropOff,
             shipmentData.shipmentDetails.teamMemberAssigned,
@@ -241,7 +245,7 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        await shipment.selectShipment(shipmentData.shipmentDetailsSourceReference.sourceRef5); // Trigger the popup (new tab)
         const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
         // Verify that the new tab is the correct page
@@ -263,8 +267,9 @@ test.describe("Shipment Details Tests", () => {
 
         //cleanUp
         await action.switchBackTab(page);
-        await shipment.selectAll();
-        await shipment.bulkDelete();
+        await shipment.deleteShipment(
+            shipmentData.shipmentDetailsSourceReference.sourceRef5
+        );
     });
 
     test('Downloading of Proof of Collection PDF', async ({ page }) => {
@@ -273,7 +278,7 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.goToShipmentPage();
         await shipment.creationOfAssignedShipment(
-            shipmentData.shipmentDetails.sourceRef,
+            shipmentData.shipmentDetailsSourceReference.sourceRef6,
             shipmentData.shipmentDetails.pickup,
             shipmentData.shipmentDetails.dropOff,
             shipmentData.shipmentDetails.teamMemberAssigned,
@@ -282,7 +287,7 @@ test.describe("Shipment Details Tests", () => {
 
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        await shipment.selectShipment(shipmentData.shipmentDetailsSourceReference.sourceRef6); // Trigger the popup (new tab)
         const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
 
         // Verify that the new tab is the correct page
@@ -311,8 +316,9 @@ test.describe("Shipment Details Tests", () => {
 
         //cleanUp
         await action.switchBackTab(page);
-        await shipment.selectAll();
-        await shipment.bulkDelete();
+        await shipment.deleteShipment(
+            shipmentData.shipmentDetailsSourceReference.sourceRef6
+        );
     });
 
     test('Viewing in Shipment details', async ({ page }) => {
@@ -326,7 +332,7 @@ test.describe("Shipment Details Tests", () => {
             shipmentData.shipmentDetails.teamMemberAssigned
         );
         await shipment.fillUpSourceReference( //Input source ref
-            shipmentData.shipmentDetails.sourceRef
+            shipmentData.shipmentDetailsSourceReference.sourceRef7
         );
         await shipment.fillUpAddress( //Input PU and DO address
             shipmentData.shipmentDetails.pickup,
@@ -361,7 +367,7 @@ test.describe("Shipment Details Tests", () => {
         await shipment.createShipment();
         await shipment.selectSourceReferenceView();  // Switch to the source reference view
         const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
-        await shipment.selectShipment(shipmentData.shipmentDetails.sourceRef); // Trigger the popup (new tab)
+        await shipment.selectShipment(shipmentData.shipmentDetailsSourceReference.sourceRef7); // Trigger the popup (new tab)
         const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
         // Verify that the new tab is the correct page
         console.log("Popup opened:", page2.url()); // Optional log for the new tab URL
@@ -386,8 +392,9 @@ test.describe("Shipment Details Tests", () => {
         await action2.checkBodyValue(shipmentData.shipmentDetails.customField); //Verify Custom Field
         //cleanUp
         await action.switchBackTab(page);
-        await shipment.selectAll();
-        await shipment.bulkDelete();
+        await shipment.deleteShipment(
+            shipmentData.shipmentDetailsSourceReference.sourceRef7
+        );
     });
 
 
