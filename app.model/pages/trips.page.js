@@ -53,11 +53,21 @@ class TripPage {
         await this.tripPageButton.click();
         await this.page.getByText(value).click();
     }
+
     async selectSourceReferenceView() {
-        await this.referenceNumberView.click();
-        await this.sourceReferenceOption.click();
-        await this.sourceReferenceView.click();
+        try {
+            await this.referenceNumberView.waitFor({ state: 'visible', timeout: 30000 });
+            await this.referenceNumberView.click();
+            await this.sourceReferenceOption.waitFor({ state: 'visible', timeout: 10000 });
+            await this.sourceReferenceOption.click();
+            await this.sourceReferenceView.waitFor({ state: 'visible', timeout: 10000 });
+            await this.sourceReferenceView.click();
+        } catch (error) {
+            console.error('Failed to select source reference view:', error);
+            throw error;
+        }
     }
+
     async openStopDetails(value) {
         const page1Promise = this.page.waitForEvent('popup');
         await this.page.getByRole('link', { name: value }).click();
@@ -68,7 +78,7 @@ class TripPage {
         await this.tripPageButton.click();
     }
     async selectTrip(value) {
-        await this.page.getByText(value).first().click();
+        await this.page.getByText(value).click();
     }
     async changeTripStatus(value) {
         await this.tripStatusButton.first().click();
@@ -169,6 +179,30 @@ class TripPage {
         await this.editTripButton.first().click();
         await this.tripDate.click();
     }
+
+    async clickSourceReference(sourceRef, index = 0) {
+        const sourceRefLinks = this.page.getByRole('cell', { name: sourceRef });
+        await sourceRefLinks.nth(index === 0 ? 0 : index - 1).click();
+    }
+
+
+    async verifyETAdisplay(pageInstance) {
+        console.log('Waiting for new tab to load');
+        await pageInstance.waitForLoadState('load');
+
+        await pageInstance.waitForSelector('[data-testid="stop-original-eta"]', {
+            timeout: 200000,
+        });
+
+        console.log('ETA Value found');
+
+        await pageInstance.getByText('Estimated Time of Arrival').waitFor({ state: 'visible', timeout: 200000 });
+        console.log('Estimated Time of Arrival text found');
+    }
+
+
+
+
 
 }
 module.exports = TripPage;  // Use `module.exports` for CommonJS

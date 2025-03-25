@@ -636,4 +636,84 @@ test.describe("Trips Tests", () => {
         await stop.bulkDelete();
     });
 
+    test('Current Date ETA Validation', async ({ page, browser }) => {
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        // Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        await trips.goToTripsPage();
+        await trips.selectTrip(tripData.tripDetails.teamMemberAssigned);
+
+        await trips.selectSourceReferenceView();
+
+        // Select and verify the 1st Source Reference
+        const page1Promise = page.waitForEvent('popup'); // Set up the listener for the popup event
+        await trips.clickSourceReference(tripData.stopDetails.sourceRef, 0); // Trigger the popup (new tab)
+        const page1 = await page1Promise; // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log('Popup opened:', page1.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page1, '/stops/details/'); // Verify correct URL in the new tab
+        console.log('Interacting with the new tab:', page1.url());
+
+        // Verify ETA display on the new tab
+        console.log('Verifying ETA display on the new tab...');
+        await trips.verifyETAdisplay(page1); // Pass page1 to ensure the method works on the new tab
+
+        // Optionally switch back to the original tab if needed
+        await page.bringToFront(); // Switch back to original page
+
+        const page2Promise = page.waitForEvent('popup'); // Set up the listener for the popup event
+        await trips.clickSourceReference(tripData.shipmentDetails.sourceRef, 1); // Trigger the popup (new tab)
+        const page2 = await page2Promise; // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log('Popup opened:', page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/stops/details/'); // Verify correct URL in the new tab
+        console.log('Interacting with the new tab:', page2.url());
+
+        // Verify ETA display on the new tab
+        console.log('Verifying ETA display on the new tab...');
+        await trips.verifyETAdisplay(page2); // Pass page2 to ensure the method works on the new tab
+
+        // Optionally switch back to the original tab if needed
+        await page.bringToFront(); // Switch back to original page
+
+        const page3Promise = page.waitForEvent('popup'); // Set up the listener for the popup event
+        await trips.clickSourceReference(tripData.shipmentDetails.sourceRef, 2); // Trigger the popup (new tab)
+        const page3 = await page3Promise; // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log('Popup opened:', page3.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page3, '/stops/details/'); // Verify correct URL in the new tab
+        console.log('Interacting with the new tab:', page3.url());
+
+        // Verify ETA display on the new tab
+        console.log('Verifying ETA display on the new tab...');
+        await trips.verifyETAdisplay(page3); // Pass page3 to ensure the method works on the new tab
+
+        await page.bringToFront(); // Switch back to original page
+
+        //Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
 });
