@@ -31,6 +31,7 @@ class StopsDetailsPage {
         this.downloadLabelsButton = page.getByRole('button', { name: 'Download Labels' })
         this.downloadPODButton = page.getByRole('button', { name: 'Download Proof Of Delivery PDF' })
         //getByText
+        this.statusButton = this.page.getByText('Pending');
     }
 
     async clickAddCharge() {
@@ -152,6 +153,11 @@ class StopsDetailsPage {
 
     async verifyETA() {
         await expect(this.page.getByTestId('stop-original-eta')).toBeVisible();
+    }
+
+    async changeStatusStop(value) {
+        await this.statusButton.first().click(),
+        await this.page.getByText(value).click();
     }
 }
 

@@ -167,6 +167,7 @@ class CommonAction {
 
     async switchBackTab(page) {
         if (await this.closeButton.isVisible()) {
+            await this.page.waitForTimeout(1000);
             await this.closeButton.click();
         }
         await page.bringToFront();

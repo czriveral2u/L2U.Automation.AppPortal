@@ -316,6 +316,7 @@ test.describe("Shipment Details Tests", () => {
 
         //cleanUp
         await action.switchBackTab(page);
+        await shipment.filterStatus("All");
         await shipment.deleteShipment(
             shipmentData.shipmentDetailsSourceReference.sourceRef6
         );

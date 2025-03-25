@@ -161,7 +161,7 @@ test.describe("Stop Details Tests", () => {
     );
   });
 
-  test.only('Adding, Updating and Deleting of Item', async ({ page }) => {
+  test('Adding, Updating and Deleting of Item', async ({ page }) => {
     const stop = new StopPage(page);
     const action = new CommonAction(page);
 
@@ -395,9 +395,6 @@ test.describe("Stop Details Tests", () => {
     );
 
     await stop.selectSourceReferenceView();  // Switch to the source reference view
-    await stop.changeStatusStop(
-      stopData.stopsDetailsSourceReference.sourceRef8
-    );
     const page2Promise = action.waitForPopup(); // Set up the listener for the popup event
     await stop.selectStop(stopData.stopsDetailsSourceReference.sourceRef8); // Trigger the popup (new tab)
     const page2 = await action.getNewTabReference(page2Promise); // Wait for the popup to open and get the reference to the new tab
@@ -409,6 +406,9 @@ test.describe("Stop Details Tests", () => {
     //Initialize newpage
     const stopDetails = await action.waitForNewTabAndCreatePage(page2, StopDetailsPage, 60000);
     const action2 = await action.waitForNewTabAndCreatePage(page2, CommonAction, 60000);
+   
+    //Update status to Complete
+    await stopDetails.changeStatusStop("Complete");
 
     //Download labesl
     const page3Promise = action.waitForPopupAnother(page2); // Set up the listener for the popup event

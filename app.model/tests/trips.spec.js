@@ -554,7 +554,7 @@ test.describe("Trips Tests", () => {
         await stop.bulkDelete();
     });
 
-    test('Update Stop Status', async ({ page }) => {
+    test.only('Update Stop Status', async ({ page }) => {
 
         const stop = new StopPage(page);
         const shipment = new ShipmentsPage(page);

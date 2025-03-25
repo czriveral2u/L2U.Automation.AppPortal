@@ -97,12 +97,24 @@ class ShipmentsPage {
     }
 
     async fillUpAddress(pickup, dropOff) {
-        await this.pickup.click();
         await this.pickup.fill(pickup);
+        await this.page.waitForTimeout(1000);
+        if (await this.page.getByText(pickup).isHidden()) {
+            await this.pickup.fill(pickup);
+            await this.pickup.press('Backspace');
+            await this.pickup.press('KeyY');
+            await this.page.waitForTimeout(1000);
+        }
         await this.page.getByText(pickup).click();
 
-        await this.dropOff.click();
         await this.dropOff.fill(dropOff);
+        await this.page.waitForTimeout(1000);
+        if (await this.page.getByText(dropOff).isHidden()) {
+            await this.dropOff.fill(dropOff);
+            await this.dropOff.press('Backspace');
+            await this.dropOff.press('KeyS');
+            await this.page.waitForTimeout(1000);
+        }
         await this.page.getByText(dropOff).click();
     }
 
@@ -217,17 +229,29 @@ class ShipmentsPage {
         //sourceRef
         await this.sourceReference.fill(source);
         //Customer
-        await this.pickup.click();
-        await this.pickup.fill(pickup);
-        await this.page.getByText(pickup).click();
-
-        await this.dropOff.click();
-        await this.dropOff.fill(dropOff);
-        await this.page.getByText(dropOff).click();
-
         await this.customerName.click();
         await this.customerName.fill("Customer Auto 1");
         await this.page.locator('#autocomplete-results').getByText("Customer Auto 1").click();
+
+        await this.pickup.fill(pickup);
+        await this.page.waitForTimeout(1000);
+        if (await this.page.getByText(pickup).isHidden()) {
+            await this.pickup.fill(pickup);
+            await this.pickup.press('Backspace');
+            await this.pickup.press('KeyY');
+            await this.page.waitForTimeout(1000);
+        }
+        await this.page.getByText(pickup).click();
+
+        await this.dropOff.fill(dropOff);
+        await this.page.waitForTimeout(1000);
+        if (await this.page.getByText(dropOff).isHidden()) {
+            await this.dropOff.fill(dropOff);
+            await this.dropOff.press('Backspace');
+            await this.dropOff.press('KeyS');
+            await this.page.waitForTimeout(1000);
+        }
+        await this.page.getByText(dropOff).click();
 
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
@@ -244,17 +268,29 @@ class ShipmentsPage {
         await this.teamMemberField.click();
         await this.page.getByRole('option', { name: value }).click();
 
-        await this.pickup.click();
-        await this.pickup.fill(pickup);
-        await this.page.getByText(pickup).click();
-
-        await this.dropOff.click();
-        await this.dropOff.fill(dropOff);
-        await this.page.getByText(dropOff).click();
-
         await this.customerName.click();
         await this.customerName.fill(customer);
         await this.page.locator('#autocomplete-results').getByText(customer).click();
+
+        await this.pickup.fill(pickup);
+        await this.page.waitForTimeout(1000);
+        if (await this.page.getByText(pickup).isHidden()) {
+            await this.pickup.fill(pickup);
+            await this.pickup.press('Backspace');
+            await this.pickup.press('KeyY');
+            await this.page.waitForTimeout(1000);
+        }
+        await this.page.getByText(pickup).click();
+
+        await this.dropOff.fill(dropOff);
+        await this.page.waitForTimeout(1000);
+        if (await this.page.getByText(dropOff).isHidden()) {
+            await this.dropOff.fill(dropOff);
+            await this.dropOff.press('Backspace');
+            await this.dropOff.press('KeyS');
+            await this.page.waitForTimeout(1000);
+        }
+        await this.page.getByText(dropOff).click();
 
         await this.page.waitForTimeout(500);
         await this.createShipmentButton.click();
