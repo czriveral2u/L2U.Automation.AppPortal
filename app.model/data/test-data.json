@@ -48,5 +48,6 @@
     "downloadCustomerPath": "downloads/exported_customer.xlsx",
     "downloadCustomerTemplatePath": "downloads/exported_customer-template.xlsx",
 
-    "uploadCustomerPath": "uploads/customer_import.xlsx"
+    "uploadCustomerPath": "uploads/customer_import.xlsx",
+    "uploadRunSchedulePath": "uploads/runSchedule_import.xlsx"
 }

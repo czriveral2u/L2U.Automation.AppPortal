@@ -1,0 +1,8 @@
+{
+    "runScheduleDetails": {
+        "rsName": "Run Automation",
+        "rsNumber": "12341234",
+        "rsTeamMember": "Automation Run Member",
+        "rsCustomer": "Customer Auto 1"
+    }
+}
