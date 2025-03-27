@@ -249,6 +249,35 @@ class TripPage {
         console.log('Actual Arrival Time text found');
     }
 
+    async dragStops(sourceIndex, targetIndex) {
+
+        console.log(`Dragging stop from position ${sourceIndex} to ${targetIndex}`);
+
+        await this.page.waitForLoadState('load');
+
+        const source = this.page.getByText('drag_indicator').nth(sourceIndex);
+        const target = this.page.getByText('drag_indicator').nth(targetIndex);
+
+        await source.waitFor({ state: 'visible', timeout: 20000 });
+        await target.waitFor({ state: 'visible', timeout: 20000 });
+
+        const sourceBox = await source.boundingBox();
+        const targetBox = await target.boundingBox();
+
+        if (!sourceBox || !targetBox) {
+            throw new Error("Bounding box not found for source or target element.");
+        }
+
+        await this.page.mouse.move(sourceBox.x + 5, sourceBox.y + 5);
+        await this.page.mouse.down();
+        await this.page.waitForTimeout(500);
+        await this.page.mouse.move(targetBox.x + 5, targetBox.y + 5);
+        await this.page.mouse.up();
+
+        // Click Save
+        await this.page.getByRole('button', { name: 'save' }).click();
+    }
+
 
 }
 module.exports = TripPage;  // Use `module.exports` for CommonJS

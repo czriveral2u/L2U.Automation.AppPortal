@@ -882,6 +882,42 @@ test.describe("Trips Tests", () => {
 
     });
 
+    test.only('Reordering of Stops and Shipments', async ({ page }) => {
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        // Creation of Stops & Shipments
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipment(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        await stop.goToStopPage();
+        await stop.creationOfStopAssigned(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned
+        );
+
+        await trips.goToTripsPage();
+        await trips.selectTrip(tripData.tripDetails.teamMemberAssigned);
+
+        await trips.dragStops(1, 2); // Moving stop from index 1 to index 3
+
+        await action.verifySuccessMessage('Successfully reordered stops.');
+
+        // Clean up Stops & Shipments
+        await stop.stopPageButton.click();
+        await stop.selectAll();
+        await stop.bulkDelete();
+    });
+
+
 
 
 
