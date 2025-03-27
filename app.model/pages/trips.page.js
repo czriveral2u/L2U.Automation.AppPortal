@@ -23,6 +23,7 @@ class TripPage {
         this.tripCustomer = page.getByTestId('customer').nth(1);
         this.tripServicePackage = page.getByTestId('service-package');
         this.teamMemberField = page.getByTestId('member-carrier-id');
+        this.tripDateFilter = page.getByTestId('trip-date');
 
         //getByLocator
         this.tripStatusButton = page.locator('[data-testid^="trip-status-btn"]').filter({ hasText: 'Pending' });
@@ -185,6 +186,21 @@ class TripPage {
         await sourceRefLinks.nth(index === 0 ? 0 : index - 1).click();
     }
 
+    async selectFutureDate(daysAhead = 3) {
+        await this.tripDateFilter.click(); // Open the date picker
+
+        let futureDate = await this.page.evaluate((days) => {
+            let date = new Date();
+            date.setDate(date.getDate() + days);
+            return date.getDate().toString(); // Extract day without leading zero
+        }, daysAhead);
+
+        // Ensure the correct date is visible and clickable
+        const dateLocator = this.page.locator(`div`).filter({ hasText: new RegExp(`^${futureDate}$`) });
+
+        await dateLocator.waitFor({ state: 'visible', timeout: 5000 }); // Ensure date is visible
+        await dateLocator.click(); // Select the date
+    }
 
     async verifyETAdisplay(pageInstance) {
         console.log('Waiting for new tab to load');
@@ -199,9 +215,6 @@ class TripPage {
         await pageInstance.getByText('Estimated Time of Arrival').waitFor({ state: 'visible', timeout: 200000 });
         console.log('Estimated Time of Arrival text found');
     }
-
-
-
 
 
 }

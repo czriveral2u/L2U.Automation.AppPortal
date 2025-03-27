@@ -4,8 +4,10 @@ const { expect } = require("@playwright/test");
 const data = require('../data/test-data.json');
 
 class StopsPage {
-    constructor(page) {
+    constructor(page, action) {
         this.page = page;
+        this.action = action;
+
         //locator
         this.selectAllCheckbox = page.locator('.md-table-head-label > .md-checkbox > .md-checkbox-container');
         this.bulkAssignButton = page.locator('.bulk-section > div:nth-child(2) > button').first();
@@ -232,7 +234,7 @@ class StopsPage {
         await this.page.getByText('Complete').last().click();
     }
 
-    async filterStatus(value) { 
+    async filterStatus(value) {
         await this.statusFilter.click();
         await this.page.getByRole('option', { name: value }).click();
     }
@@ -268,6 +270,37 @@ class StopsPage {
         await this.createButton.click();
         await this.page.waitForTimeout(2000);
     }
+
+    async creationOfStopAssignedFutureDate(source, value, customer) {
+        await this.addStopButton.click();
+
+        // Fill in source reference
+        await this.sourceReference.fill(source);
+
+        // Select assigned team member
+        await this.teamMemberField.click();
+        await this.page.getByRole('option', { name: value }).click();
+
+        // Select customer
+        await this.customerName.click();
+        await this.customerName.fill(customer);
+        await this.page.locator('#autocomplete-results').getByText(customer).click();
+
+        // Select future date
+        await this.tickSelectDate();
+        let futureDate = await this.page.evaluate(() => {
+            let date = new Date();
+            date.setDate(date.getDate() + 3); // Set future date (e.g., 3 days ahead)
+            return date.toISOString().split('T')[0]; // Format YYYY-MM-DD
+        });
+        await this.selectDate(futureDate.toString());
+
+        // Create stop
+        await this.createStop();
+        await this.page.waitForTimeout(2000);
+    }
+
 }
 
-module.exports = StopsPage;  // Use `module.exports` for CommonJS  
+
+module.exports = StopsPage;  // Use `module.exports` for CommonJS  test
