@@ -348,6 +348,55 @@ class ShipmentsPage {
         await this.page.waitForTimeout(2000);
     }
 
+    async creationOfAssignedShipmentPastDate(source, pickup, dropOff, teamMember, customer) {
+        await this.addShipmentButton.click();
+
+        // Fill in source reference
+        await this.sourceReference.fill(source);
+
+        // Select assigned team member
+        await this.teamMemberField.click();
+        await this.page.getByRole('option', { name: teamMember }).click();
+
+        // Select customer
+        await this.customerName.click();
+        await this.customerName.fill(customer);
+        await this.page.locator('#autocomplete-results').getByText(customer).click();
+
+        // Fill pickup and drop-off addresses
+        await this.pickup.fill(pickup);
+        await this.page.waitForTimeout(1000);
+        if (await this.page.getByText(pickup).isHidden()) {
+            await this.pickup.fill(pickup);
+            await this.pickup.press('Backspace');
+            await this.pickup.press('KeyY');
+            await this.page.waitForTimeout(1000);
+        }
+        await this.page.getByText(pickup).click();
+
+        await this.dropOff.fill(dropOff);
+        await this.page.waitForTimeout(1000);
+        if (await this.page.getByText(dropOff).isHidden()) {
+            await this.dropOff.fill(dropOff);
+            await this.dropOff.press('Backspace');
+            await this.dropOff.press('KeyS');
+            await this.page.waitForTimeout(1000);
+        }
+        await this.page.getByText(dropOff).click();
+
+        // Select past date
+        await this.tickSelectDate();
+        let pastDate = await this.page.evaluate(() => {
+            let date = new Date();
+            date.setDate(date.getDate() - 3); // Setting past date (e.g., 3 days ago)
+            return date.toISOString().split('T')[0]; // Format YYYY-MM-DD
+        });
+        await this.selectDate(pastDate.toString());
+
+        // Create shipment
+        await this.createShipment();
+        await this.page.waitForTimeout(2000);
+    }
 
 
     async goToShipmentPage() {

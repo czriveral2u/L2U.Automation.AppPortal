@@ -202,6 +202,23 @@ class TripPage {
         await dateLocator.click(); // Select the date
     }
 
+    async selectPastDate(daysAgo = 3) {
+        await this.tripDateFilter.click(); // Open the date picker
+
+        let pastDate = await this.page.evaluate((days) => {
+            let date = new Date();
+            date.setDate(date.getDate() - days);
+            return date.getDate().toString(); // Extract day without leading zero
+        }, daysAgo);
+
+        // Ensure the correct date is visible and clickable
+        const dateLocator = this.page.locator(`div`).filter({ hasText: new RegExp(`^${pastDate}$`) });
+
+        await dateLocator.waitFor({ state: 'visible', timeout: 5000 }); // Ensure date is visible
+        await dateLocator.click(); // Select the date
+    }
+
+
     async verifyETAdisplay(pageInstance) {
         console.log('Waiting for new tab to load');
         await pageInstance.waitForLoadState('load');
@@ -214,6 +231,22 @@ class TripPage {
 
         await pageInstance.getByText('Estimated Time of Arrival').waitFor({ state: 'visible', timeout: 200000 });
         console.log('Estimated Time of Arrival text found');
+    }
+
+    async verifyArrivalTimedisplay(pageInstance) {
+        console.log('Waiting for new tab to load');
+        await pageInstance.waitForLoadState('load');
+
+        //Waiting for Arrival Time testID
+
+        // await pageInstance.waitForSelector('[data-testid="stop-original-eta"]', {
+        //     timeout: 200000,
+        // });
+
+        // console.log('Arrival time found');
+
+        await pageInstance.getByText('Actual Arrival Time').waitFor({ state: 'visible', timeout: 200000 });
+        console.log('Actual Arrival Time text found');
     }
 
 

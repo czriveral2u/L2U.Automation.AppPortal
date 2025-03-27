@@ -802,6 +802,87 @@ test.describe("Trips Tests", () => {
         await stop.bulkDelete();
     });
 
+    test('Past Date Arrival Time Validation', async ({ page, browser }) => {
+        const stop = new StopPage(page);
+        const shipment = new ShipmentsPage(page);
+        const trips = new TripPage(page);
+        const action = new CommonAction(page);
+
+        // Creation of Past Dated Shipment
+        await shipment.goToShipmentPage();
+        await shipment.creationOfAssignedShipmentPastDate(
+            tripData.shipmentDetails.sourceRef,
+            tripData.shipmentDetails.pickup,
+            tripData.shipmentDetails.dropOff,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.shipmentDetails.customerAuto
+        );
+
+        // Creation of Past Dated Stop
+        await stop.goToStopPage();
+        await stop.creationOfStopAssignedPastDate(
+            tripData.stopDetails.sourceRef,
+            tripData.tripDetails.teamMemberAssigned,
+            tripData.tripDetails.customerAuto
+        );
+
+        await trips.goToTripsPage();
+        await trips.selectPastDate();
+        await trips.selectTrip(tripData.tripDetails.teamMemberAssigned);
+
+        await trips.selectSourceReferenceView();
+
+        // Select and verify the 1st Source Reference
+        const page1Promise = page.waitForEvent('popup'); // Set up the listener for the popup event
+        await trips.clickSourceReference(tripData.stopDetails.sourceRef, 0); // Trigger the popup (new tab)
+        const page1 = await page1Promise; // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log('Popup opened:', page1.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page1, '/stops/details/'); // Verify correct URL in the new tab
+        console.log('Interacting with the new tab:', page1.url());
+
+        // Verify ETA display on the new tab
+        console.log('Verifying Actual Arrival Time display on the new tab...');
+        await trips.verifyArrivalTimedisplay(page1); // Pass page1 to ensure the method works on the new tab
+
+        // Optionally switch back to the original tab if needed
+        await page.bringToFront(); // Switch back to original page
+
+        const page2Promise = page.waitForEvent('popup'); // Set up the listener for the popup event
+        await trips.clickSourceReference(tripData.shipmentDetails.sourceRef, 1); // Trigger the popup (new tab)
+        const page2 = await page2Promise; // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log('Popup opened:', page2.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page2, '/stops/details/'); // Verify correct URL in the new tab
+        console.log('Interacting with the new tab:', page2.url());
+
+        // Verify ETA display on the new tab
+        console.log('Verifying Actual Arrival Time display on the new tab...');
+        await trips.verifyArrivalTimedisplay(page2); // Pass page2 to ensure the method works on the new tab
+
+        // Optionally switch back to the original tab if needed
+        await page.bringToFront(); // Switch back to original page
+
+        const page3Promise = page.waitForEvent('popup'); // Set up the listener for the popup event
+        await trips.clickSourceReference(tripData.shipmentDetails.sourceRef, 2); // Trigger the popup (new tab)
+        const page3 = await page3Promise; // Wait for the popup to open and get the reference to the new tab
+
+        // Verify that the new tab is the correct page
+        console.log('Popup opened:', page3.url()); // Optional log for the new tab URL
+        await action.verifyNewTabURL(page3, '/stops/details/'); // Verify correct URL in the new tab
+        console.log('Interacting with the new tab:', page3.url());
+
+        // Verify ETA display on the new tab
+        console.log('Verifying Actual Arrival Time display on the new tab...');
+        await trips.verifyArrivalTimedisplay(page3); // Pass page3 to ensure the method works on the new tab
+
+        await page.bringToFront(); // Switch back to original page
+
+    });
+
+
 
 
 });

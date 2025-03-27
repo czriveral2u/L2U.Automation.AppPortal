@@ -300,6 +300,35 @@ class StopsPage {
         await this.page.waitForTimeout(2000);
     }
 
+    async creationOfStopAssignedPastDate(source, teamMember, customer) {
+        await this.addStopButton.click();
+
+        // Fill in source reference
+        await this.sourceReference.fill(source);
+
+        // Select assigned team member
+        await this.teamMemberField.click();
+        await this.page.getByRole('option', { name: teamMember }).click();
+
+        // Select customer
+        await this.customerName.click();
+        await this.customerName.fill(customer);
+        await this.page.locator('#autocomplete-results').getByText(customer).click();
+
+        // Select past date
+        await this.tickSelectDate();
+        let pastDate = await this.page.evaluate(() => {
+            let date = new Date();
+            date.setDate(date.getDate() - 3); // Setting past date (e.g., 3 days ago)
+            return date.toISOString().split('T')[0]; // Format YYYY-MM-DD
+        });
+        await this.selectDate(pastDate.toString());
+
+        // Create stop
+        await this.createStop();
+        await this.page.waitForTimeout(2000);
+    }
+
 }
 
 
