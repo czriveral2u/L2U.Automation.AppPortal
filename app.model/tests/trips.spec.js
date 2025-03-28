@@ -882,7 +882,7 @@ test.describe("Trips Tests", () => {
 
     });
 
-    test.only('Reordering of Stops and Shipments', async ({ page }) => {
+    test('Reordering of Stops and Shipments', async ({ page }) => {
         const stop = new StopPage(page);
         const shipment = new ShipmentsPage(page);
         const trips = new TripPage(page);
@@ -910,6 +910,8 @@ test.describe("Trips Tests", () => {
         await trips.dragStops(1, 2); // Moving stop from index 1 to index 3
 
         await action.verifySuccessMessage('Successfully reordered stops.');
+
+        await page.bringToFront(); // Switch back to original page
 
         // Clean up Stops & Shipments
         await stop.stopPageButton.click();
