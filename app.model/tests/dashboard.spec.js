@@ -28,7 +28,7 @@ test.describe("Dashboard Tests", () => {
                 stopData.stopDetails.teamMemberAssigned
             );
             await dashboard.goToDashboard();
-
+            
             //delete
             await stop.goToStopPage();
             await stop.selectSourceReferenceView();
@@ -42,22 +42,19 @@ test.describe("Dashboard Tests", () => {
             const action = new CommonAction(page);
             const dashboard = new DashboardPage(page);
         
-            await stop.openAddStop(); //Open stop form
-            await stop.selectTeamMember(
-                stopData.stopDetails.teamMemberAssigned
-            );
-            await stop.fillUpSourceReference(
-                dashboardData.dashboardSourceReference.sourceRef2
-            ); // input source ref
-            await stop.fillUpAutoCustomerDetails(
+
+            await stop.goToStopPage();
+            await stop.creationOfStopAssignedFutureDate(
+                dashboardData.dashboardSourceReference.sourceRef2,
+                stopData.stopDetails.teamMemberAssigned,
                 stopData.stopDetails.customerAuto
-            ); //input customer details
-            let futureDate = await action.getFutureDate(); //get future date
-            await stop.selectDate(futureDate.toString()); //select date  
-            await stop.createStop(); //click create button
+            );
+    
 
             await dashboard.goToDashboard();
             //await dashboard.selectDate(futureDate.toString()); //select date  
+            
+            await dashboard.selectFutureDate();
 
             //delete
             await stop.goToStopPage();
@@ -72,23 +69,18 @@ test.describe("Dashboard Tests", () => {
             const action = new CommonAction(page);
             const dashboard = new DashboardPage(page);
         
-            await stop.openAddStop(); //Open stop form
-            await stop.selectTeamMember(
-                stopData.stopDetails.teamMemberAssigned
-            );
-            await stop.fillUpSourceReference(
-                dashboardData.dashboardSourceReference.sourceRef3
-            ); // input source ref
-            await stop.fillUpAutoCustomerDetails(
+            await stop.goToStopPage();
+            await stop.creationOfStopAssignedPastDate(
+                dashboardData.dashboardSourceReference.sourceRef3,
+                stopData.stopDetails.teamMemberAssigned,
                 stopData.stopDetails.customerAuto
-            ); //input customer details
-            let pastDate = await action.getPastDate(); //get past date
-            await stop.selectDate(pastDate.toString()); //select date  
-            await stop.createStop(); //click create button
+            );
+    
 
             await dashboard.goToDashboard();
             //await dashboard.selectDate(futureDate.toString()); //select date  
 
+            await dashboard.selectPastDate();
             //delete
             await stop.goToStopPage();
             await stop.filterStatus("All");

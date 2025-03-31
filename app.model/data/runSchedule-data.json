@@ -3,6 +3,22 @@
         "rsName": "Run Automation",
         "rsNumber": "12341234",
         "rsTeamMember": "Automation Run Member",
-        "rsCustomer": "Customer Auto 1"
+        "rsCustomer": "Customer Auto 1",
+
+        "stopAddress": "Surry HillsNSW, Australia",
+        "stopAddressDisplay": "Surry Hills NSW 2010, Australia",
+        "newStopAddress": "PaddingtonNSW, Australia",
+        "newStopAddressDisplay": "Paddington NSW 2021, Australia",
+
+        
+        "pickupAddress": "Surry HillsNSW, Australia",
+        "pickupAddressDisplay": "(SH1) Surry Hills NSW 2010, Australia",
+        "newPickupAddress": "PaddingtonNSW, Australia",
+        "newPickupAddressDisplay": "(SH1) Paddington NSW 2021, Australia",
+
+        "dropOffAddress": "Double BayNSW, Australia",
+        "dropOffAddressDisplay": "(SH1) Double Bay NSW 2028, Australia",
+        "newDropOffAddress": "Surry HillsNSW, Australia",
+        "newDropOffAddressDisplay": "(SH1) Surry Hills NSW 2010, Australia"
     }
 }
