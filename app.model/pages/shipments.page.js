@@ -54,8 +54,11 @@ class ShipmentsPage {
         this.clearTimeButton = page.getByTestId('time').getByLabel('Clear Selected');
         this.timeUpdateField = page.getByTestId('time').locator('svg').nth(1);
         this.teamRegionField = page.getByTestId('team-region').first();
-        this.pickup = page.getByTestId('pickup-address-form-field');
-        this.dropOff = page.getByTestId('dropoff-address-form-field');
+        // this.pickup = page.getByTestId('pickup-address-form-field');
+        // this.dropOff = page.getByTestId('dropoff-address-form-field');
+        this.pickup = page.getByTestId('pickup-address-form-field').getByTestId('address-autocomplete');
+        this.dropOff = page.getByTestId('dropoff-address-form-field').getByTestId('address-autocomplete');
+
 
     }
 

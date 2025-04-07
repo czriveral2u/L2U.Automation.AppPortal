@@ -1138,8 +1138,8 @@ test.describe("Shipment Tests", () => {
         );
         await action.verifySuccessMessage('Shipment status was changed to');
         await shipment.filterStatus("All");
-         //delete
-         await shipment.deleteShipment(
+        //delete
+        await shipment.deleteShipment(
             shipmentData.shipmentSourceReference.sourceRef28
         );
     });
