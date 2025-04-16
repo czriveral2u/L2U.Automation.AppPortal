@@ -42,6 +42,18 @@
         "password": "P@ssw0rd24!",
         "name": "Automation Standalone"
     },
+
+    "customer": {
+        "email": "czarina.rivera+custom4@locate2u.com",
+        "password": "P@ssw0rd24!",
+        "name": "Automation Customer"
+    },
+
+    "customerAdmin": {
+        "email": "czarina.rivera+admin@locate2u.com",
+        "password": "P@ssw0rd24!",
+        "name": "Automation Customer Admin"
+    },
     
     "downloadStopsPath": "downloads/exported_stops.xlsx",
     "downloadShipmentsPath": "downloads/exported_shipments.xlsx",
