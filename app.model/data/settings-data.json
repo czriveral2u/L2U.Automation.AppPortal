@@ -1,0 +1,41 @@
+{
+    "teamProfile": {
+        "teamName": "Automation Test Team",
+        "newTeamName": "Updated Automation Team",
+        "logoPath": "uploads/team_logo.png"
+    },
+
+    "customActions": {
+        "emailEventTriggers": {
+            "started": "Started",
+            "enroute": "Enroute",
+            "complete": "Complete"
+        },
+        "emailSubject": "Test Email Subject",
+        "emailBody": "Test Email Body Content",
+        "newEmailSubject": "Updated Email Subject",
+        "newEmailBody": "Updated Email Body Content",
+        "smsBody": "Test SMS Body Content",
+        "newSmsBody": "Updated SMS Body Content"
+    },
+
+    "questions": {
+        "questionText": "Test Question Text",
+        "newQuestionText": "Updated Question Text",
+        "questionTypes": {
+            "text": "Text",
+            "number": "Number",
+            "dropdown": "Dropdown",
+            "checkbox": "Checkbox"
+        },
+        "teamRegion": "TR Auto 2",
+        "customFieldValue": "Custom Field Test"
+    },
+
+    "warehouses": {
+        "warehouseName": "Test Warehouse",
+        "newWarehouseName": "Updated Warehouse",
+        "warehouseAddress": "123 Test Street, Sydney NSW 2000",
+        "uploadPath": "uploads/warehouse_import.xlsx"
+    }
+}

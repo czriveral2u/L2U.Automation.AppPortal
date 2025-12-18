@@ -1,0 +1,26 @@
+{
+    "itemDetails": {
+        "barcode": "ITEM123456",
+        "description": "Test Item Description",
+        "newBarcode": "ITEM789012",
+        "newDescription": "Updated Item Description"
+    },
+
+    "filters": {
+        "locationWarehouse": "Warehouse",
+        "locationInTransit": "In Transit",
+        "locationDelivered": "Delivered",
+        "statusPending": "Pending",
+        "statusScanned": "Scanned",
+        "statusDelivered": "Delivered"
+    },
+
+    "downloadPaths": {
+        "exportedItems": "downloads/exported_items.xlsx"
+    },
+
+    "uploadPaths": {
+        "stopsWithItems": "uploads/stops_with_items.xlsx",
+        "shipmentsWithItems": "uploads/shipments_with_items.xlsx"
+    }
+}

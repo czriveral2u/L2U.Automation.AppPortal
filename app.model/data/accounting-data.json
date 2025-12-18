@@ -1,0 +1,36 @@
+{
+    "teamMemberInvoice": {
+        "teamMember": "Automation Stop Member",
+        "invoiceStatus": "Pending",
+        "paymentStatusPaid": "Paid",
+        "paymentStatusUnpaid": "Unpaid"
+    },
+
+    "customerInvoice": {
+        "customer": "Customer Auto 1",
+        "invoiceStatus": "Pending",
+        "paymentStatusPaid": "Paid",
+        "paymentStatusUnpaid": "Unpaid"
+    },
+
+    "reviewCharges": {
+        "statusApproved": "Approved",
+        "statusPending": "Pending",
+        "statusDisapproved": "Disapproved"
+    },
+
+    "adjustment": {
+        "teamMemberDescription": "Team Member Adjustment Test",
+        "teamMemberAmount": "100",
+        "customerDescription": "Customer Adjustment Test",
+        "customerAmount": "200"
+    },
+
+    "downloadPaths": {
+        "teamMemberInvoicePDF": "downloads/team_member_invoice.pdf",
+        "teamMemberInvoiceExcel": "downloads/team_member_invoice.xlsx",
+        "customerInvoicePDF": "downloads/customer_invoice.pdf",
+        "customerInvoiceExcel": "downloads/customer_invoice.xlsx",
+        "exportedInvoices": "downloads/exported_invoices.xlsx"
+    }
+}

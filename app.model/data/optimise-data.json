@@ -1,0 +1,10 @@
+{
+    "optimiseDetails": {
+        "modelName": "Test Optimise Model",
+        "newModelName": "Updated Optimise Model"
+    },
+
+    "downloadPaths": {
+        "exportedTrips": "downloads/optimised_trips.xlsx"
+    }
+}
