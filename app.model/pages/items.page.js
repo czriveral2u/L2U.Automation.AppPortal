@@ -4,13 +4,11 @@ class ItemsPage {
     constructor(page) {
         this.page = page;
 
-        this.itemsPageButton = page.getByRole('link', { name: 'inventory_2 Items' });
-        this.importButton = page.getByRole('button', { name: 'publish' });
-        this.exportButton = page.getByRole('button', { name: 'get_app' });
-        this.deleteButton = page.getByRole('button', { name: 'delete' });
+        this.itemsPageButton = page.getByRole('link', { name: 'inventory Items' });
+        this.addItemButton = page.locator('button[title="Add item details"]');
+        this.exportButton = page.locator('button[title="Export Items"]');
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
         this.updateButton = page.getByRole('button', { name: 'Update' });
-        this.unlinkButton = page.getByRole('button', { name: 'Unlink' });
         this.searchButton = page.getByRole('button', { name: 'search' });
 
         this.selectAllCheckbox = page.locator('.md-table-head-label > .md-checkbox > .md-checkbox-container');
@@ -33,20 +31,13 @@ class ItemsPage {
         await this.page.waitForTimeout(2000);
     }
 
-    async importStopsWithItems(filePath) {
-        await this.importButton.click();
-        await this.uploadButton.setInputFiles(filePath);
-        await this.page.waitForTimeout(2000);
-    }
-
-    async importShipmentsWithItems(filePath) {
-        await this.importButton.click();
-        await this.uploadButton.setInputFiles(filePath);
+    async addItem() {
+        await this.addItemButton.click();
         await this.page.waitForTimeout(2000);
     }
 
     async updateItemBarcode(itemValue, newBarcode) {
-        await this.page.getByRole('row', { name: itemValue }).getByRole('button', { name: 'Edit' }).click();
+        await this.page.getByRole('row', { name: itemValue }).locator('button[title="Edit item details"]').click();
         await this.barcodeField.clear();
         await this.barcodeField.fill(newBarcode);
         await this.updateButton.click();
@@ -54,7 +45,7 @@ class ItemsPage {
     }
 
     async updateItemDescription(itemValue, newDescription) {
-        await this.page.getByRole('row', { name: itemValue }).getByRole('button', { name: 'Edit' }).click();
+        await this.page.getByRole('row', { name: itemValue }).locator('button[title="Edit item details"]').click();
         await this.descriptionField.clear();
         await this.descriptionField.fill(newDescription);
         await this.updateButton.click();
@@ -62,19 +53,7 @@ class ItemsPage {
     }
 
     async deleteItem(value) {
-        await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'delete' }).click();
-        await this.confirmButton.click();
-        await this.page.waitForTimeout(1000);
-    }
-
-    async bulkDeleteItems() {
-        await this.deleteButton.click();
-        await this.confirmButton.click();
-        await this.page.waitForTimeout(1000);
-    }
-
-    async unlinkItem(value) {
-        await this.page.getByRole('row', { name: value }).getByRole('button', { name: 'Unlink' }).click();
+        await this.page.getByRole('row', { name: value }).locator('button[title="Delete item"]').click();
         await this.confirmButton.click();
         await this.page.waitForTimeout(1000);
     }

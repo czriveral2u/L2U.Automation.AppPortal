@@ -4,7 +4,7 @@ class OptimisePage {
     constructor(page) {
         this.page = page;
 
-        this.optimisePageButton = page.getByRole('link', { name: 'route Optimise' });
+        this.optimisePageButton = page.getByRole('link', { name: 'local_shipping Optimise Stops' });
         this.optimiseButton = page.getByRole('button', { name: 'Optimise' });
         this.exportButton = page.getByRole('button', { name: 'get_app' });
         this.saveModelButton = page.getByRole('button', { name: 'Save Model' });

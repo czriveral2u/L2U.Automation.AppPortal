@@ -16,24 +16,6 @@ test.describe("Items Tests", () => {
         await action.fixedMenuBar();
     });
 
-    test('Import of stops associated to items', async ({ page }) => {
-        const items = new ItemsPage(page);
-        const action = new CommonAction(page);
-
-        await items.goToItemsPage();
-        await items.importStopsWithItems(itemsData.uploadPaths.stopsWithItems);
-        await action.verifySuccessMessage('Import successful');
-    });
-
-    test('Import of shipment associated to items', async ({ page }) => {
-        const items = new ItemsPage(page);
-        const action = new CommonAction(page);
-
-        await items.goToItemsPage();
-        await items.importShipmentsWithItems(itemsData.uploadPaths.shipmentsWithItems);
-        await action.verifySuccessMessage('Import successful');
-    });
-
     test('Updating of Barcode', async ({ page }) => {
         const items = new ItemsPage(page);
         const action = new CommonAction(page);
@@ -63,15 +45,6 @@ test.describe("Items Tests", () => {
         await items.goToItemsPage();
         await items.deleteItem(itemsData.itemDetails.barcode);
         await action.verifySuccessMessage('Item deleted successfully');
-    });
-
-    test('Unlinking of items', async ({ page }) => {
-        const items = new ItemsPage(page);
-        const action = new CommonAction(page);
-
-        await items.goToItemsPage();
-        await items.unlinkItem(itemsData.itemDetails.barcode);
-        await action.verifySuccessMessage('Item unlinked successfully');
     });
 
     test('Changing of Item status', async ({ page }) => {

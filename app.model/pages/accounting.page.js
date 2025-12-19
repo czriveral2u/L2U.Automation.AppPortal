@@ -4,13 +4,12 @@ class AccountingPage {
     constructor(page) {
         this.page = page;
 
-        this.settingsPageButton = page.getByRole('link', { name: 'settings Settings' });
-        this.accountingPageButton = page.getByRole('link', { name: 'account_balance Accounting' });
-        this.teamMemberInvoiceTab = page.getByRole('tab', { name: 'Team Member Invoice' });
-        this.customerInvoiceTab = page.getByRole('tab', { name: 'Customer Invoice' });
-        this.reviewChargesTab = page.getByRole('tab', { name: 'Review Charges' });
+        this.accountingPageButton = page.getByRole('link', { name: 'paid Accounting' });
+        this.teamMemberInvoiceLink = page.getByRole('link', { name: 'TMI Team Member Invoices' });
+        this.customerInvoiceLink = page.getByRole('link', { name: 'CI Customer Invoices' });
+        this.reviewChargesLink = page.getByRole('link', { name: 'RC Review Charges' });
 
-        this.generateInvoiceButton = page.getByRole('button', { name: 'Generate Invoice' });
+        this.generateInvoiceButton = page.locator('button[title="Generate Invoices"]');
         this.deleteButton = page.getByRole('button', { name: 'delete' });
         this.confirmButton = page.getByRole('button', { name: 'Confirm' });
         this.exportButton = page.getByRole('button', { name: 'get_app' });
@@ -43,17 +42,17 @@ class AccountingPage {
     }
 
     async goToTeamMemberInvoice() {
-        await this.teamMemberInvoiceTab.click();
+        await this.teamMemberInvoiceLink.click();
         await this.page.waitForTimeout(1000);
     }
 
     async goToCustomerInvoice() {
-        await this.customerInvoiceTab.click();
+        await this.customerInvoiceLink.click();
         await this.page.waitForTimeout(1000);
     }
 
     async goToReviewCharges() {
-        await this.reviewChargesTab.click();
+        await this.reviewChargesLink.click();
         await this.page.waitForTimeout(1000);
     }
 
